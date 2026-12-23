@@ -85,7 +85,6 @@ h1,h2,h3{font-weight:700;line-height:1.15}
 .card .lock svg{width:16px;height:18px;flex:none;background:none;border-radius:0}
 .lock{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute);padding-top:8px}
 footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.demo-row{display:inline-flex;flex-wrap:wrap;gap:8px 20px;align-items:center;order:2}.reset{font:700 14px Lato,sans-serif;color:var(--pri);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:36px;padding:0 12px;cursor:pointer}.reset:hover{border-color:var(--pri)}
 .demo{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:700;order:2}
 .demo input{width:18px;height:18px;accent-color:var(--pri)}
 </style>
@@ -116,7 +115,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
   <h2 style="margin-top:36px">Coming next</h2>
   <div class="soon"><span>qPCR</span><span>ELISA</span><span>Immunofluorescence</span><span>Lab notebook</span></div>
  </div></section>
- <footer><span class="demo-row"><label class="demo"><input type="checkbox" id="demo"> Demo mode: unlock all modules</label><button type="button" id="reset" class="reset">Reset my progress</button></span> Bench Bridge prototype. Scores are practice scores, not an accredited certificate.</footer>
+ <footer><label class="demo"><input type="checkbox" id="demo"> Demo mode: unlock all modules</label> Bench Bridge prototype. Scores are practice scores, not an accredited certificate.</footer>
 </div>
 <div id="modw" hidden><div id="ld">Loading…</div><iframe id="mod" title="Bench Bridge module"></iframe></div>
 <script>
@@ -163,8 +162,8 @@ function stats(m){const L=Math.min(m.steps,+(get(m.lk||'bb-learned-'+m.id)||0)),
 function home(){
  let passed=0,learned=0;
  const GR=[['Bench basics','The moves every lab uses daily','#1865f2'],['Bacteria and DNA','Clean technique and working with plasmids','#0a8a3a'],['Cell culture','Keeping mammalian cells alive and counted','#c2185b'],['Western blotting','Extract, measure, separate and detect a protein','#7b3fe4']];
- $('cards').innerHTML=GR.map((g,gi)=>'<section class="grp" style="--gc:'+g[2]+'"><h3><b>Unit '+(gi+1)+'</b>'+g[0]+'<span>'+g[1]+'</span></h3><div class="cards">'+MODS.slice(gi*4,gi*4+4).map((m,k)=>{const i=gi*4+k;const s=stats(m);if(s.a!=null&&s.a>=80)passed++;if(s.L>=m.steps)learned++;
-  if(!isOpen(i))return '<div class="card locked" aria-disabled="true"><svg viewBox="0 0 300 120" aria-hidden="true">'+m.art+'</svg><span class="n">Module '+(i+1)+'</span><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="lock"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="2" fill="currentColor"/><path d="M4 8V5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pass the Module '+i+' assessment to unlock</div>'+(s.L?'<div class="st"><span class="'+(s.L>=m.steps?'ok':'')+'">Learn '+s.L+'/'+m.steps+'</span></div>':'')+'</div>';
+ $('cards').innerHTML=GR.map((g,gi)=>'<section class="grp" style="--gc:'+g[2]+'"><h3><b>Unit '+(gi+1)+'</b>'+g[0]+'<span>'+g[1]+'</span></h3><div class="cards">'+MODS.slice(gi*4,gi*4+4).map((m,k)=>{const i=gi*4+k;const s=stats(m);if(isOpen(i)){if(s.a!=null&&s.a>=80)passed++;if(s.L>=m.steps)learned++}
+  if(!isOpen(i))return '<div class="card locked" aria-disabled="true"><svg viewBox="0 0 300 120" aria-hidden="true">'+m.art+'</svg><span class="n">Module '+(i+1)+'</span><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="lock"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="2" fill="currentColor"/><path d="M4 8V5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pass the Module '+i+' assessment to unlock</div></div>';
   return '<a class="card" href="#'+m.id+'"><svg viewBox="0 0 300 120" aria-hidden="true">'+m.art+'</svg><span class="n">Module '+(i+1)+'</span><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="bar" title="Progress"><i style="width:'+Math.round(s.L/m.steps*50+(s.a!=null&&s.a>=80?50:0))+'%"></i></div><div class="st"><span class="'+(s.L>=m.steps?'ok':'')+'">Learn '+s.L+'/'+m.steps+'</span>'+(s.p!=null?'<span>Best practice '+s.p+'</span>':'')+(s.a!=null?'<span class="'+(s.a>=80?'ok':'')+'">Assessment '+s.a+(s.a>=80?', passed':'')+'</span>':'<span>No assessment yet</span>')+'</div></a>'}).join('')+'</div></section>').join('');
  $('sum').innerHTML='<div><b>'+MODS.length+'</b><span>modules</span></div><div><b>'+learned+'</b><span>lessons finished</span></div><div><b>'+passed+'</b><span>assessments passed</span></div>'}
 const passedM=m=>{const a=get('bb-best-'+m.id+'-assessment');return a!=null&&+a>=80};
@@ -182,7 +181,6 @@ function route(){let id=location.hash.slice(1),m=MODS.find(x=>x.id===id);
   w.hidden=false;$('home').hidden=true}
  else{$('modw').hidden=true;$('home').hidden=false;home()}}
 addEventListener('hashchange',route);
-$('reset').onclick=()=>{if(!confirm('Erase all lesson check-offs and scores on this browser?'))return;try{Object.keys(localStorage).filter(k=>k.startsWith('bb-')&&k!=='bb-unlock-all').forEach(k=>localStorage.removeItem(k))}catch(_){}home()};
 $('demo').checked=demo();$('demo').onchange=e=>{try{localStorage.setItem('bb-unlock-all',e.target.checked?'1':'0')}catch(_){}home()};
 route();
 }
