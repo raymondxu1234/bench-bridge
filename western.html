@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge western blot</title>
+<meta name="claude:search" content="Bench Bridge western blot module: activate PVDF in methanol, build the transfer sandwich in the right order, transfer cold with the cassette the right way round, check with Ponceau S, block with milk or BSA, dilute and incubate the primary antibody overnight, wash with TBST, pick a secondary antibody that matches the primary's host species, detect with ECL without overexposing, identify the target band and normalize to a loading control. Practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+@keyframes w1{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes w2{0%,20%{transform:translateX(-50px)}60%,100%{transform:translateX(0)}}
+@keyframes w3{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes w4{0%,30%{opacity:.1}70%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const LAYERS=[['sponge','Sponge','#2b2f36'],['paper','Filter paper','#f3f4f6'],['gel','Gel','#cfe0f7'],['mem','Membrane','#fbfbf8'],['paper','Filter paper','#f3f4f6'],['sponge','Sponge','#2b2f36']];
+const stack=(n)=>LAYERS.slice(0,n).map((l,i)=>'<rect x="'+(30+i*17)+'" y="24" width="13" height="84" rx="2" fill="'+l[2]+'" stroke="#8a93a0"/>').join('');
+const blotArt=(extra)=>'<rect x="26" y="14" width="108" height="104" rx="4" fill="#f4f4f1" stroke="#8a93a0" stroke-width="2"/>'+(extra||'');
+const STEPS=[
+ {h:'Prepare the membrane',p:'Wet a PVDF membrane in methanol for about 30 seconds to activate it, then soak it, the filter papers and the sponges in cold transfer buffer. Handle the membrane only with forceps.',x:['Don\'t skip activating the PVDF in methanol','Don\'t touch the membrane with your fingers'],
+  art:'<rect x="30" y="60" width="100" height="44" rx="6" fill="#e8f3ff" stroke="#8e99aa" stroke-width="2"/><rect class="a" x="56" y="40" width="48" height="56" fill="#fbfbf8" stroke="#8a93a0" style="animation-name:w3;transform-origin:80px 68px"/><path d="M110 10l-24 36M116 12l-26 36" stroke="#6b7480" stroke-width="3"/>'},
+ {h:'Build the sandwich from the black side',p:'Open the cassette with the black side down. Stack: sponge, filter paper, gel, membrane, filter paper, sponge. Roll out every air bubble between the gel and the membrane before you close it.',x:['Don\'t build the sandwich in the wrong order','Don\'t put the membrane on the wrong side of the gel','Don\'t leave air bubbles in the sandwich'],
+  art:stack(6)+'<text x="36" y="122" font-size="9" font-weight="700" fill="#2b2f36">black (−)</text><text x="112" y="122" font-size="9" font-weight="700" fill="#d23">red (+)</text>'},
+ {h:'Transfer cold, the right way round',p:'Proteins are negative, so they move toward red (+). That\'s why the membrane sits on the red side of the gel. Put the cassette in with black to black, add an ice pack, and run about 100 V for 60 minutes. Then stain with Ponceau S to check the transfer worked.',x:['Don\'t put the cassette in the wrong way round','Don\'t transfer without cooling','Don\'t cut the transfer short','Don\'t skip the Ponceau S check'],
+  art:blotArt([0,1,2,3].map(i=>'<rect class="a" x="'+(36+i*24)+'" y="26" width="18" height="84" rx="2" fill="#f2b8c0" style="animation-name:w1"/>').join(''))},
+ {h:'Block the membrane',p:'Rock the membrane in 5% non-fat milk in TBST for an hour. That coats the empty spots so antibodies only stick to your protein. For a phospho-specific antibody, block with 5% BSA instead, because milk contains phosphoproteins.',x:['Don\'t skip blocking','Don\'t block with milk when you\'re using a phospho-specific antibody'],
+  art:'<rect x="20" y="50" width="120" height="60" rx="8" fill="#f6f2e6" stroke="#8e99aa" stroke-width="2"/><rect class="a" x="46" y="64" width="68" height="34" fill="#fbfbf8" stroke="#8a93a0" style="animation-name:w3;transform-origin:80px 80px"/>'},
+ {h:'Primary antibody, overnight at 4 °C',p:'Dilute the primary antibody as the datasheet says. For 1:1000 in 10 mL, that\'s 10 µL. Incubate overnight at 4 °C on a rocker.',x:['Don\'t add the wrong volume of primary antibody','Don\'t cut the primary incubation short'],
+  art:'<text x="80" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#1240e0">10 mL ÷ 1000</text><text class="a" x="80" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#ff5a36" style="animation-name:w1">= 10 µL</text><text x="80" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#4d5768">overnight · 4 °C</text>'},
+ {h:'Wash three times',p:'Wash in TBST three times, 5 minutes each, after the primary antibody and again after the secondary. Unbound antibody left on the membrane makes a dark, dirty background.',x:['Don\'t wash fewer than three times'],
+  art:[0,1,2].map(i=>'<rect class="a" x="'+(20+i*44)+'" y="50" width="36" height="50" rx="6" fill="#e8f3ff" stroke="#8e99aa" style="animation-name:w1;animation-delay:'+(i*.3)+'s"/>').join('')},
+ {h:'Secondary must match the primary\'s species',p:'If the primary was raised in rabbit, use an anti-rabbit secondary. A mouse primary needs anti-mouse. HRP on the secondary makes the light you detect. Dilute as listed (for example 1:5000) and incubate 1 hour at room temperature.',x:['Don\'t use a secondary against the wrong species','Don\'t add the wrong volume of secondary antibody'],
+  art:'<path d="M60 90V60l-12-16M60 60l12-16" stroke="#2f6fe4" stroke-width="5" fill="none" stroke-linecap="round"/><g class="a" style="animation-name:w2"><path d="M110 40v26l-10 14M110 66l10 14" stroke="#ff5a36" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="110" cy="34" r="6" fill="#ffd166"/></g>'},
+ {h:'Detect, then read it properly',p:'Add ECL and image. Use an exposure where no band is maxed out, because saturated bands can\'t be compared. Check that the target is at the right size. Then compare each sample\'s target to its loading control (like GAPDH), not just band against band.',x:['Don\'t overexpose the blot','Don\'t pick the wrong band as your target','Don\'t read the change without normalizing to the loading control'],
+  art:blotArt('<rect x="40" y="44" width="30" height="6" rx="3" fill="#30343c"/><rect class="a" x="86" y="44" width="30" height="8" rx="3" fill="#30343c" style="animation-name:w4"/><rect x="40" y="88" width="30" height="5" rx="2" fill="#30343c"/><rect x="86" y="88" width="30" height="5" rx="2" fill="#30343c"/>')},
+];
+const WHY=[["Membrane prep","PVDF repels water until methanol opens it up. Without that, proteins can't bind. Skin oils and proteins on your fingers show up as blotches."],
+["Sandwich order","Current runs from black to red. The membrane has to sit between the gel and the red side to catch proteins on their way out. Bubbles block the current, so you get blank spots."],
+["Cold, complete transfer","Transfer makes heat, and hot buffer warps the gel and can melt the setup. Ponceau shows whether protein actually reached the membrane before you spend a day on antibodies."],
+["Blocking","Membranes stick to any protein, including antibodies. Blocking fills the empty spots so the only thing that holds antibody is your target. Milk's phosphoproteins soak up phospho-antibodies."],
+["Primary antibody","The dilution and time are tuned for a strong, specific signal. Too little or too short and the band is faint or missing."],
+["Washing","Leftover antibody that isn't bound to your target gives a high background that hides weak bands."],
+["Matching secondary","A secondary only recognizes antibodies from one species. The wrong one doesn't bind your primary at all, so there's no signal."],
+["Reading the blot","Saturated bands all look equally black. Other bands can be non-specific. Lanes rarely have exactly equal protein, which is why you normalize to a loading control."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const STAGES=['Prepare','Sandwich','Transfer','Block','Antibodies','Detect','Read'];
+const LADK=[250,150,100,75,50,37,25,20,15];
+let api,st;
+function mkTask(p){if(p)return {tgt:{n:'Akt',kd:60},phos:false,host:'rabbit',dil1:1000,vol:10,dil2:5000,lc:{n:'GAPDH',kd:37},ratio:2.5,load:[1,1],extra:[110,28]};
+ const T=R([{n:'Akt',kd:60},{n:'ERK1/2',kd:42},{n:'β-catenin',kd:92},{n:'p53',kd:53},{n:'EGFR',kd:175},{n:'LC3B',kd:15}]),phos=Math.random()<.4;
+ return {tgt:{n:(phos?'phospho-':'')+T.n,kd:T.kd},phos,host:R(['rabbit','mouse']),dil1:R([500,1000,2000]),vol:R([5,10]),dil2:R([2000,5000,10000]),lc:T.kd===37||T.kd===42?{n:'Vinculin',kd:124}:R([{n:'GAPDH',kd:37},{n:'β-actin',kd:42}]),ratio:R([0.35,1,2.5]),load:R([[1,1],[1,0.6],[0.6,1]]),extra:[R([110,140,85]),R([28,30,20])].filter(k=>Math.abs(k-T.kd)>12)}}
+function mount(root,A){
+ api=A;st=A.st;window.__st=()=>st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,meoh:false,soak:false,hold:null,layers:[],rolled:false,closed:false,orient:null,xfer:null,ponc:false,block:null,p1v:'',p1ok:null,p1t:null,w1:0,sec:null,p2v:'',p2ok:null,w2:0,ecl:false,expo:null,ansB:null,ansC:null,f:{}});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="wsv" viewBox="0 0 880 300" role="img" aria-label="Western blot transfer and membrane"></svg><div class="ctl" id="wctl"></div>';
+ render();
+}
+const want=['sponge','paper','gel','mem','paper','sponge'];
+const blank=()=>st.f.noact||st.f.memside||st.f.orient||st.f.secwrong;
+const A={
+ meoh(){if(st.meoh)return;st.meoh=true;api.log('ok','PVDF wetted in methanol, 30 s. It turned translucent.');render()},
+ soak(){if(st.soak)return;st.soak=true;api.log('ok','Membrane, filter papers and sponges soaking in cold transfer buffer.');render()},
+ hold(v){if(st.hold)return;st.hold=v;if(v==='fingers')api.mistake('Touched the membrane with your fingers.','Skin oils and proteins leave blotches that show up on the final image. Use forceps.');else api.log('ok','Handling the membrane with forceps.');render()},
+ layer(k){if(st.closed)return;if(st.layers.length>=6)return api.log('info','The cassette is full.'),render();st.layers.push(k);render()},
+ undo(){if(st.closed)return;st.layers.pop();render()},
+ roll(){if(st.layers.length<4)return api.log('info','Add the layers first.'),render();st.rolled=true;api.log('ok','Rolled out the bubbles.');render()},
+ close(){if(st.closed)return;if(st.layers.length<6)return api.log('info','Add all six layers first.'),render();
+  if(!st.meoh){st.f.noact=1;api.mistake('Skipped activating the PVDF in methanol.','Dry PVDF repels water, so proteins can\'t bind to it. Wet it in methanol first.')}
+  const g=st.layers.indexOf('gel'),m=st.layers.indexOf('mem');
+  if(m>=0&&g>=0&&m<g){st.f.memside=1;api.mistake('Put the membrane on the wrong side of the gel.','Proteins move toward red. With the membrane on the black side, they went straight out the other side into the filter paper.')}
+  else if(st.layers.join()!==want.join())api.mistake('Built the sandwich in the wrong order.','From the black side it\'s sponge, filter paper, gel, membrane, filter paper, sponge.');
+  if(!st.rolled){st.f.bubbles=1;api.mistake('Left air bubbles in the sandwich.','Bubbles block the current, so you get blank spots on the blot.')}
+  st.closed=true;api.log('ok','Cassette closed.');render()},
+ orient(v){if(st.orient)return;if(!st.closed)return api.log('info','Close the cassette first.'),render();st.orient=v;if(v==='wrong'){st.f.orient=1;api.mistake('Put the cassette in the wrong way round.','Black has to face black. Backwards, the proteins ran out of the gel away from the membrane.')}else api.log('ok','Cassette in, black to black.');render()},
+ xfer(v){if(st.xfer)return;if(!st.orient)return api.log('info','Put the cassette in the tank first.'),render();st.xfer=v;
+  if(v==='hot')api.mistake('Transferred without cooling.','An hour at 100 V heats the buffer, which warps the gel and gives patchy transfer. Add an ice pack.');
+  if(v==='short'){st.f.short=1;api.mistake('Cut the transfer short.','10 minutes moves only the smallest proteins. Run the full hour.')}
+  api.log('ok','Transfer done.');render()},
+ ponc(){if(!st.xfer)return api.log('info','Transfer first.'),render();st.ponc=true;api.log(blank()?'warn':'ok',blank()?'Ponceau S: the membrane is blank. Nothing transferred.':'Ponceau S: pink lanes all the way down. The transfer worked. Rinsed off with TBST.');render()},
+ block(v){if(st.block)return;st.block=v;if(v==='none'){st.f.noblock=1;api.mistake('Skipped blocking.','Antibody stuck all over the membrane, giving a dark background.')}else if(v==='milk'&&st.task.phos){st.f.milk=1;api.mistake('Blocked with milk for a phospho-specific antibody.','Casein in milk is a phosphoprotein that soaks up the antibody. Use 5% BSA.')}else api.log('ok','Blocked 1 h in 5% '+(v==='milk'?'milk':'BSA')+' in TBST.');render()},
+ p1(){if(st.p1ok!=null)return;const v=+$('p1v').value;st.p1v=$('p1v').value;if(!(v>0))return api.log('info','Enter the antibody volume.'),render();const tv=st.task.vol*1000/st.task.dil1;st.p1ok=Math.abs(v-tv)<0.051;
+  if(!st.p1ok)api.mistake('Added the wrong volume of primary antibody.',st.task.vol+' mL at 1:'+st.task.dil1+' is '+st.task.vol+',000 ÷ '+st.task.dil1+' = '+tv+' µL.');else api.log('ok','Added '+tv+' µL primary to '+st.task.vol+' mL.');render()},
+ p1t(v){if(st.p1t)return;if(st.p1ok==null)return api.log('info','Add the primary antibody first.'),render();st.p1t=v;if(v==='short'){st.f.faint=1;api.mistake('Cut the primary incubation short.','10 minutes isn\'t enough for the antibody to find its target. Incubate overnight at 4 °C.')}else api.log('ok','Overnight at 4 °C on the rocker.');render()},
+ w(n){const k=n===1?'w1':'w2';if(st[k]>=3)return api.log('info','Already washed three times.'),render();st[k]++;api.log('ok','TBST wash '+st[k]+' of 3, 5 min.');render()},
+ sec(v){if(st.sec)return;if(!st.p1t)return api.log('info','Finish the primary first.'),render();if(st.w1<3){st.f.dirty=1;api.mistake('Washed fewer than three times.','Leftover antibody makes a dark, dirty background. Three 5 minute washes each time.','wash')}
+  st.sec=v;if(v!==st.task.host){st.f.secwrong=1;api.mistake('Used a secondary against the wrong species.','Your primary was raised in '+st.task.host+', so it needs an anti-'+st.task.host+' secondary.')}else api.log('ok','Anti-'+v+' HRP secondary.');render()},
+ p2(){if(st.p2ok!=null)return;if(!st.sec)return api.log('info','Pick the secondary first.'),render();const v=+$('p2v').value;st.p2v=$('p2v').value;if(!(v>0))return api.log('info','Enter the secondary volume.'),render();const tv=st.task.vol*1000/st.task.dil2;st.p2ok=Math.abs(v-tv)<0.051;
+  if(!st.p2ok)api.mistake('Added the wrong volume of secondary antibody.',st.task.vol+' mL at 1:'+st.task.dil2+' = '+tv+' µL.');else api.log('ok','Added '+tv+' µL secondary, 1 h at room temperature.');render()},
+ ecl(){if(st.ecl)return;if(st.w2<3){st.f.dirty=1;api.mistake('Washed fewer than three times.','Leftover antibody makes a dark, dirty background. Three 5 minute washes each time.','wash')}st.ecl=true;api.log('ok','ECL on, 1 min.');render()},
+ expo(v){if(st.expo)return;if(!st.ecl)return api.log('info','Add ECL first.'),render();st.expo=v;if(v==='long'&&!blank()){st.f.sat=1;api.mistake('Overexposed the blot.','The bands are maxed-out black, so you can\'t compare them. Use a shorter exposure.')}api.log('ok','Imaged.');render()},
+ ansB(kd){if(st.ansB!=null)return;st.ansB=kd;if(kd===st.task.tgt.kd)api.log('ok','Right, '+st.task.tgt.n+' is '+kd+' kDa.');else api.mistake('Picked the wrong band as your target.',st.task.tgt.n+' is '+st.task.tgt.kd+' kDa. The '+kd+' kDa band is something else the antibody also catches.');render()},
+ ansC(v){if(st.ansC!=null)return;st.ansC=v;const tr=truth();if(v===tr)api.log('ok','Correct.');else api.mistake('Read the change without normalizing to the loading control.',explain());render()},
+ next(){const s=st.stage;
+  if(s===0&&(!st.soak||!st.hold))return api.log('info',!st.soak?'Soak everything in transfer buffer.':'Decide how to handle the membrane.'),render();
+  if(s===1&&!st.closed)return api.log('info','Finish and close the sandwich.'),render();
+  if(s===2){if(!st.xfer)return api.log('info','Run the transfer first.'),render();if(!st.ponc)api.mistake('Skipped the Ponceau S check.','Without it you won\'t know whether the transfer worked until a day of antibody work later.')}
+  if(s===3&&!st.block)return api.log('info','Block the membrane first.'),render();
+  if(s===4&&st.p2ok==null)return api.log('info','Finish the primary, washes and secondary.'),render();
+  if(s===5&&!st.expo)return api.log('info','Detect and image first.'),render();
+  st.stage++;render()},
+ finish(){if(!blank()&&(st.ansB==null||st.ansC==null))return api.log('info','Answer both questions first.'),render();api.finish('');render()},
+};
+function truth(){const t=st.task;return t.ratio>1.5?'up':t.ratio<0.6?'down':'same'}
+function explain(){const t=st.task,raw=t.ratio*t.load[1]/t.load[0];return 'Divide each target band by its '+t.lc.n+' band. Treated ÷ control comes to about '+t.ratio+'×, so it '+(truth()==='up'?'went up':truth()==='down'?'went down':'didn\'t really change')+(Math.abs(raw-t.ratio)>.2?', even though the raw bands '+(raw>t.ratio?'look stronger':'look weaker')+' because the lanes weren\'t loaded equally':'')+'.'}
+function render(){
+ if(!st)return;const s=st.stage,t=st.task;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='';
+ if(s<=2){
+  // cassette
+  h+='<rect x="60" y="40" width="80" height="200" rx="6" fill="#2b2f36"/><text x="100" y="262" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="700" fill="#4d5768">black (−)</text>';
+  st.layers.forEach((k,i)=>{const L=LAYERS.find(x=>x[0]===k);h+='<rect x="'+(150+i*48)+'" y="44" width="40" height="192" rx="4" fill="'+L[2]+'" stroke="#8a93a0" stroke-width="2"/><text x="'+(174+i*48)+'" y="222" text-anchor="start" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="'+(k==='sponge'?'#fff':'#4d5768')+'" transform="rotate(-90 '+(170+i*48)+' 222)">'+L[1]+'</text>'});
+  if(st.layers.length>=4&&!st.rolled)for(let k=0;k<5;k++)h+='<circle cx="'+(150+st.layers.length*24)+'" cy="'+(70+k*36)+'" r="5" fill="#fff" stroke="#9aa1ad"/>';
+  h+='<rect x="450" y="40" width="80" height="200" rx="6" fill="#d23" opacity="'+(st.closed?1:.35)+'"/><text x="490" y="262" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="700" fill="#4d5768">red (+)</text>';
+  if(s===0){h+='<rect x="580" y="160" width="250" height="80" rx="10" fill="#e8f3ff" stroke="#8e99aa" stroke-width="2"/><rect x="650" y="'+(st.meoh?176:120)+'" width="110" height="50" fill="'+(st.meoh?'#eef3fb':'#fbfbf8')+'" stroke="#8a93a0" stroke-width="2"/><text x="705" y="270" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">PVDF '+(st.meoh?'(activated)':'(dry)')+'</text>'}
+  if(s===2&&st.ponc){h='<rect x="250" y="30" width="380" height="240" rx="6" fill="#f4f4f1" stroke="#8a93a0" stroke-width="2"/>';if(!blank())for(let i=0;i<3;i++)h+='<rect x="'+(290+i*110)+'" y="50" width="70" height="200" rx="4" fill="#f2b8c0" opacity="'+(st.f.short?.4:.85)+'"/>';h+='<text x="440" y="292" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">Ponceau S stain</text>'}
+ }else{
+  // membrane / blot
+  const dark=s>=5&&st.expo;h+='<rect x="250" y="20" width="380" height="260" rx="6" fill="'+(dark?(st.f.noblock?'#9aa0a8':st.f.dirty?'#c9cdd2':'#eef0ee'):'#f4f4f1')+'" stroke="#8a93a0" stroke-width="2"/>';
+  if(s===3&&st.block)h+='<text x="440" y="150" text-anchor="middle" font-family="Lato,sans-serif" font-size="14" font-weight="600" fill="#6b7480">Blocked in '+(st.block==='none'?'nothing':st.block==='milk'?'5% milk':'5% BSA')+'</text>';
+  if(dark&&!blank()){const y=kd=>40+(Math.log10(300)-Math.log10(kd))/(Math.log10(300)-Math.log10(10))*220;
+   LADK.forEach(kd=>h+='<path d="M262 '+y(kd)+'h22" stroke="#7b8491" stroke-width="2"/><text x="244" y="'+(y(kd)+4)+'" text-anchor="end" font-family="Lato,sans-serif" font-size="10" fill="#4d5768">'+kd+'</text>');
+   const sat=st.f.sat,base=st.f.faint?0.3:1;const lanes=[[0,1],[1,t.ratio]];
+   lanes.forEach(([li,r])=>{const x=330+li*150,load=t.load[li];
+    const ti=Math.min(1,0.55*r*load*base);h+='<rect x="'+x+'" y="'+(y(t.tgt.kd)-(sat?7:4))+'" width="90" height="'+(sat?14:8)+'" rx="4" fill="#20242b" opacity="'+(sat?1:Math.max(.12,ti)).toFixed(2)+'"/>';
+    t.extra.forEach(kd=>h+='<rect x="'+x+'" y="'+(y(kd)-3)+'" width="90" height="6" rx="3" fill="#20242b" opacity="'+(sat?.9:.35*base)+'"/>');
+    const li2=Math.min(1,0.7*load);h+='<rect x="'+x+'" y="'+(y(t.lc.kd)-4)+'" width="90" height="8" rx="4" fill="#20242b" opacity="'+(sat?1:li2).toFixed(2)+'"/>';
+    h+='<text x="'+(x+45)+'" y="16" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="700" fill="#4d5768">'+(li?'Treated':'Control')+'</text>'});
+   h+='<text x="640" y="'+(y(t.lc.kd)+4)+'" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="#4d5768">'+t.lc.n+'</text>'}
+  if(dark&&blank())h+='<text x="440" y="150" text-anchor="middle" font-family="Lato,sans-serif" font-size="14" font-weight="600" fill="#6b7480">No signal</text>';
+ }
+ $('wsv').innerHTML=h;
+ api.stat('<dl><dt>Membrane</dt><dd>PVDF'+(st.meoh?', activated':'')+(st.soak?', soaked':'')+'</dd><dt>Sandwich</dt><dd>'+st.layers.length+' of 6 layers'+(st.closed?', closed':'')+'</dd><dt>Antibodies</dt><dd>'+(st.p1t?'primary done':'—')+(st.sec?', anti-'+st.sec+' secondary':'')+'</dd><dt>Washes</dt><dd>'+st.w1+' + '+st.w2+'</dd></dl>');
+ api.task('Blot for '+t.tgt.n+' ('+t.tgt.kd+' kDa) in Control and Treated lysates, with '+t.lc.n+' as the loading control. Primary: '+t.host+', 1:'+t.dil1+'. Secondary: HRP, 1:'+t.dil2+'. Antibody solutions are '+t.vol+' mL.',hint(),[s,STAGES.length]);
+ ctl();
+}
+function hint(){const s=st.stage,t=st.task;
+ if(s===0){if(!st.meoh)return 'Activate the PVDF in methanol.';if(!st.soak)return 'Soak the stack in transfer buffer.';if(!st.hold)return 'Use forceps.';return 'Next: sandwich.'}
+ if(s===1){if(st.layers.length<6){const nx=LAYERS[st.layers.length];if(st.layers.join()!==want.slice(0,st.layers.length).join())return 'Order is off. Use Undo.';return 'Add: '+nx[1].toLowerCase()+'.'}if(!st.rolled)return 'Roll out the bubbles.';if(!st.closed)return 'Close the cassette.';return 'Next: transfer.'}
+ if(s===2){if(!st.orient)return 'Black side to the black electrode.';if(!st.xfer)return '100 V, 60 min, with an ice pack.';if(!st.ponc)return 'Check it with Ponceau S.';return 'Next: block.'}
+ if(s===3)return st.block?'Next: antibodies.':t.phos?'Phospho-specific antibody, so block with BSA.':'Block in 5% milk.';
+ if(s===4){if(st.p1ok==null)return t.vol+',000 ÷ '+t.dil1+' µL of primary.';if(!st.p1t)return 'Overnight at 4 °C.';if(st.w1<3&&!st.sec)return 'Wash in TBST.';if(!st.sec)return 'Primary is '+t.host+', so anti-'+t.host+'.';if(st.p2ok==null)return t.vol+',000 ÷ '+t.dil2+' µL of secondary.';return 'Next: detect.'}
+ if(s===5){if(st.w2<3&&!st.ecl)return 'Wash 3 times after the secondary.';if(!st.ecl)return 'Add ECL.';if(!st.expo)return 'Auto exposure.';return 'Next: read.'}
+ if(blank())return 'Nothing to read on this blot. Press Finish.';if(st.ansB==null)return t.tgt.n+' is '+t.tgt.kd+' kDa. Line it up with the ladder.';if(st.ansC==null)return 'Compare each target band to its own '+t.lc.n+' band.';return 'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage,t=st.task;let k='';
+ if(s===0)k='<div class="row"><span class="k">Membrane</span>'+B('meoh','Wet PVDF in methanol, 30 s',st.meoh)+B('soak','Soak everything in cold transfer buffer',st.soak)+'</div><div class="row"><span class="k">Handle with</span>'+B('hf','Forceps',!!st.hold,'',st.hold==='forceps')+B('hg','Gloved fingers',!!st.hold,'',st.hold==='fingers')+'</div>';
+ if(s===1)k='<div class="row"><span class="k">Add layer</span>'+[['sponge','Sponge'],['paper','Filter paper'],['gel','Gel'],['mem','Membrane']].map(([id,n])=>B('L-'+id,n,st.closed)).join('')+B('undo','Undo',st.closed||!st.layers.length)+'</div><div class="row"><span class="k">Finish</span>'+B('roll','Roll out bubbles',st.rolled||st.closed)+B('close','Close the cassette',st.closed)+'</div>';
+ if(s===2)k='<div class="row"><span class="k">Tank</span>'+B('ob','Black side to black electrode',!!st.orient,'',st.orient==='right')+B('ow','Black side to red electrode',!!st.orient,'',st.orient==='wrong')+'</div><div class="row"><span class="k">Transfer</span>'+B('x1','100 V, 60 min, ice pack',!!st.xfer)+B('x2','100 V, 60 min, no ice pack',!!st.xfer)+B('x3','100 V, 10 min',!!st.xfer)+'</div><div class="row"><span class="k">Check</span>'+B('ponc','Stain with Ponceau S',st.ponc||!st.xfer)+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Block, 1 h</span>'+B('bm','5% milk in TBST',!!st.block,'',st.block==='milk')+B('bb','5% BSA in TBST',!!st.block,'',st.block==='bsa')+B('bn','Skip blocking',!!st.block)+'</div>';
+ if(s===4)k='<div class="row"><span class="k">Primary</span><input class="n" id="p1v" type="number" step="0.1" value="'+st.p1v+'" aria-label="Primary antibody volume in microliters"'+(st.p1ok!=null||ov?' disabled':'')+'><span class="note">µL into '+t.vol+' mL</span>'+B('p1','Add',st.p1ok!=null)+B('t1','Overnight, 4 °C',!!st.p1t)+B('t2','10 min, room temp',!!st.p1t)+'</div>'
+  +'<div class="row"><span class="k">Wash</span>'+B('w1','TBST 5 min ('+st.w1+'/3)',st.w1>=3||!st.p1t||!!st.sec)+'</div>'
+  +'<div class="row"><span class="k">Secondary</span>'+B('sr','Anti-rabbit HRP',!!st.sec,'',st.sec==='rabbit')+B('sm','Anti-mouse HRP',!!st.sec,'',st.sec==='mouse')+'<input class="n" id="p2v" type="number" step="0.1" value="'+st.p2v+'" aria-label="Secondary antibody volume in microliters"'+(st.p2ok!=null||ov?' disabled':'')+'><span class="note">µL</span>'+B('p2','Add, 1 h',st.p2ok!=null)+'</div>';
+ if(s===5)k='<div class="row"><span class="k">Wash</span>'+B('w2','TBST 5 min ('+st.w2+'/3)',st.w2>=3||st.ecl)+'</div><div class="row"><span class="k">Detect</span>'+B('ecl','Add ECL',st.ecl)+B('ea','Auto exposure',!!st.expo)+B('el','10 min exposure',!!st.expo)+'</div>';
+ if(s===6){if(blank())k='<p class="note">No signal on this blot, so there\'s nothing to read.</p>';else{const opts=[t.tgt.kd,...t.extra].sort((a,b)=>b-a);
+  k='<p class="lbl" style="margin:4px 0 -4px">Which band is '+t.tgt.n+'?</p><div class="row">'+opts.map(kd=>'<button class="b" data-qb="'+kd+'" aria-pressed="'+(st.ansB===kd)+'"'+(st.ansB!=null||ov?' disabled':'')+'>The ~'+kd+' kDa band</button>').join('')+'</div>'
+  +'<p class="lbl" style="margin:4px 0 -4px">After normalizing to '+t.lc.n+', what did treatment do to '+t.tgt.n+'?</p><div class="row">'+[['up','Went up'],['same','No real change'],['down','Went down']].map(([v,x])=>'<button class="b" data-qc="'+v+'" aria-pressed="'+(st.ansC===v)+'"'+(st.ansC!=null||ov?' disabled':'')+'>'+x+'</button>').join('')+'</div>'}
+  k+='<div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>'}
+ else k+='<div class="row"><span class="k"></span>'+B('next','Next: '+STAGES[s+1].toLowerCase(),false,'pri')+'</div>';
+ $('wctl').innerHTML=k;
+ const map={meoh:A.meoh,soak:A.soak,hf:()=>A.hold('forceps'),hg:()=>A.hold('fingers'),undo:A.undo,roll:A.roll,close:A.close,ob:()=>A.orient('right'),ow:()=>A.orient('wrong'),x1:()=>A.xfer('ok'),x2:()=>A.xfer('hot'),x3:()=>A.xfer('short'),ponc:A.ponc,bm:()=>A.block('milk'),bb:()=>A.block('bsa'),bn:()=>A.block('none'),p1:A.p1,t1:()=>A.p1t('on'),t2:()=>A.p1t('short'),w1:()=>A.w(1),w2:()=>A.w(2),sr:()=>A.sec('rabbit'),sm:()=>A.sec('mouse'),p2:A.p2,ecl:A.ecl,ea:()=>A.expo('auto'),el:()=>A.expo('long'),next:A.next,fin:A.finish};
+ ['sponge','paper','gel','mem'].forEach(id=>map['L-'+id]=()=>A.layer(id));
+ $('wctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('wctl').querySelectorAll('[data-qb]').forEach(b=>b.onclick=()=>A.ansB(+b.dataset.qb));
+ $('wctl').querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>A.ansC(b.dataset.qc));
+ [['p1v','p1v'],['p2v','p2v']].forEach(([id,k])=>{if($(id))$(id).oninput=e=>{st[k]=e.target.value}});
+}
+BB.module({id:'western',num:16,title:'Western blot',blurb:'Transfer your SDS-PAGE gel to a membrane, block, probe with primary and secondary antibodies, detect and read the result against a loading control.',
+ learnTitle:'How to do a western blot',intro:'Eight steps, from activating the membrane to normalizing your result.',
+ controls:'work through the stages shown above. Build the transfer sandwich by adding layers in order from the black side. Undo removes the last layer you added. At the end, read the blot and answer two questions.',
+ startMsg:'Start by preparing the membrane.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

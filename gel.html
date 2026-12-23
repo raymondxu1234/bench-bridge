@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge gel electrophoresis</title>
+<meta name="claude:search" content="Bench Bridge gel electrophoresis module: choose an agarose percentage, dissolve, pour with a comb, let it set, put the wells at the black negative end, cover with buffer, load samples with loading dye into the planned lanes with fresh tips, run at the right voltage, stop at the right time and read band sizes against a DNA ladder. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+.lane{cursor:pointer}
+.bub{animation:bub .8s linear infinite}
+@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+@keyframes g1{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes g2{0%,20%{fill:#e8e2c8}60%,100%{fill:#eef3ff}}
+@keyframes g3{0%,30%{transform:translateY(0)}60%,100%{transform:translateY(-26px)}}
+@keyframes g4{0%{transform:translateY(0)}100%{transform:translateY(70px)}}
+@keyframes g5{0%,25%{transform:translate(0,-30px)}55%,100%{transform:translate(0,0)}}
+@keyframes g6{0%,30%{height:0}70%,100%{height:8px}}
+@keyframes g7{0%{transform:translateY(0)}100%{transform:translateY(60px)}}
+@keyframes g8{0%,40%{opacity:.2}60%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+// ---------- Learn steps ----------
+const gelArt=(inner)=>'<rect x="22" y="18" width="116" height="96" rx="6" fill="#dfe7f3" stroke="#8e99aa" stroke-width="2"/>'+inner;
+const wells='<g fill="#5d6b80">'+[0,1,2,3,4].map(i=>'<rect x="'+(38+i*18)+'" y="30" width="12" height="5" rx="1"/>').join('')+'</g>';
+const STEPS=[
+ {h:'Pick the agarose percentage',p:'Match the gel to your fragment sizes: about 1% for 0.5 to 10 kb, 2% for 0.1 to 1 kb, 0.7% for very large DNA. A higher percentage separates small fragments better.',x:['Don\'t use the wrong percentage for your fragment sizes'],
+  art:'<rect x="30" y="30" width="34" height="80" rx="4" fill="#dfe7f3" stroke="#8e99aa" stroke-width="2"/><text x="47" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#1240e0">1%</text><rect x="96" y="30" width="34" height="80" rx="4" fill="#dfe7f3" stroke="#8e99aa" stroke-width="2"/><text x="113" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#1240e0">2%</text><g class="a" style="animation-name:g1"><path d="M38 40h18M38 52h18M38 70h18M38 94h18" stroke="#ff8a3d" stroke-width="3"/><path d="M104 46h18M104 62h18M104 84h18M104 104h18" stroke="#ff8a3d" stroke-width="3"/></g>'},
+ {h:'Dissolve fully, comb in, then pour',p:'Heat the agarose until it is completely clear, with no floating bits. Put the comb in the tray first, then pour.',x:['Don\'t pour before the agarose is fully dissolved','Don\'t pour without the comb in place'],
+  art:'<path d="M40 30h50l-6 70H46z" fill="#e8e2c8" stroke="#8e99aa" stroke-width="2" class="a" style="animation-name:g2"/><rect x="100" y="70" width="44" height="36" rx="4" fill="none" stroke="#8e99aa" stroke-width="2"/><rect x="104" y="64" width="36" height="6" fill="#5d6b80"/>'},
+ {h:'Let it set before pulling the comb',p:'The gel turns cloudy and firm when it has set, about 20 to 30 minutes on a real bench. Pull the comb straight up, slowly.',x:['Don\'t pull the comb before the gel has set'],
+  art:gelArt('<g class="a" style="animation-name:g3"><rect x="34" y="22" width="92" height="6" fill="#5d6b80"/>'+[0,1,2,3,4].map(i=>'<rect x="'+(38+i*18)+'" y="28" width="12" height="10" fill="#5d6b80"/>').join('')+'</g>')},
+ {h:'Wells at the black end, gel under buffer',p:'DNA is negatively charged, so it runs toward the red (+) electrode. Put the wells at the black (−) end, then add buffer until the gel is covered by a few millimeters.',x:['Don\'t put the wells at the red (+) end','Don\'t leave the top of the gel uncovered'],
+  art:'<rect x="14" y="20" width="132" height="94" rx="6" fill="#cfe0f7" stroke="#8e99aa" stroke-width="2"/><rect x="14" y="20" width="132" height="10" fill="#222"/><rect x="14" y="104" width="132" height="10" fill="#d23"/><text x="80" y="29" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">− black</text><text x="80" y="113" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">+ red</text><rect x="34" y="36" width="92" height="62" fill="#e8eef8" stroke="#8e99aa"/>'+wells.replace(/y="30"/g,'y="40"')+'<path class="a" d="M80 54v28" stroke="#1240e0" stroke-width="3" marker-end="url(#ar)" style="animation-name:g8"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1240e0"/></marker></defs>'},
+ {h:'Loading dye, fresh tip per sample',p:'Mix each sample with loading dye. The dye makes it dense enough to sink into the well and lets you watch the run. Use a new tip for every sample.',x:['Don\'t load a sample without loading dye','Don\'t reuse a tip between samples'],
+  art:'<path d="M60 26h22v40l-6 20h-10l-6-20z" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/><rect class="a" x="62" y="46" width="18" height="20" fill="#5b5be0" style="animation-name:g1"/><path d="M104 20h8l3 40h-14z" fill="#eef0f4" stroke="#8a93a0"/><path d="M104 60h8l-3 30h-2z" fill="#fff" stroke="#8a93a0" class="a" style="animation-name:g5"/>'},
+ {h:'Load into the well, follow your lane plan',p:'Steady the pipette with both hands. Put the tip just inside the well, under the buffer, and dispense slowly. Write down your lane plan first, with the ladder in lane 1, and follow it.',x:['Don\'t dispense above the well','Don\'t poke through the bottom of the well','Don\'t load a sample into the wrong lane'],
+  art:'<rect x="20" y="60" width="120" height="54" fill="#e8eef8" stroke="#8e99aa"/><rect x="40" y="60" width="16" height="10" fill="#5d6b80"/><rect x="72" y="60" width="16" height="10" fill="#5d6b80"/><rect x="104" y="60" width="16" height="10" fill="#5d6b80"/><g class="a" style="animation-name:g5"><path d="M76 8h8l2 54h-12z" fill="#eef0f4" stroke="#8a93a0"/></g><rect class="a" x="72" y="62" width="16" style="animation-name:g6" fill="#5b5be0"/>'},
+ {h:'Lid on, power on, watch it run',p:'Close the lid before you switch on the power, and check for bubbles at both electrodes. Most gels run at 80 to 150 V. Stop when the dye front is about two thirds to three quarters of the way down.',x:['Don\'t turn on the power with the lid off','Don\'t open the lid while the power is on','Don\'t run above 150 V','Don\'t stop before the dye front is halfway','Don\'t run the dye off the end of the gel'],
+  art:gelArt(wells+'<g class="a" style="animation-name:g7"><path d="M34 40h92" stroke="#5b5be0" stroke-width="4"/></g>')},
+ {h:'Read the bands against the ladder',p:'Under blue light or UV, compare each band to the ladder lane next to it. A band level with the ladder\'s 1,000 bp band is about 1 kb.',x:['Don\'t misread a band\'s size','Don\'t run a gel without a ladder'],
+  art:'<rect x="22" y="14" width="116" height="104" rx="6" fill="#141a26"/>'+[30,44,56,66,80,96].map(y=>'<path d="M34 '+y+'h22" stroke="#ffb36b" stroke-width="3"/>').join('')+'<path class="a" d="M80 56h22M112 80h22" stroke="#ffd9a8" stroke-width="4" style="animation-name:g8"/>'},
+];
+const WHY=[["Percentage sets the resolution","Agarose is a mesh. Tighter mesh (higher %) separates small fragments. Big fragments barely move through it and bunch up at the top."],
+["Fully dissolved, comb first","Undissolved bits make lumps that bend the bands. Without the comb you get no wells and have to pour the gel again."],
+["Wait for it to set","Pulling the comb from a soft gel tears the wells, and samples leak out the sides into smeared lanes."],
+["Run to red","DNA's phosphate backbone is negative, so it moves toward the positive (red) electrode. Wells at the red end send your DNA straight into the buffer."],
+["Loading dye","It adds glycerol so the sample sinks into the well instead of floating away, plus dyes you can watch move during the run."],
+["Gentle, accurate loading","Too high and the sample drifts off. Too deep and you puncture the gel so the DNA runs underneath. A lane plan is how you know which band is which sample."],
+["Voltage and time","Too hot and the gel warms and smears the bands. Too short and nothing separates. Too long and small fragments run out the bottom."],
+["The ladder is your ruler","Band size is only known by comparing to fragments of known size run on the same gel, under the same conditions."]];
+
+// ---------- simulation ----------
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const LAD={1:[250,500,750,1000,1500,2000,3000,4000,5000,6000,8000,10000],2:[100,200,300,400,500,600,700,800,900,1000,1500]};
+const STAGES=['Pour','Set up','Load','Run','Read'];
+const GX=150,LW=50,WY=96,WYR=300,GH=216; // lane 0 center at GX+15, wells y
+let api,st,tk;
+const now=()=>Date.now();
+const fmt=n=>n>=1000?(n/1000)+' kb':n+' bp';
+function mkTask(p){
+ if(p)return {pct:1,lad:1,samples:[{n:'A',s:3000},{n:'B',s:750},{n:'C',s:1500},{n:'D',s:500}],ask:['B','C']};
+ const small=Math.random()<.5,lad=small?2:1,pool=LAD[lad].slice(1,-1),n=R([3,4,5]),sizes=[];
+ while(sizes.length<n){const s=R(pool);if(!sizes.includes(s))sizes.push(s)}
+ const samples=sizes.map((s,i)=>({n:String.fromCharCode(65+i),s}));const ask=[];while(ask.length<2){const x=R(samples).n;if(!ask.includes(x))ask.push(x)}
+ return {pct:small?2:1,lad,samples,ask}}
+const plan=()=>['L',...st.task.samples.map(x=>x.n)];
+const sname=n=>n==='L'?'Ladder':'Sample '+n;
+const sname2=n=>n==='L'?'the ladder':'sample '+n;
+function mount(root,A){
+ api=A;st=A.st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,pct:null,heat:0,comb:false,poured:false,setAt:0,pulled:false,torn:false,orient:null,buffer:null,dye:false,tip:null,depth:null,sel:null,
+  lanes:Array(8).fill(null),volt:'',lid:false,on:false,p:0,hot:false,ans:{},noLadder:false});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="gsv" viewBox="0 0 880 400" role="img" aria-label="Top view of a gel box with a gel, wells and electrodes, next to a power supply"></svg><div class="ctl" id="gctl"></div>';
+ $('gsv').addEventListener('pointerdown',e=>{const l=e.target.closest('[data-lane]');if(!l||api.over)return;e.preventDefault();if(document.activeElement)document.activeElement.blur();load(+l.dataset.lane)});
+ clearInterval(tk);tk=setInterval(tick,200);
+ render();
+}
+function tick(){if(api.over||!st)return;
+ if(st.stage===0&&st.poured&&!st.pulled){render(true)}
+ if(st.on){const v=+st.volt;st.p+=0.2*(v/120)/10;
+  if(st.p>=1.06){st.p=1.06;st.on=false;api.mistake('Ran the dye off the gel.','The dye front ran out the bottom, and your smallest fragments went with it. Stop at about three quarters.','runoff');render();return}
+  render(true)}}
+const setFrac=()=>st.poured?Math.min(1,(now()-st.setAt)/4000):0;
+// --- actions
+const A={
+ pct(x){if(st.poured)return;st.pct=x;api.log('info',x+'% agarose measured into the flask.');render()},
+ heat(){if(!st.pct){api.log('info','Pick the agarose percentage first.');return render()}if(st.poured)return;st.heat=Math.min(2,st.heat+1);api.log(st.heat>=2?'ok':'info',st.heat>=2?'Fully dissolved: clear, no floating bits.':'Still cloudy with bits floating. Swirl and heat again.');render()},
+ comb(){if(st.poured)return;st.comb=true;api.log('ok','Comb in the tray.');render()},
+ pour(){if(st.poured)return;if(!st.pct){api.log('info','Pick the agarose percentage first.');return render()}
+  if(st.heat<2)api.mistake('Poured before the agarose dissolved.','The gel is lumpy, which bends and smears the bands. Heat until it is completely clear.');
+  if(!st.comb){api.mistake('Poured without the comb.','No comb means no wells. You had to pour it again with the comb in.');st.comb=true}
+  if(st.pct!==st.task.pct)api.mistake('Used the wrong agarose percentage.','For '+(st.task.lad===2?'fragments under 1 kb, 2%':'fragments of 0.5 to 10 kb, 1%')+' is the right choice.');
+  st.poured=true;st.setAt=now();api.log('ok','Poured. Now wait for it to set.');render()},
+ pull(){if(!st.poured){api.log('info','Pour the gel first.');return render()}if(st.pulled)return;
+  if(setFrac()<1){st.torn=true;api.mistake('Pulled the comb before the gel set.','The soft wells tore, so samples will leak and smear. Wait until the gel is cloudy and firm.')}else api.log('ok','Comb out. The wells look clean.');st.pulled=true;render()},
+ orient(x){if(st.stage!==1)return;st.orient=x;render()},
+ buffer(x){if(st.stage!==1)return;st.buffer=x;render()},
+ dye(){if(st.dye)return;st.dye=true;api.log('ok','Loading dye mixed into each sample.');render()},
+ tip(){if(st.tip&&!st.tip.n){api.log('info','You already have a fresh tip on.');return render()}st.tip={n:null};api.log('ok','Fresh tip on.');render()},
+ depth(x){st.depth=x;render()},
+ sel(n){st.sel=n;render()},
+ volt(){st.volt=$('vin').value},
+ lid(){if(st.on&&st.lid){api.mistake('Opened the lid with the power on.','The buffer is live while it runs. Switch the power off before you open the lid.');return render()}st.lid=!st.lid;api.log('info',st.lid?'Lid on.':'Lid off.');render()},
+ power(){if(st.on){st.on=false;api.log('info','Power off. The dye front is '+Math.round(Math.min(st.p,1)*100)+'% of the way down.');return render()}
+  st.volt=$('vin')?$('vin').value:st.volt;const v=+st.volt;if(!(v>=20&&v<=300)){api.log('info','Set a voltage first (20 to 300 V).');return render()}
+  if(!st.lid){api.mistake('Turned on the power with the lid off.','The buffer carries current. Put the lid on before you switch on.');return render()}
+  if(st.p>=1.06){api.log('info','The dye is already off the gel.');return render()}
+  if(v>150){st.hot=true;api.mistake('Ran the gel above 150 V.','The gel heats up and the bands smear and curve. Keep it between 80 and 150 V.')}
+  st.on=true;api.log('ok','Running at '+v+' V. Bubbles at both electrodes.');render()},
+ ans(n,v){if(st.ans[n]!=null)return;const s=st.task.samples.find(x=>x.n===n).s;st.ans[n]=v;
+  if(v===s)api.log('ok','Sample '+n+' is about '+fmt(s)+'. Correct.');else api.mistake('Misread the size of sample '+n+'.','Its band lines up with the ladder\'s '+fmt(s)+' band, not '+fmt(v)+'.','read'+n);render()},
+ next(){
+  if(st.stage===0){if(!st.pulled){api.log('info',st.poured?'Pull the comb out once the gel has set.':'Pour the gel first.');return render()}}
+  if(st.stage===1){if(!st.orient||!st.buffer){api.log('info','Place the gel and add buffer first.');return render()}
+   if(st.orient==='red')api.mistake('Put the wells at the red (+) end.','DNA runs toward red. With the wells there, it runs straight out into the buffer.');
+   if(st.buffer==='low')api.mistake('Buffer didn\'t cover the gel.','The top of the gel dries and the current runs unevenly. Cover it by a few millimeters.')}
+  if(st.stage===2){const miss=st.task.samples.filter(x=>!st.lanes.some(l=>l&&l.n===x.n));if(miss.length){api.log('info','Load '+miss.map(x=>sname(x.n)).join(', ')+' first.');return render()}
+   if(!st.lanes.some(l=>l&&l.n==='L')){st.noLadder=true;api.mistake('Ran the gel without a ladder.','Without a ladder there is nothing to measure the bands against.')}}
+  if(st.stage===3){if(st.on){api.log('info','Switch the power off first.');return render()}if(st.p<=0){api.log('info','Run the gel first.');return render()}
+   if(st.p>1)api.mistake('Ran the dye off the gel.','The dye front ran out the bottom, and your smallest fragments went with it. Stop at about three quarters.','runoff');
+   if(st.p<.5)api.mistake('Stopped before the dye was halfway.','The bands had no room to separate. Run until the dye is about three quarters down.')}
+  st.stage++;st.tip=null;st.sel=null;render()},
+ finish(){if(api.over)return;const left=askable().filter(n=>st.ans[n]==null);if(left.length){api.log('info','Answer the question for sample '+left[0]+' first.');return render()}
+  clearInterval(tk);api.finish('<p class="note" style="margin:10px 0 0">'+(visible()?'Your gel is on the left.':'Nothing readable came out of this gel.')+'</p>');render()},
+};
+function load(i){
+ if(st.stage!==2){return}
+ if(!st.sel){api.log('info','Pick a sample first.');return render()}
+ if(!st.tip){api.log('info','Put a fresh tip on first.');return render()}
+ if(!st.depth){api.log('info','Choose how deep the tip goes.');return render()}
+ if(st.lanes[i]){api.log('info','Lane '+(i+1)+' is already loaded.');return render()}
+ const n=st.sel;if(st.lanes.some(l=>l&&l.n===n)){api.log('info',sname(n)+' is already loaded.');return render()}
+ let ok=true,smear=st.torn,contam=null;
+ if(st.tip.n&&st.tip.n!==n){contam=st.tip.n;api.mistake('Reused a tip between samples.','The last sample on the tip went into this well too. Fresh tip for every sample.','reuse')}
+ st.tip.n=n;
+ const exp=plan().indexOf(n);if(i!==exp)api.mistake('Loaded '+sname2(n)+' into the wrong lane.','Your plan puts it in lane '+(exp+1)+'. Off-plan lanes get misidentified.','lane');
+ if(n!=='L'&&!st.dye){ok=false;api.mistake('Loaded without loading dye.','Without dye the sample is too light. It floated out of the well.','nodye')}
+ if(st.depth==='above'){ok=false;api.mistake('Dispensed above the well.','The sample drifted off into the buffer. Put the tip just inside the well.','above')}
+ if(st.depth==='bottom'){smear=true;api.mistake('Poked through the bottom of the well.','The DNA leaked under the gel and smeared. Keep the tip just inside the well.','poke')}
+ st.lanes[i]={n,ok,smear,contam};api.log(ok?'ok':'warn','Loaded '+sname2(n)+' into lane '+(i+1)+'.');render()}
+
+// --- band model
+const sizeOf=n=>n==='L'?null:st.task.samples.find(x=>x.n===n).s;
+function fpos(s){const L=LAD[st.task.lad],mx=L[L.length-1]*1.3,mn=L[0]*.75;let f=(Math.log10(mx)-Math.log10(s))/(Math.log10(mx)-Math.log10(mn));
+ if(st.pct&&st.pct!==st.task.pct)f=st.pct>st.task.pct?f*.5:Math.min(1.3,f*1.25);return Math.max(.02,f)}
+const bandY=s=>WY+8+Math.min(st.p,1.06)*GH*fpos(s);
+const onGel=y=>y<WY+8+GH;
+function visible(){return st.orient!=='red'&&st.p>0}
+function bandOf(n){if(!visible())return null;const l=st.lanes.find(x=>x&&x.n===n);if(!l||!l.ok)return null;const y=bandY(sizeOf(n));return onGel(y)?y:null}
+function askable(){return st.task.ask}
+function ladderOK(){const l=st.lanes.find(x=>x&&x.n==='L');return visible()&&l&&l.ok}
+
+// --- drawing
+function render(light){
+ if(!st)return;const t=st.task,red=st.orient==='red';
+ $('sbar').innerHTML=STAGES.map((s,i)=>'<span class="'+(i===st.stage?'on':i<st.stage?'dn':'')+'">'+(i+1)+'. '+s+'</span>').join('');
+ let h='';
+ const uv=st.stage===4;
+ // gel box + electrodes
+ h+='<rect x="100" y="40" width="500" height="320" rx="14" fill="'+(uv?'#0b0f18':st.buffer?'#cfe0f7':'#e4e9f1')+'" stroke="#8e99aa" stroke-width="3"/>';
+ if(!uv){h+='<rect x="100" y="40" width="500" height="22" rx="10" fill="#22262e"/><text x="350" y="56" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#fff">− black electrode</text>';
+  h+='<rect x="100" y="338" width="500" height="22" rx="10" fill="#d0312d"/><text x="350" y="354" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#fff">+ red electrode</text>';
+  if(st.on){for(let k=0;k<14;k++){h+='<circle class="bub" style="animation-delay:'+(k*.06)+'s" cx="'+(120+k*34)+'" cy="66" r="2.5" fill="#fff"/><circle class="bub" style="animation-delay:'+(k*.05)+'s" cx="'+(130+k*34)+'" cy="334" r="3" fill="#fff"/>'}}}
+ // gel
+ const gy=WY-10,gh=GH+24;
+ if(st.stage===0&&!st.poured)h+='<rect x="'+(GX-14)+'" y="'+gy+'" width="'+(8*LW+8)+'" height="'+gh+'" fill="none" stroke="#8e99aa" stroke-width="2" stroke-dasharray="8 6"/><text x="'+(GX+190)+'" y="'+(gy+gh/2)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="15" fill="#6b7480">casting tray</text>';
+ else{const set=setFrac();h+='<rect x="'+(GX-14)+'" y="'+gy+'" width="'+(8*LW+8)+'" height="'+gh+'" rx="4" fill="'+(uv?'#141a26':'rgba(240,244,250,'+(0.55+set*0.35)+')')+'" stroke="'+(uv?'#2a3346':'#a9b4c4')+'" stroke-width="2"/>';
+  if(st.heat<2&&!uv)for(let k=0;k<10;k++)h+='<circle cx="'+(GX+20+k*38)+'" cy="'+(gy+40+(k%3)*60)+'" r="3" fill="#c9bf9a"/>'}
+ // wells / comb
+ const wy=red?WYR:WY;
+ for(let i=0;i<8;i++){const x=GX+i*LW;
+  if(st.poured||st.comb){if(st.comb&&!st.pulled&&st.stage===0)h+='<rect x="'+(x+2)+'" y="'+(wy-6)+'" width="26" height="16" fill="#5d6b80"/>';
+   else if(st.poured)h+='<rect x="'+x+'" y="'+wy+'" width="30" height="8" rx="2" fill="'+(uv?'#202838':st.torn?'#8f9bb0':'#6f7d93')+'"/>'}
+  const l=st.lanes[i];
+  if(l&&!uv&&st.p===0&&l.ok)h+='<rect x="'+x+'" y="'+wy+'" width="30" height="8" rx="2" fill="#5b5be0"/>';
+  if(st.stage===2)h+='<g class="lane" data-lane="'+i+'" role="button" aria-label="Lane '+(i+1)+'"><rect x="'+(x-8)+'" y="'+(wy-40)+'" width="46" height="70" fill="transparent"/><text x="'+(x+15)+'" y="'+(wy-14)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#4d5768">'+(i+1)+'</text></g>';
+  else if(st.poured)h+='<text x="'+(x+15)+'" y="'+(wy-14)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="'+(uv?'#8a93a0':'#4d5768')+'">'+(i+1)+'</text>'}
+ if(st.comb&&!st.pulled&&st.stage===0)h+='<rect x="'+(GX-10)+'" y="'+(wy-14)+'" width="'+(8*LW)+'" height="9" fill="#5d6b80"/>';
+ // dye front while running
+ if(!uv&&st.p>0&&st.lanes.some(l=>l&&l.ok)){const y=red?WYR+8+st.p*120:WY+8+Math.min(st.p,1.06)*GH;
+  if(y<WY+8+GH+2&&!red)st.lanes.forEach((l,i)=>{if(l&&l.ok)h+='<rect x="'+(GX+i*LW)+'" y="'+(y-3)+'" width="30" height="6" rx="2" fill="#5b5be0" opacity=".85"/>'})}
+ // bands under UV
+ if(uv&&visible()){st.lanes.forEach((l,i)=>{if(!l||!l.ok)return;const x=GX+i*LW;
+  const sizes=l.n==='L'?LAD[t.lad]:[sizeOf(l.n)];
+  if(l.smear||st.hot)h+='<rect x="'+(x+3)+'" y="'+(WY+10)+'" width="24" height="'+(GH*0.8)+'" fill="url(#sm)"/>';
+  sizes.forEach(s=>{const y=bandY(s);if(!onGel(y))return;const bright=l.n==='L'&&(s===1000||s===500)?1:.85;
+   h+=st.hot?'<path d="M'+(x+2)+' '+(y+3)+'q13 -6 26 0" stroke="#ffb36b" stroke-width="5" fill="none" opacity=".7"/>':'<rect data-band="'+l.n+'" data-y="'+y.toFixed(1)+'" x="'+(x+2)+'" y="'+(y-2)+'" width="26" height="4" rx="1.5" fill="#ffb36b" opacity="'+bright+'"/>'});
+  if(l.contam){const y=bandY(l.contam==='L'?1000:sizeOf(l.contam));if(onGel(y))h+='<rect x="'+(x+2)+'" y="'+(y-1)+'" width="26" height="2" fill="#ffb36b" opacity=".35"/>'}});
+  if(ladderOK()){const li=st.lanes.findIndex(x=>x&&x.n==='L');let lastY=-99;LAD[t.lad].forEach(s=>{const y=bandY(s);if(onGel(y)&&y-lastY>=11){lastY=y;h+='<text x="'+(GX+li*LW-6)+'" y="'+(y+4)+'" text-anchor="end" font-family="Lato,sans-serif" font-size="11" fill="#a3adbf">'+fmt(s)+'</text>'}})}}
+ h+='<defs><linearGradient id="sm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b" stop-opacity=".45"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></linearGradient></defs>';
+ if(st.lid&&!uv)h+='<rect x="94" y="34" width="512" height="332" rx="16" fill="rgba(120,135,160,.35)" stroke="#6b7480" stroke-width="3"/><text x="350" y="206" text-anchor="middle" font-family="Lato,sans-serif" font-size="16" font-weight="700" fill="#2b3548">Lid on</text>';
+ // power supply
+ h+='<rect x="640" y="110" width="200" height="170" rx="14" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="664" y="132" width="152" height="54" rx="6" fill="#0d1b2a"/><text x="740" y="168" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="26" font-weight="700" fill="#e8f0ff">'+(st.volt?st.volt+' V':'--- V')+'</text>';
+ h+='<circle cx="700" cy="230" r="16" fill="'+(st.on?'#4cc58b':'#a7afba')+'"/><text x="700" y="266" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">running</text>';
+ h+='<text x="780" y="236" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">'+(st.p>0?'dye '+Math.round(Math.min(st.p,1)*100)+'%':'')+'</text>';
+ $('gsv').innerHTML=h;
+ api.stat('<dl><dt>Gel</dt><dd>'+(st.pct?st.pct+'% agarose':'not chosen')+(st.poured?(st.pulled?', wells ready':setFrac()<1?', setting ('+Math.round(setFrac()*100)+'%)':', set'):'')+'</dd><dt>Box</dt><dd>'+(st.orient?'wells at '+(st.orient==='red'?'red (+)':'black (−)')+' end':'not set up')+(st.buffer?', buffer '+(st.buffer==='cover'?'covering gel':'below gel top'):'')+'</dd><dt>Loaded</dt><dd>'+st.lanes.filter(Boolean).length+' of '+plan().length+' lanes</dd><dt>Run</dt><dd>'+(st.on?'running':'off')+(st.p>0?', dye '+Math.round(Math.min(st.p,1)*100)+'% down':'')+'</dd></dl>');
+ api.task(taskT(),hint(),[st.stage,STAGES.length]);
+ if(!light)ctl();
+}
+const taskT=()=>{const t=st.task;return 'Run '+t.samples.length+' samples next to a '+(t.lad===2?'100 bp':'1 kb')+' ladder. Plan: ladder in lane 1, then '+t.samples.map(x=>x.n).join(', ')+' in lanes 2 to '+(t.samples.length+1)+'. Fragments are '+(t.lad===2?'under 1 kb':'0.5 to 10 kb')+'.'};
+function hint(){const t=st.task;
+ if(st.stage===0){if(!st.pct)return 'Fragments are '+(t.lad===2?'under 1 kb, so use 2%':'0.5 to 10 kb, so use 1%')+'.';if(st.heat<2)return 'Heat the agarose until it is clear.';if(!st.comb)return 'Put the comb in the tray.';if(!st.poured)return 'Pour the gel.';if(setFrac()<1)return 'Wait for the gel to set ('+Math.round(setFrac()*100)+'%).';if(!st.pulled)return 'Pull the comb out.';return 'Next: set up the box.'}
+ if(st.stage===1){if(!st.orient)return 'Place the gel with the wells at the black (−) end.';if(!st.buffer)return 'Add buffer until the gel is covered.';return 'Next: load your samples.'}
+ if(st.stage===2){if(!st.dye)return 'Mix loading dye into the samples.';const nx=plan().find(n=>!st.lanes.some(l=>l&&l.n===n));if(!nx)return 'All loaded. Next: run the gel.';
+  if(!st.tip||st.tip.n)return 'Put a fresh tip on for '+sname2(nx)+'.';if(st.sel!==nx)return 'Select '+sname2(nx)+'.';if(st.depth!=='inside')return 'Set the tip to go just inside the well.';return 'Click lane '+(plan().indexOf(nx)+1)+' to load it.'}
+ if(st.stage===3){if(!st.volt||+st.volt>150||+st.volt<80)return 'Set the voltage between 80 and 150 V.';if(!st.lid&&!st.on&&st.p===0)return 'Put the lid on.';if(!st.on&&st.p===0)return 'Switch the power on.';if(st.on&&st.p<.66)return 'Running. Stop when the dye is about three quarters down.';if(st.on)return 'Switch the power off now.';return st.p<.5?'Not far enough yet. Switch the power back on.':'Next: image the gel.'}
+ const left=askable().filter(n=>st.ans[n]==null);return left.length?'Line sample '+left[0]+'\'s band up with the ladder bands.':'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ let k='';const t=st.task;
+ if(st.stage===0)k='<div class="row"><span class="k">Agarose</span>'+[0.7,1,2].map(x=>B('p'+x,x+'%',st.poured,'',st.pct===x)).join('')+'</div>'
+  +'<div class="row"><span class="k">Prepare</span>'+B('heat','Microwave and swirl',st.poured)+B('comb','Put the comb in',st.comb||st.poured)+B('pour','Pour the gel',st.poured)+B('pull','Pull the comb out',!st.poured||st.pulled)+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: set up the box',false,'pri')+'</div>';
+ if(st.stage===1)k='<div class="row"><span class="k">Place gel</span>'+B('ob','Wells at the black (−) end',false,'',st.orient==='black')+B('or','Wells at the red (+) end',false,'',st.orient==='red')+'</div>'
+  +'<div class="row"><span class="k">Buffer</span>'+B('bc','Fill until the gel is covered',false,'',st.buffer==='cover')+B('bl','Fill to just below the gel top',false,'',st.buffer==='low')+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: load samples',false,'pri')+'</div>';
+ if(st.stage===2)k='<div class="row"><span class="k">Samples</span><div class="chips">'+plan().map(n=>{const done=st.lanes.some(l=>l&&l.n===n);return '<button class="chip" data-s="'+n+'" aria-pressed="'+(st.sel===n)+'"'+(done||ov?' disabled':'')+'>'+sname(n)+(done?' ✓':'')+'</button>'}).join('')+'</div></div>'
+  +'<div class="row"><span class="k">Prep</span>'+B('dye','Mix loading dye into the samples',st.dye)+B('tip','Fresh tip')+'</div>'
+  +'<div class="row"><span class="k">Tip depth</span>'+B('da','Above the well',false,'',st.depth==='above')+B('di','Just inside the well',false,'',st.depth==='inside')+B('db','Touching the bottom',false,'',st.depth==='bottom')+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: run the gel',false,'pri')+'<span class="note">Click a lane number on the gel to load the selected sample.</span></div>';
+ if(st.stage===3)k='<div class="row"><span class="k">Voltage</span><input class="n" id="vin" type="number" min="20" max="300" step="10" value="'+(st.volt||'')+'" placeholder="V" aria-label="Voltage"'+(st.on||ov?' disabled':'')+'><span class="note">volts</span></div>'
+  +'<div class="row"><span class="k">Run</span>'+B('lid',st.lid?'Take the lid off':'Put the lid on')+B('pw',st.on?'Power off':'Power on',false,st.on?'':'pri')+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: image the gel',false,'pri')+'</div>';
+ if(st.stage===4){const L=LAD[t.lad];
+  k='<div class="qa">'+askable().map(n=>{const s=sizeOf(n),y=bandOf(n);
+   if(y==null||!ladderOK())return '<div class="row"><span class="k">Sample '+n+'</span><span class="note">'+(!visible()?'No bands on this gel.':!ladderOK()?'No ladder to compare against, so there is nothing to read.':'No band in this lane.')+'</span></div>';
+   const i=L.indexOf(s),opts=[...new Set([L[Math.max(0,i-1)],s,L[Math.min(L.length-1,i+1)],L[Math.min(L.length-1,i+3)]])].sort((a,b)=>a-b);
+   return '<div class="row"><span class="k">Sample '+n+'</span><span class="note">About how big is it?</span>'+opts.map(v=>'<button class="b" data-q="'+n+'" data-v="'+v+'" aria-pressed="'+(st.ans[n]===v)+'"'+(st.ans[n]!=null||ov?' disabled':'')+'>'+fmt(v)+'</button>').join('')+'</div>'}).join('')+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+  askable().forEach(n=>{if(st.ans[n]==null&&(bandOf(n)==null||!ladderOK()))st.ans[n]='skip'})}
+ $('gctl').innerHTML=k;
+ const map={heat:A.heat,comb:A.comb,pour:A.pour,pull:A.pull,next:A.next,ob:()=>A.orient('black'),or:()=>A.orient('red'),bc:()=>A.buffer('cover'),bl:()=>A.buffer('low'),dye:A.dye,tip:A.tip,da:()=>A.depth('above'),di:()=>A.depth('inside'),db:()=>A.depth('bottom'),lid:A.lid,pw:A.power,fin:A.finish,'p0.7':()=>A.pct(0.7),p1:()=>A.pct(1),p2:()=>A.pct(2)};
+ $('gctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('gctl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>A.sel(b.dataset.s));
+ $('gctl').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>A.ans(b.dataset.q,+b.dataset.v));
+ if($('vin'))$('vin').addEventListener('input',()=>{st.volt=$('vin').value;render(true)});
+}
+BB.module({id:'gel',num:6,title:'Gel electrophoresis',blurb:'Pour an agarose gel, load your samples next to a ladder, run it and read the band sizes. Assessment runs use new fragments, ladders and lane counts.',
+ learnTitle:'How to run an agarose gel',intro:'Eight steps, from pouring the gel to reading the bands.',
+ controls:'work through the stages shown above the gel box. To load, pick a sample, put on a fresh tip, choose the tip depth, then click a lane number on the gel. During the run, watch the dye front and switch the power off at the right moment.',
+ startMsg:'Start by choosing the agarose percentage.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

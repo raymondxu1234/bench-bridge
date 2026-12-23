@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge PCR setup</title>
+<meta name="claude:search" content="Bench Bridge PCR setup module: plan a master mix for your samples plus a no-template control plus one extra, keep it on ice, add the polymerase last with a fresh tip per reagent, mix gently, label and aliquot tubes, add templates, program the thermocycler annealing temperature, extension time and cycles, then check the no-template control and read the result on a gel. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+table.mm{border-collapse:collapse;font-size:15px;width:100%;max-width:560px}
+table.mm th,table.mm td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+table.mm td.n{font-variant-numeric:tabular-nums;text-align:right}
+table.mm th.n{text-align:right}
+@keyframes p1{0%,20%{opacity:0}40%,100%{opacity:1}}
+@keyframes p2{0%,30%{transform:translateY(-34px)}60%,100%{transform:translateY(0)}}
+@keyframes p3{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes p4{0%{fill:#ff6b4a}33%{fill:#ffb84a}66%{fill:#6fa8ff}100%{fill:#ff6b4a}}
+@keyframes p5{0%,40%{opacity:.15}60%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const tube=(x,cap,lbl)=>'<path d="M'+(x-9)+' 40h18v40l-6 16h-6l-6-16z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/><rect x="'+(x-10)+'" y="32" width="20" height="8" rx="2" fill="'+cap+'"/>'+(lbl?'<text x="'+x+'" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#6b7480">'+lbl+'</text>':'');
+const ice='<rect x="10" y="70" width="140" height="50" rx="8" fill="#dff1ff" stroke="#9cc6ea" stroke-width="2"/>'+[0,1,2,3,4,5,6].map(i=>'<rect x="'+(18+i*19)+'" y="'+(76+(i%2)*6)+'" width="12" height="10" rx="2" fill="#fff" opacity=".9"/>').join('');
+const STEPS=[
+ {h:'Count your reactions, then add one',p:'Make master mix for every sample, plus one no-template control, plus one extra to cover pipetting loss. For 3 samples, that is 3 + 1 + 1 = 5 reactions\' worth.',x:['Don\'t make master mix for the wrong number of reactions'],
+  art:'<text x="80" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#1240e0">3 + 1 + 1</text><text class="a" x="80" y="92" text-anchor="middle" font-size="26" font-weight="700" fill="#ff5a36" style="animation-name:p1">= 5</text>'},
+ {h:'Keep it cold, polymerase last',p:'Build the master mix in a tube on ice. Add water, buffer, dNTPs and primers first. The polymerase goes in last, straight from the freezer block.',x:['Don\'t add the polymerase before the other reagents','Don\'t build the master mix off ice'],
+  art:ice+tube(50,'#6fa8ff')+tube(80,'#ffd166')+'<g class="a" style="animation-name:p2">'+tube(112,'#ff5a36','Taq')+'</g>'},
+ {h:'Fresh tip for every reagent',p:'Each reagent gets its own tip. Carrying one reagent into another\'s stock tube contaminates it for everyone who uses it next.',x:['Don\'t reuse a tip between reagents'],
+  art:'<path d="M56 12h12l4 60h-20z" fill="#eef0f4" stroke="#8a93a0"/><path class="a" d="M58 72h8l-3 26h-2z" fill="#fff" stroke="#8a93a0" style="animation-name:p1"/>'+tube(108,'#6fa8ff')},
+ {h:'Mix gently, then spin down',p:'Flick the tube or pipette up and down, then give it a quick spin so everything collects at the bottom. Never vortex once the polymerase is in.',x:['Don\'t vortex the master mix after the polymerase goes in','Don\'t move on without mixing the master mix'],
+  art:'<g class="a" style="animation-name:p3;transform-origin:80px 90px">'+tube(80,'#a78bfa')+'</g>'},
+ {h:'Label, aliquot, add templates',p:'Label every PCR tube, add the same volume of master mix to each, then add each template with a fresh tip, following your tube plan.',x:['Don\'t add anything to unlabeled tubes','Don\'t reuse a tip between templates','Don\'t put a template in the wrong tube'],
+  art:[0,1,2,3].map(i=>tube(38+i*28,'#e5e7eb',['1','2','3','NTC'][i])).join('')},
+ {h:'Always run a no-template control',p:'One tube gets water instead of DNA. If it shows a band later, something was contaminated and none of your results can be trusted.',x:['Don\'t skip the no-template control'],
+  art:tube(60,'#e5e7eb','sample')+tube(104,'#e5e7eb','NTC')+'<text class="a" x="104" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#1240e0" style="animation-name:p1">H₂O</text>'},
+ {h:'Program the thermocycler',p:'Anneal about 5 °C below the primers\' Tm. Extend at 72 °C for about 1 minute per kb of product. Run 25 to 35 cycles, with the lid closed.',x:['Don\'t set the annealing temperature far from Tm − 5 °C','Don\'t make the extension time too short for your product','Don\'t run fewer than 25 or more than 35 cycles','Don\'t run with the lid open'],
+  art:'<rect x="20" y="30" width="120" height="76" rx="8" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="34" y="44" width="92" height="30" rx="4" fill="#0d1b2a"/><circle class="a" cx="80" cy="90" r="8" style="animation-name:p4"/><text x="80" y="64" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#e8f0ff">95 55 72</text>'},
+ {h:'Check the controls before the bands',p:'On the gel, look at the no-template control first. Clean means you can trust the sample lanes. Then check that each sample has one band at the expected size.',x:['Don\'t misread the result on the gel'],
+  art:'<rect x="24" y="14" width="112" height="104" rx="6" fill="#141a26"/>'+[30,44,58,72,88].map(y=>'<path d="M34 '+y+'h20" stroke="#ffb36b" stroke-width="3"/>').join('')+'<path class="a" d="M62 58h20M90 58h20" stroke="#ffd9a8" stroke-width="4" style="animation-name:p5"/><text x="128" y="110" text-anchor="end" font-size="9" fill="#a3adbf">NTC</text>'},
+];
+const WHY=[["Plus one, plus a control","Pipettes leave a little behind in every tip. Without an extra reaction's worth, the last tube comes up short. The control needs its own share of master mix."],
+["Cold, enzyme last","Polymerase loses activity when it is warm, and it can start copying primers off each other before the run begins. Ice and adding it last keep it fresh."],
+["One tip per reagent","Stocks are shared across the lab. One carried-over drop of template or primer can put bands in everyone's experiments for months."],
+["Gentle mixing","The enzyme is a fragile protein. Vortexing can damage it, and an unmixed tube gives uneven amounts to each reaction."],
+["Labels and a tube plan","PCR tubes are tiny and identical. The plan and labels are the only way to know which band came from which sample."],
+["The no-template control","It has everything except DNA. Any band there means contamination, so it is the first lane anyone checks."],
+["Temperatures and times","Too hot an annealing step and primers can't bind, so no product. Too cold and they bind the wrong places, giving extra bands. Too short an extension and the copy never finishes."],
+["Read the gel the right way","A real result is one band at the expected size in the samples and nothing in the control."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const RG=[['water','Water',18.25,'#9dc0ff'],['buf','10× buffer',2.5,'#ffd166'],['dntp','dNTPs',0.5,'#7bd389'],['fwd','Forward primer',1.25,'#f4a3c0'],['rev','Reverse primer',1.25,'#c9a3f4'],['pol','Polymerase',0.25,'#ff5a36']];
+const LAD=[250,500,750,1000,1500,2000,3000,4000,5000,6000,8000,10000];
+const STAGES=['Plan','Master mix','Tubes','Cycler','Result'];
+let api,st,runT;
+const r2=v=>Math.round(v*100)/100;
+function mkTask(p){if(p)return {n:3,tm:60,size:1000};return {n:R([3,4,5,6]),tm:R([56,58,60,62,64]),size:R([500,750,1000,1500,2000,3000])}}
+const want=()=>st.task.n+2;
+const tubesN=()=>st.task.n+1;
+const expT=i=>i<st.task.n?'S'+(i+1):'W';
+const tname=t=>t==='W'?'water (no-template control)':'sample '+t.slice(1);
+function mount(root,A){
+ api=A;st=A.st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,mult:'',planOk:false,ice:false,added:{},tip:null,mixed:false,flags:{},labeled:false,aliq:false,tubes:[],sel:null,capped:false,cyc:{c:'',a:'',e:''},lid:false,run:0,ans:{}});
+ if(!st.tubes.length)st.tubes=Array.from({length:tubesN()},()=>({t:null}));
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="psv" viewBox="0 0 880 300" role="img" aria-label="Ice bucket with PCR reagents, a master mix tube, a strip of PCR tubes and a thermocycler"></svg><div class="ctl" id="pctl"></div>';
+ if(st.stage===3&&st.run>0&&st.run<1)st.run=0;
+ render();
+}
+const A={
+ checkPlan(){const m=+$('mult').value;st.mult=$('mult').value;if(!(m>=1&&m<=30)){api.log('info','Enter how many reactions\' worth of master mix to make.');return render()}
+  if(m!==want())api.mistake('Planned the master mix for the wrong number of reactions.','You have '+st.task.n+' samples + 1 no-template control + 1 extra = '+want()+' reactions\' worth.','plan');
+  else api.log('ok','Plan checked: master mix for '+want()+' reactions.');st.mult=String(want());st.planOk=true;render()},
+ ice(){if(st.ice)return;st.ice=true;api.log('ok','Master mix tube is on ice.');render()},
+ tip(){if(st.tip&&!st.tip.r){api.log('info','You already have a fresh tip on.');return render()}st.tip={r:null};api.log('ok','Fresh tip on.');render()},
+ add(r){if(st.added[r]){api.log('info',RG.find(x=>x[0]===r)[1]+' is already in.');return render()}if(!st.tip){api.log('info','Put a fresh tip on first.');return render()}
+  const g=RG.find(x=>x[0]===r);
+  if(st.tip.r&&st.tip.r!==r){st.flags.stockContam=1;api.mistake('Reused a tip between reagents.','The '+RG.find(x=>x[0]===st.tip.r)[1].toLowerCase()+' on that tip went into the '+g[1].toLowerCase()+' stock. Fresh tip for every reagent.','rtip')}
+  st.tip.r=r;
+  if(r==='pol'){if(Object.keys(st.added).length<5){st.flags.polEarly=1;api.mistake('Added the polymerase before the other reagents.','It sat in an incomplete mix and lost activity. Add it last.')}
+   if(!st.ice){st.flags.warm=1;api.mistake('Built the master mix off ice.','The polymerase warmed up and started working too early. Keep the mix on ice.')}}
+  if(st.mixed&&r!=='pol')st.mixed=false;
+  st.added[r]=true;api.log('ok','Added '+r2(g[2]*want())+' µL of '+g[1].toLowerCase()+'.');render()},
+ flick(){if(!Object.keys(st.added).length){api.log('info','Nothing in the tube yet.');return render()}st.mixed=true;api.log('ok','Flicked and spun down.');render()},
+ vortex(){if(!Object.keys(st.added).length){api.log('info','Nothing in the tube yet.');return render()}if(st.added.pol){st.flags.vortex=1;api.mistake('Vortexed the polymerase.','Hard vortexing can damage the enzyme. Flick or pipette to mix.')}st.mixed=true;api.log('info','Vortexed.');render()},
+ label(){if(st.labeled)return;st.labeled=true;api.log('ok','Labeled tubes 1 to '+st.task.n+' and NTC.');render()},
+ aliq(){if(st.aliq)return;if(!st.labeled)api.mistake('Added to unlabeled tubes.','Once liquid is in, identical tubes are impossible to tell apart. Label first.','unlabeled');st.aliq=true;st.tip={r:'mm'};api.log('ok','Added 24 µL of master mix to each of the '+tubesN()+' tubes.');render()},
+ sel(t){st.sel=t;render()},
+ addT(i){if(!st.aliq){api.log('info','Aliquot the master mix first.');return render()}if(st.tubes[i].t){api.log('info','Tube '+tl(i)+' already has its template.');return render()}
+  if(!st.sel){api.log('info','Pick a template first.');return render()}if(!st.tip){api.log('info','Put a fresh tip on first.');return render()}
+  const t=st.sel;
+  if(st.tip.r&&st.tip.r!==t&&st.tip.r!=='mm'){api.mistake('Reused a tip between templates.','The last template on the tip went into tube '+tl(i)+' too. Fresh tip for every template.','ttip');if(expT(i)==='W'&&st.tip.r!=='W')st.flags.ntcDNA=1}
+  if(st.tip.r==='mm'){api.mistake('Reused a tip between templates.','That tip touched master mix and now goes back toward the template stocks. Fresh tip for every template.','ttip')}
+  st.tip.r=t;
+  if(t!==expT(i)){api.mistake('Put the wrong template in tube '+tl(i)+'.','Your plan puts '+tname(expT(i))+' in that tube.','wt');if(expT(i)==='W'&&t!=='W')st.flags.ntcDNA=1}
+  st.tubes[i].t=t;api.log('ok','Added 1 µL of '+tname(t)+' to tube '+tl(i)+'.');render()},
+ cap(){if(st.tubes.some(x=>!x.t)){api.log('info','Add a template to every tube first.');return render()}st.capped=true;api.log('ok','Capped and quick-spun.');render()},
+ lid(){if(st.run>0)return;st.lid=!st.lid;api.log('info',st.lid?'Lid closed.':'Lid open.');render()},
+ runC(){if(st.run>0)return;const c=+$('cc').value,a=+$('ca').value,e=+$('ce').value;st.cyc={c:$('cc').value,a:$('ca').value,e:$('ce').value};
+  if(!(c>0&&a>0&&e>0)){api.log('info','Fill in the cycles, annealing temperature and extension time.');return render()}
+  const t=st.task,need=t.size/1000*60;
+  if(!st.lid){st.flags.evap=1;api.mistake('Ran with the lid open.','The heated lid stops the samples evaporating onto the caps. Close it before you start.')}
+  if(a>t.tm-2){st.flags.annHi=1;api.mistake('Annealing temperature too high.','At '+a+' °C the primers (Tm '+t.tm+' °C) can\'t stay bound. Use about '+(t.tm-5)+' °C.','anneal')}
+  else if(a<t.tm-8){st.flags.annLo=1;api.mistake('Annealing temperature too low.','At '+a+' °C the primers stick in the wrong places too. Use about '+(t.tm-5)+' °C.','anneal')}
+  if(e<need*0.9){st.flags.extShort=1;api.mistake('Extension time too short.','A '+fmt(t.size)+' product needs about '+Math.round(need)+' s at 72 °C.')}
+  if(c<25){st.flags.few=1;api.mistake('Too few cycles.','Under 25 cycles usually makes too little product to see. Use 25 to 35.','cycles')}
+  if(c>35){st.flags.many=1;api.mistake('Too many cycles.','Past 35 cycles you get smears and extra bands. Use 25 to 35.','cycles')}
+  st.run=0.01;api.log('ok','Program started.');render();const t0=Date.now();clearInterval(runT);
+  runT=setInterval(()=>{st.run=Math.min(1,(Date.now()-t0)/3000);if(st.run>=1){clearInterval(runT);api.log('ok','Run finished. Holding at 4 °C.');render()}else render(true)},150)},
+ ans(q,v){if(st.ans[q]!=null)return;st.ans[q]=v;const tr=truth()[q];if(v===tr)api.log('ok','Correct.');else api.mistake(q==='ntc'?'Misread the no-template control.':'Misread the PCR result.',q==='ntc'?(tr==='band'?'There is a band in the NTC lane, so something was contaminated.':'The NTC lane is empty, so there\'s no sign of contamination.'):explain(tr),'read'+q);render()},
+ next(){
+  if(st.stage===0&&!st.planOk){api.log('info','Check your plan first.');return render()}
+  if(st.stage===1){const miss=RG.filter(g=>!st.added[g[0]]);if(miss.length){api.log('info','Still need: '+miss.map(g=>g[1].toLowerCase()).join(', ')+'.');return render()}
+   if(!st.mixed){st.flags.unmixed=1;api.mistake('Didn\'t mix the master mix.','The reagents were layered, so each tube got a different mix. Flick and spin before aliquoting.')}}
+  if(st.stage===2){if(!st.capped){api.log('info','Fill every tube, then cap and spin.');return render()}}
+  if(st.stage===3&&st.run<1){api.log('info','Run the program first.');return render()}
+  st.stage++;st.tip=null;st.sel=null;render()},
+ finish(){if(st.ans.ntc==null||st.ans.res==null){api.log('info','Answer both questions first.');return render()}api.finish('<p class="note" style="margin:10px 0 0">Your gel is on the left.</p>');render()},
+};
+const tl=i=>i<st.task.n?String(i+1):'NTC';
+const fmt=n=>n>=1000?(n/1000)+' kb':n+' bp';
+function outcome(){const f=st.flags;let s=1;if(f.annHi||f.extShort)s=0;if(f.few)s*=.35;if(f.polEarly||f.warm)s*=.6;if(f.vortex)s*=.6;if(f.evap)s*=.6;return {s,extra:!!f.annLo||!!f.many,smear:!!f.many}}
+function truth(){const o=outcome(),ntc=(st.flags.ntcDNA||st.flags.stockContam)&&o.s>0?'band':'clean';return {ntc,res:o.s===0?'none':o.extra?'extra':o.s<.5?'faint':'good'}}
+function explain(tr){return {none:'There are no bands at all, so the PCR didn\'t amplify anything. Check the cycler program.',extra:'The sample lanes have extra bands besides the expected one, which is non-specific product.',faint:'There are bands at the right size, but they are faint, so little product was made.',good:'Each sample shows one bright band at the expected size.'}[tr]}
+function render(light){
+ if(!st)return;const t=st.task;
+ $('sbar').innerHTML=STAGES.map((s,i)=>'<span class="'+(i===st.stage?'on':i<st.stage?'dn':'')+'">'+(i+1)+'. '+s+'</span>').join('');
+ let h='';
+ if(st.stage<4){
+  h+='<rect x="0" y="246" width="880" height="54" fill="var(--bench)"/><rect x="0" y="242" width="880" height="6" fill="var(--benchtop)"/>';
+  // ice bucket with reagents
+  h+='<rect x="20" y="170" width="300" height="76" rx="12" fill="#dff1ff" stroke="#9cc6ea" stroke-width="2"/>'+Array.from({length:14},(_,i)=>'<rect x="'+(30+i*20)+'" y="'+(178+(i%2)*8)+'" width="14" height="12" rx="3" fill="#fff" opacity=".9"/>').join('');
+  RG.forEach((g,i)=>{const x=52+i*46,d=st.added[g[0]];h+='<path d="M'+(x-12)+' 130h24v52l-8 20h-8l-8-20z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/><rect x="'+(x-13)+'" y="120" width="26" height="11" rx="3" fill="'+g[3]+'"/><text x="'+x+'" y="232" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="600" fill="#4d5768">'+['Water','Buffer','dNTPs','Fwd','Rev','Pol.'][i]+'</text>'});
+  // master mix tube
+  const nAdd=Object.keys(st.added).length,mmx=410;
+  if(st.ice)h+='<rect x="360" y="190" width="100" height="56" rx="10" fill="#dff1ff" stroke="#9cc6ea" stroke-width="2"/>';
+  h+='<path d="M'+(mmx-18)+' 110h36v80l-12 30h-12l-12-30z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="'+(mmx-19)+'" y="98" width="38" height="13" rx="3" fill="#a78bfa"/>';
+  if(nAdd){const hh=Math.min(100,14*nAdd);h+='<path d="M'+(mmx-16)+' '+(218-hh)+'h32'+(hh>30?'v'+(hh-30):'')+'l-11 28h-10l-11-28z" fill="'+(st.mixed?'#c7b8f7':'url(#lay)')+'"/>'}
+  h+='<defs><linearGradient id="lay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dc0ff"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#f4a3c0"/></linearGradient></defs>';
+  h+='<text x="'+mmx+'" y="268" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">Master mix'+(st.ice?' (on ice)':'')+'</text>';
+  // PCR strip
+  st.tubes.forEach((tb,i)=>{const x=510+i*30;h+='<g data-tube="'+i+'" style="cursor:pointer"><path d="M'+(x-10)+' 160h20v42l-6 16h-8l-6-16z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/>'+(st.capped?'<rect x="'+(x-11)+'" y="152" width="22" height="9" rx="3" fill="#e5e7eb"/>':'')+(st.aliq?'<path d="M'+(x-9)+' 192h18v10l-6 15h-6l-6-15z" fill="#c7b8f7"/>':'')+(tb.t?'<circle cx="'+x+'" cy="208" r="3" fill="'+(tb.t==='W'?'#9dc0ff':'#1240e0')+'"/>':'')+(st.labeled?'<text x="'+x+'" y="236" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="#4d5768">'+tl(i)+'</text>':'')+'</g>'});
+  // thermocycler
+  h+='<rect x="'+(720)+'" y="120" width="140" height="120" rx="12" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="736" y="136" width="108" height="40" rx="5" fill="#0d1b2a"/><text x="790" y="162" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="15" font-weight="700" fill="#e8f0ff">'+(st.run>0&&st.run<1?'cycle '+Math.max(1,Math.round(st.run*(+st.cyc.c||30))):st.run>=1?'4 °C hold':'ready')+'</text>';
+  h+='<rect x="732" y="'+(st.lid?186:180)+'" width="116" height="'+(st.lid?14:8)+'" rx="4" fill="'+(st.lid?'#8a93a0':'#b6bfcc')+'"/><text x="790" y="226" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">lid '+(st.lid?'closed':'open')+'</text>';
+ }else{
+  // result gel
+  const o=outcome(),tr=truth();h+='<rect x="140" y="20" width="600" height="260" rx="12" fill="#0b0f18"/><rect x="170" y="40" width="540" height="225" rx="4" fill="#141a26" stroke="#2a3346"/>';
+  const lanes=['L',...st.tubes.map((x,i)=>i)],lw=Math.min(60,520/lanes.length),fy=s=>60+180*((Math.log10(13000)-Math.log10(s))/(Math.log10(13000)-Math.log10(190)));
+  lanes.forEach((ln,j)=>{const x=185+j*lw;h+='<rect x="'+x+'" y="46" width="'+(lw-14)+'" height="7" rx="2" fill="#202838"/><text x="'+(x+(lw-14)/2)+'" y="34" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="700" fill="#8a93a0">'+(ln==='L'?'L':tl(ln))+'</text>';
+   const B=(s,op,w)=>'<rect x="'+(x+1)+'" y="'+(fy(s)-(w||4)/2)+'" width="'+(lw-16)+'" height="'+(w||4)+'" rx="1.5" fill="#ffb36b" opacity="'+op+'"/>';
+   if(ln==='L')LAD.forEach(s=>h+=B(s,.85));
+   else{const tb=st.tubes[ln],isNTC=ln===st.task.n,hasDNA=tb.t&&tb.t!=='W';
+    if(hasDNA&&o.s>0){h+=B(t.size,Math.max(.25,o.s),3+o.s*3);if(o.extra){h+=B(t.size*0.55,.5,3)+B(Math.min(9000,t.size*1.8),.4,3)}if(o.smear)h+='<rect x="'+(x+1)+'" y="'+(fy(t.size)-30)+'" width="'+(lw-16)+'" height="60" fill="#ffb36b" opacity=".12"/>'}
+    else if(isNTC&&tr.ntc==='band')h+=B(t.size,.55,3)}});
+  LAD.forEach((s,i)=>{if(i%2===0||s===1000)h+='<text x="178" y="'+(fy(s)+4)+'" text-anchor="end" font-family="Lato,sans-serif" font-size="10" fill="#a3adbf">'+fmt(s)+'</text>'});
+ }
+ $('psv').innerHTML=h;
+ $('psv').querySelectorAll('[data-tube]').forEach(g=>g.addEventListener('pointerdown',e=>{e.preventDefault();if(document.activeElement)document.activeElement.blur();if(st.stage===2&&!api.over)A.addT(+g.dataset.tube)}));
+ api.stat('<dl><dt>Plan</dt><dd>'+(st.planOk?'master mix × '+want():'not checked')+'</dd><dt>Master mix</dt><dd>'+Object.keys(st.added).length+' of 6 reagents'+(st.ice?', on ice':'')+(st.mixed?', mixed':'')+'</dd><dt>Tubes</dt><dd>'+st.tubes.filter(x=>x.t).length+' of '+tubesN()+' have template</dd><dt>Tip</dt><dd>'+(st.tip?(st.tip.r?'used ('+(st.tip.r==='mm'?'master mix':st.tip.r==='W'?'water':RG.find(x=>x[0]===st.tip.r)?RG.find(x=>x[0]===st.tip.r)[1].toLowerCase():'sample '+st.tip.r.slice(1))+')':'fresh'):'none')+'</dd></dl>');
+ api.task(taskT(),hint(),[st.stage,STAGES.length]);
+ if(!light)ctl();
+}
+const taskT=()=>{const t=st.task;return 'Set up PCR for '+t.n+' samples (S1 to S'+t.n+') plus a no-template control. Primer Tm is '+t.tm+' °C, and the product is '+fmt(t.size)+'. Each 25 µL reaction is 24 µL master mix + 1 µL template.'};
+function hint(){const t=st.task;
+ if(st.stage===0)return st.planOk?'Next: build the master mix.':t.n+' samples + 1 no-template control + 1 extra = '+want()+'. Enter '+want()+' and check.';
+ if(st.stage===1){if(!st.ice)return 'Put the master mix tube on ice.';const nx=RG.find(g=>!st.added[g[0]]);if(nx){if(!st.tip||st.tip.r)return 'Fresh tip for the '+nx[1].toLowerCase()+'.';return 'Add the '+nx[1].toLowerCase()+'.'}if(!st.mixed)return 'Flick and spin to mix.';return 'Next: set up the tubes.'}
+ if(st.stage===2){if(!st.labeled)return 'Label the tubes first.';if(!st.aliq)return 'Aliquot the master mix.';const i=st.tubes.findIndex(x=>!x.t);if(i<0)return st.capped?'Next: program the cycler.':'Cap and spin the tubes.';
+  if(!st.tip||st.tip.r)return 'Fresh tip for tube '+tl(i)+'.';if(st.sel!==expT(i))return 'Select '+tname(expT(i))+'.';return 'Click tube '+tl(i)+' to add it.'}
+ if(st.stage===3){if(st.run>=1)return 'Next: look at the gel.';if(st.run>0)return 'Running.';return 'Anneal at '+(t.tm-5)+' °C, extend '+Math.round(t.size/1000*60)+' s, 30 cycles. Close the lid, then run.'}
+ return st.ans.ntc==null?'Look at the NTC lane first.':st.ans.res==null?'Now compare the sample lanes to the ladder.':'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ let k='';const t=st.task;
+ if(st.stage===0){const m=+st.mult||0;
+  k='<table class="mm"><tr><th>Reagent</th><th class="n">Per reaction</th><th class="n">× '+(m||'?')+'</th></tr>'+RG.map(g=>'<tr><td>'+g[1]+'</td><td class="n">'+g[2]+' µL</td><td class="n">'+(m?r2(g[2]*m)+' µL':'—')+'</td></tr>').join('')+'<tr><td><b>Master mix</b></td><td class="n"><b>24 µL</b></td><td class="n"><b>'+(m?r2(24*m)+' µL':'—')+'</b></td></tr></table>'
+  +'<div class="row"><span class="k">Make for</span><input class="n" id="mult" type="number" min="1" max="30" value="'+st.mult+'" aria-label="Reactions worth of master mix"'+(st.planOk||ov?' disabled':'')+'><span class="note">reactions</span>'+B('chk','Check plan',st.planOk)+B('next','Next: build the master mix',false,'pri')+'</div>'}
+ if(st.stage===1)k='<div class="row"><span class="k">Setup</span>'+B('ice','Put the tube on ice',st.ice)+B('tip','Fresh tip')+'</div>'
+  +'<div class="row"><span class="k">Add</span>'+RG.map(g=>B('r-'+g[0],g[1]+(st.added[g[0]]?' ✓':''),st.added[g[0]])).join('')+'</div>'
+  +'<div class="row"><span class="k">Mix</span>'+B('flick','Flick and quick-spin')+B('vortex','Vortex hard')+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: set up the tubes',false,'pri')+'</div>';
+ if(st.stage===2)k='<div class="row"><span class="k">Tubes</span>'+B('label','Label the tubes',st.labeled)+B('aliq','Add 24 µL master mix to each',st.aliq)+B('tip','Fresh tip')+'</div>'
+  +'<div class="row"><span class="k">Template</span><div class="chips">'+[...Array.from({length:t.n},(_,i)=>'S'+(i+1)),'W'].map(x=>'<button class="chip" data-s="'+x+'" aria-pressed="'+(st.sel===x)+'"'+(ov?' disabled':'')+'>'+(x==='W'?'Water':x)+'</button>').join('')+'</div></div>'
+  +'<div class="row"><span class="k">Add to</span>'+st.tubes.map((x,i)=>B('t'+i,'Tube '+tl(i)+(x.t?' ✓':''),!!x.t)).join('')+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('cap','Cap and quick-spin',st.capped)+B('next','Next: program the cycler',false,'pri')+'</div>';
+ if(st.stage===3){const dis=st.run>0||ov?' disabled':'';
+  k='<table class="mm"><tr><th>Step</th><th class="n">Temp</th><th class="n">Time</th></tr><tr><td>Initial denature</td><td class="n">95 °C</td><td class="n">2 min</td></tr><tr><td>Denature</td><td class="n">95 °C</td><td class="n">30 s</td></tr>'
+  +'<tr><td>Anneal</td><td class="n"><input class="n" id="ca" type="number" style="width:84px" value="'+st.cyc.a+'" aria-label="Annealing temperature"'+dis+'> °C</td><td class="n">30 s</td></tr>'
+  +'<tr><td>Extend</td><td class="n">72 °C</td><td class="n"><input class="n" id="ce" type="number" style="width:84px" value="'+st.cyc.e+'" aria-label="Extension time in seconds"'+dis+'> s</td></tr>'
+  +'<tr><td>Cycles (denature to extend)</td><td class="n" colspan="2"><input class="n" id="cc" type="number" style="width:84px" value="'+st.cyc.c+'" aria-label="Number of cycles"'+dis+'></td></tr><tr><td>Final extension</td><td class="n">72 °C</td><td class="n">5 min</td></tr><tr><td>Hold</td><td class="n">4 °C</td><td class="n">∞</td></tr></table>'
+  +'<div class="row"><span class="k">Run</span>'+B('lid',st.lid?'Open the lid':'Close the lid',st.run>0)+B('run','Start the program',st.run>0,'pri')+B('next','Next: look at the gel')+'</div>'}
+ if(st.stage===4){const q=(id,label,opts)=>'<p class="lbl" style="margin:4px 0 -4px">'+label+'</p><div class="row">'+opts.map(([v,txt])=>'<button class="b" data-q="'+id+'" data-v="'+v+'" aria-pressed="'+(st.ans[id]===v)+'"'+(st.ans[id]!=null||ov?' disabled':'')+'>'+txt+'</button>').join('')+'</div>';
+  k='<div class="qa">'+q('ntc','Is the NTC lane clean?',[['clean','Clean, no band'],['band','Has a band']])+q('res','What happened in the samples?',[['good','One bright band at '+fmt(t.size)],['faint','Right size but faint'],['extra','Extra bands too'],['none','No bands']])+'</div><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>'}
+ $('pctl').innerHTML=k;
+ const map={chk:A.checkPlan,next:A.next,ice:A.ice,tip:A.tip,flick:A.flick,vortex:A.vortex,label:A.label,aliq:A.aliq,cap:A.cap,lid:A.lid,run:A.runC,fin:A.finish};
+ RG.forEach(g=>map['r-'+g[0]]=()=>A.add(g[0]));st.tubes.forEach((x,i)=>map['t'+i]=()=>A.addT(i));
+ $('pctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('pctl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>A.sel(b.dataset.s));
+ $('pctl').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>A.ans(b.dataset.q,b.dataset.v));
+ if($('mult'))$('mult').addEventListener('input',()=>{st.mult=$('mult').value;const m=+st.mult||0;$('pctl').querySelectorAll('table.mm tr').forEach((tr,i)=>{if(i===0){tr.lastElementChild.textContent='× '+(m||'?');return}const g=RG[i-1],c=tr.lastElementChild;c.innerHTML=g?(m?r2(g[2]*m)+' µL':'—'):'<b>'+(m?r2(24*m)+' µL':'—')+'</b>'})});
+ ['ca','ce','cc'].forEach(id=>{if($(id))$(id).addEventListener('input',()=>{st.cyc={c:$('cc').value,a:$('ca').value,e:$('ce').value}})});
+}
+BB.module({id:'pcr',num:7,title:'PCR setup',blurb:'Plan a master mix, build it cold with the polymerase last, set up your tubes with a no-template control, program the cycler and read the result.',
+ learnTitle:'How to set up a PCR',intro:'Eight steps, from the master mix math to checking your controls on the gel.',
+ controls:'work through the stages shown above the bench. Put on a fresh tip before each reagent or template. To add a template, pick it, then click a tube or its button. In the last stage, read the gel and answer two questions about it.',
+ startMsg:'Start with the master mix plan.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge protein extraction</title>
+<meta name="claude:search" content="Bench Bridge protein extraction module: make a whole-cell lysate from cultured cells. Chill everything, add protease inhibitors to RIPA buffer fresh, wash with ice-cold PBS, lyse on ice, scrape, incubate, sonicate in short pulses, spin cold, keep the supernatant, aliquot and freeze at −80 °C. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+@keyframes e1{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes e2{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+@keyframes e3{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes e4{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const ice='<rect x="10" y="80" width="140" height="40" rx="8" fill="#dff1ff" stroke="#9cc6ea" stroke-width="2"/>'+[0,1,2,3,4,5,6].map(i=>'<rect x="'+(18+i*19)+'" y="'+(86+(i%2)*6)+'" width="12" height="10" rx="2" fill="#fff" opacity=".9"/>').join('');
+const dish='<ellipse cx="80" cy="76" rx="56" ry="16" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/>';
+const STEPS=[
+ {h:'Chill everything, inhibitors in fresh',p:'Proteases start chewing up your proteins the moment cells open. Keep the PBS and RIPA buffer on ice, pre-cool the centrifuge to 4 °C, and add protease inhibitor (plus phosphatase inhibitor for phospho-proteins) to the RIPA right before use.',x:['Don\'t lyse without protease inhibitors in the buffer','Don\'t leave out phosphatase inhibitor when you\'ll probe a phospho-protein','Don\'t spin the lysate in a centrifuge that isn\'t cold'],
+  art:ice+'<path d="M56 30h22v52H56z" fill="#eaf3ff" stroke="#8e99aa" stroke-width="2"/><g class="a" style="animation-name:e1"><path d="M100 14h8l3 34h-14z" fill="#eef0f4" stroke="#8a93a0"/><circle cx="104" cy="56" r="4" fill="#ff5a36"/></g>'},
+ {h:'Wash with ice-cold PBS',p:'Aspirate the media and rinse the cells twice with ice-cold PBS. Serum in the media is full of protein, mostly albumin, and it would end up in your lysate.',x:['Don\'t skip the ice-cold PBS wash'],
+  art:ice+dish+'<ellipse class="a" cx="80" cy="76" rx="50" ry="12" fill="#cfe0f7" style="animation-name:e1"/>'},
+ {h:'Lyse on ice, the right volume',p:'Keep the dish on ice. Add the RIPA volume for your dish size (more buffer means a more dilute lysate). Scrape the cells off and move the lysate into a pre-chilled tube.',x:['Don\'t lyse the cells off ice','Don\'t add the wrong volume of lysis buffer'],
+  art:ice+dish+'<g class="a" style="animation-name:e2"><path d="M80 20v50" stroke="#8a93a0" stroke-width="5"/><rect x="70" y="68" width="20" height="6" rx="2" fill="#5d6570"/></g>'},
+ {h:'Incubate, then sonicate in short pulses',p:'Leave the lysate on ice for 30 minutes, vortexing briefly every 10. Released DNA makes it thick and stringy. Break that up with a few short sonication pulses on ice. Long continuous sonication heats and foams the sample, which damages proteins.',x:['Don\'t cut the 30 minute incubation short','Don\'t sonicate continuously instead of short pulses','Don\'t skip sonicating a stringy lysate'],
+  art:ice+'<path d="M64 30h32v52l-10 18h-12l-10-18z" fill="#eef1f8" stroke="#8e99aa" stroke-width="2"/><path class="a" d="M80 6v58" stroke="#8a93a0" stroke-width="4" style="animation-name:e3"/>'},
+ {h:'Spin cold, keep the supernatant',p:'Spin at about 14,000 × g for 15 minutes at 4 °C, with a balance tube. The pellet is debris. Your proteins are in the clear supernatant. Pipette it into a new cold tube without touching the pellet.',x:['Don\'t spin without a balance tube','Don\'t take the pellet along with the supernatant'],
+  art:'<g class="a" style="animation-name:e4;transform-origin:80px 66px"><circle cx="80" cy="66" r="44" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><circle cx="80" cy="30" r="8" fill="#eef1f8" stroke="#8e99aa"/><circle cx="80" cy="102" r="8" fill="#cfe0f7" stroke="#8e99aa"/></g>'},
+ {h:'Label, aliquot, freeze at −80 °C',p:'Label the tubes, set aside a little for the protein assay, split the rest into single-use aliquots and freeze at −80 °C. Every freeze-thaw cycle degrades protein.',x:['Don\'t store the lysate in the fridge or as one big tube','Don\'t leave the tubes unlabeled'],
+  art:[0,1,2,3].map(i=>'<path d="M'+(30+i*30)+' 40h20v40l-6 14h-8l-6-14z" fill="#eef1f8" stroke="#8e99aa" stroke-width="1.5"/><rect x="'+(29+i*30)+'" y="32" width="22" height="8" rx="2" fill="#a78bfa"/>').join('')+'<text class="a" x="80" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#1240e0" style="animation-name:e1">−80 °C</text>'},
+];
+const WHY=[["Cold and inhibitors","Cells are packed with enzymes that destroy proteins once released. Cold slows them, inhibitors block them. Inhibitors break down in buffer, so add them fresh."],
+["Cold PBS wash","Media contains serum proteins. Left behind, they add fake protein to your assay and can show up on your blot."],
+["Consistent lysis","The buffer volume sets how concentrated the lysate is. Too much and later you can't load enough protein in one well."],
+["Full lysis, gentle shearing","30 minutes lets the detergent dissolve membranes. DNA makes lysate gooey and impossible to pipette accurately. Short cold pulses shear it without cooking the proteins."],
+["Clear lysate","Insoluble debris clogs gel wells and makes smeared lanes. A cold, balanced spin separates it cleanly."],
+["Storage","Proteins degrade at 4 °C over days and with every thaw. Single-use −80 °C aliquots keep every experiment starting from the same material."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const STAGES=['Prepare','Wash','Lyse','Incubate','Clear','Store'];
+const DISH={'10 cm dish':500,'6 cm dish':200,'6-well plate well':100};
+let api,st;
+function mkTask(p){if(p)return {dish:'10 cm dish',line:'HEK293',cond:'treated',phospho:false};return {dish:R(Object.keys(DISH)),line:R(['HEK293','HeLa','A549','MCF-7']),cond:R(['control','treated']),phospho:Math.random()<.4}}
+function mount(root,A){
+ api=A;st=A.st;window.__st=()=>st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,iceB:false,pi:false,ppi:false,cold:false,asp:false,wash:0,onIce:null,ripa:null,rv:'',scr:false,moved:false,inc:0,son:null,bal:false,spun:false,sup:null,lab:false,store:null});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="esv" viewBox="0 0 880 300" role="img" aria-label="Ice bucket with a dish of cells, lysis buffer and a tube"></svg><div class="ctl" id="ectl"></div>';
+ render();
+}
+const need=()=>DISH[st.task.dish];
+const A={
+ iceB(){if(st.iceB)return;st.iceB=true;api.log('ok','PBS and RIPA buffer on ice.');render()},
+ pi(){if(st.pi)return;st.pi=true;api.log('ok','Protease inhibitor added to the RIPA buffer.');render()},
+ ppi(){if(st.ppi)return;st.ppi=true;api.log('ok','Phosphatase inhibitor added too.');render()},
+ cold(){if(st.cold)return;st.cold=true;api.log('ok','Centrifuge set to 4 °C and cooling.');render()},
+ asp(){if(st.asp)return;st.asp=true;api.log('ok','Media aspirated.');render()},
+ wash(){if(!st.asp)return api.log('info','Aspirate the media first.'),render();if(st.wash>=2)return api.log('info','Already washed twice.'),render();st.wash++;api.log('ok','Rinsed with ice-cold PBS ('+st.wash+' of 2), then aspirated.');render()},
+ ice(v){if(st.ripa!=null)return;st.onIce=v;api.log('info',v?'Dish set on ice.':'Dish left on the bench.');render()},
+ ripa(){if(st.ripa!=null)return;if(st.onIce==null)return api.log('info','Decide where the dish goes first.'),render();const v=+$('rv').value;st.rv=$('rv').value;if(!(v>0&&v<=5000))return api.log('info','Enter the RIPA volume in µL.'),render();
+  if(!st.pi)api.mistake('Lysed without protease inhibitors.','Released proteases started degrading your proteins straight away. Add inhibitor to the RIPA right before use.');
+  if(st.task.phospho&&!st.ppi)api.mistake('Left out the phosphatase inhibitor.','You\'re looking at a phospho-protein. Without phosphatase inhibitor the phosphate groups get stripped off in the lysate.');
+  if(!st.onIce)api.mistake('Lysed the cells off ice.','At room temperature the proteases work fast. Keep the dish on ice.');
+  if(st.wash<1)api.mistake('Skipped the ice-cold PBS wash.','Serum proteins from the media are now in your lysate and inflate the protein reading.');
+  if(v!==need())api.mistake('Added the wrong volume of lysis buffer.','A '+st.task.dish+' takes '+need()+' µL. The wrong volume makes the lysate too dilute or too thick.');
+  st.ripa=v;api.log('ok','Added '+v+' µL RIPA buffer.');render()},
+ scr(){if(st.ripa==null)return api.log('info','Add the lysis buffer first.'),render();if(st.scr)return;st.scr=true;api.log('ok','Scraped the cells off the dish.');render()},
+ move(){if(!st.scr)return api.log('info','Scrape the cells first.'),render();if(st.moved)return;st.moved=true;api.log('ok','Lysate moved into a pre-chilled tube.');render()},
+ inc(){if(st.son)return;if(st.inc>=3)return api.log('info','Already 30 minutes.'),render();st.inc++;api.log('ok','On ice '+(st.inc*10)+' min, quick vortex.'+(st.inc===3?' The lysate is thick and stringy from DNA.':''));render()},
+ son(v){if(st.son)return;if(st.inc<3)api.mistake('Cut the 30 minute incubation short.','The detergent needs the full time to dissolve membranes. Some protein stayed locked in.','short');
+  st.son=v;if(v==='long')api.mistake('Sonicated continuously.','A minute straight heats and foams the sample, which unfolds and clumps proteins. Use short pulses on ice.');
+  if(v==='skip')api.mistake('Skipped sonicating a stringy lysate.','The DNA strings make pipetting inaccurate and clog the gel wells. Shear it with short pulses.');
+  api.log(v==='pulse'?'ok':'info',v==='pulse'?'3 × 5 s pulses on ice. The lysate pipettes cleanly now.':v==='long'?'Sonicated 1 min straight. It foamed and warmed.':'Not sonicated. Still stringy.');render()},
+ bal(){if(st.spun)return;st.bal=true;api.log('ok','Balance tube placed opposite.');render()},
+ spin(){if(st.spun)return;if(!st.moved)return api.log('info','Get the lysate into a tube first.'),render();
+  if(!st.bal)api.mistake('Spun without a balance tube.','An unbalanced rotor shakes and can be damaged.','bal');
+  if(!st.cold)api.mistake('Spun the lysate in a warm centrifuge.','15 minutes at room temperature lets proteases work. Pre-cool it to 4 °C.');
+  st.spun=true;api.log('ok','14,000 × g, 15 min. Clear supernatant over a small pellet.');render()},
+ sup(v){if(st.sup)return;if(!st.spun)return api.log('info','Spin first.'),render();st.sup=v;if(v==='all')api.mistake('Took the pellet along with the supernatant.','Debris clogs wells and smears lanes. Pipette off only the clear liquid.');else api.log('ok','Clear supernatant into a fresh cold tube.');render()},
+ lab(){if(st.lab)return;st.lab=true;api.log('ok','Labeled: '+st.task.line+' '+st.task.cond+' lysate, today\'s date.');render()},
+ store(v){if(st.store)return;st.store=v;if(v==='fridge')api.mistake('Stored the lysate in the fridge as one tube.','Proteins degrade at 4 °C, and one big tube means thawing it again every time. Aliquot and freeze at −80 °C.');else api.log('ok','Kept 20 µL for the protein assay, aliquoted the rest and froze at −80 °C.');render()},
+ next(){const s=st.stage;
+  if(s===0&&!st.iceB)return api.log('info','Put the buffers on ice first.'),render();
+  if(s===1&&!st.asp)return api.log('info','Aspirate the media first.'),render();
+  if(s===2&&!st.moved)return api.log('info','Add buffer, scrape and move the lysate into a tube.'),render();
+  if(s===3&&!st.son)return api.log('info','Finish the incubation and decide on sonication.'),render();
+  if(s===4&&!st.sup)return api.log('info','Spin and take the supernatant first.'),render();
+  st.stage++;render()},
+ finish(){if(!st.store)return api.log('info','Store the lysate first.'),render();if(!st.lab)api.mistake('Didn\'t label the tubes.','Identical tubes in a −80 °C freezer are impossible to tell apart later.');api.finish('');render()},
+};
+function render(){
+ if(!st)return;const s=st.stage,t=st.task;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='<rect x="0" y="250" width="880" height="50" fill="var(--bench)"/><rect x="0" y="246" width="880" height="6" fill="var(--benchtop)"/>';
+ // ice bucket
+ h+='<rect x="30" y="170" width="380" height="78" rx="14" fill="#dff1ff" stroke="#9cc6ea" stroke-width="2"/>'+Array.from({length:18},(_,i)=>'<rect x="'+(42+i*20)+'" y="'+(180+(i%2)*8)+'" width="14" height="12" rx="3" fill="#fff" opacity=".9"/>').join('');
+ // buffers
+ const bx=st.iceB?60:470;h+='<g transform="translate('+bx+' 100)"><path d="M0 0h36v80H0z" fill="#eaf3ff" stroke="#8e99aa" stroke-width="2"/><rect x="6" y="-10" width="24" height="10" fill="#2f6fe4"/><text x="18" y="96" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="600" fill="#4d5768">PBS</text></g>';
+ h+='<g transform="translate('+(bx+52)+' 120)"><path d="M0 0h30v60H0z" fill="'+(st.pi?'#e9e4fb':'#f3f4f6')+'" stroke="#8e99aa" stroke-width="2"/><rect x="5" y="-9" width="20" height="9" fill="#a78bfa"/><text x="15" y="76" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="600" fill="#4d5768">RIPA'+(st.pi?'+PI':'')+(st.ppi?'+PPI':'')+'</text></g>';
+ // dish
+ const dx=st.onIce?280:620,dy=st.onIce?196:226;
+ if(!st.moved){h+='<ellipse cx="'+dx+'" cy="'+dy+'" rx="90" ry="22" fill="#eef3ff" stroke="#8e99aa" stroke-width="3"/>';
+  const liq=st.ripa!=null?'#e9e4fb':st.asp?(st.wash>0?'#e3edf9':null):'#f29a8c';if(liq)h+='<ellipse cx="'+dx+'" cy="'+(dy+2)+'" rx="82" ry="17" fill="'+liq+'"/>';
+  if(!st.scr)for(let i=0;i<16;i++)h+='<ellipse cx="'+(dx-64+(i*37)%128)+'" cy="'+(dy-6+(i*13)%14)+'" rx="7" ry="2.5" fill="#c7cbd4" opacity=".8"/>';
+  h+='<text x="'+dx+'" y="'+(dy+44)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">'+t.dish+' · '+t.line+'</text>'}
+ // tube
+ if(st.moved){const tx=300;h+='<path d="M'+(tx-20)+' 70h40v110l-12 28h-16l-12-28z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="'+(tx-22)+'" y="60" width="44" height="10" rx="3" fill="#a78bfa"/>';
+  const col=st.son==='pulse'||st.sup?'#efeaf9':'#e4dcf5';h+='<path d="M'+(tx-18)+' 130h36v50l-11 26h-14l-11-26z" fill="'+col+'"/>';
+  if(st.inc>=3&&st.son!=='pulse'&&!st.sup)h+='<path d="M'+(tx-10)+' 140q8 20 -2 40M'+(tx+6)+' 135q-8 25 4 45" stroke="#bfb2e3" stroke-width="3" fill="none"/>';
+  if(st.spun&&!st.sup)h+='<path d="M'+(tx-7)+' 198h14l-3 8h-8z" fill="#d6d0c4"/>';
+  if(st.son==='long')h+='<g>'+[0,1,2,3].map(i=>'<circle cx="'+(tx-10+i*7)+'" cy="132" r="4" fill="#fff" stroke="#c9ced6"/>').join('')+'</g>';
+  if(st.lab)h+='<rect x="'+(tx+26)+'" y="110" width="88" height="22" rx="3" fill="#fff" stroke="#8a93a0"/><text x="'+(tx+70)+'" y="125" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" font-weight="700" fill="#4d5768">'+t.line+' '+t.cond+'</text>'}
+ // centrifuge
+ h+='<rect x="660" y="90" width="180" height="140" rx="16" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="690" y="110" width="120" height="44" rx="6" fill="#0d1b2a"/><text x="750" y="139" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="20" font-weight="700" fill="'+(st.cold?'#7cc7ff':'#e8f0ff')+'">'+(st.cold?'4 °C':'22 °C')+'</text><text x="750" y="210" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">Centrifuge</text>';
+ if(st.store==='freeze')h+='<text x="750" y="80" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#1240e0">Aliquots at −80 °C</text>';
+ $('esv').innerHTML=h;
+ api.stat('<dl><dt>Buffer</dt><dd>RIPA'+(st.pi?' + protease inh.':'')+(st.ppi?' + phosphatase inh.':'')+(st.iceB?', on ice':'')+'</dd><dt>Cells</dt><dd>'+(st.moved?'lysate in tube':st.ripa!=null?'in RIPA':st.wash?'washed '+st.wash+'×':'in media')+'</dd><dt>Incubation</dt><dd>'+(st.inc*10)+' min on ice</dd><dt>Centrifuge</dt><dd>'+(st.cold?'4 °C':'room temp')+(st.spun?', spun':'')+'</dd></dl>');
+ api.task('Make a whole-cell lysate from '+t.cond+' '+t.line+' cells in a '+t.dish+' (takes '+need()+' µL RIPA). '+(t.phospho?'You\'ll probe a phospho-protein.':'You\'ll probe total protein, not phospho-sites.'),hint(),[s,STAGES.length]);
+ ctl();
+}
+function hint(){const s=st.stage,t=st.task;
+ if(s===0){if(!st.iceB)return 'Put the PBS and RIPA on ice.';if(!st.pi)return 'Add protease inhibitor to the RIPA.';if(t.phospho&&!st.ppi)return 'Phospho-protein, so add phosphatase inhibitor too.';if(!st.cold)return 'Pre-cool the centrifuge.';return 'Next: wash.'}
+ if(s===1){if(!st.asp)return 'Aspirate the media.';if(st.wash<2)return 'Rinse with ice-cold PBS.';return 'Next: lyse.'}
+ if(s===2){if(st.onIce==null)return 'Put the dish on ice.';if(st.ripa==null)return 'Add '+need()+' µL RIPA.';if(!st.scr)return 'Scrape the cells.';if(!st.moved)return 'Move the lysate into a cold tube.';return 'Next: incubate.'}
+ if(s===3){if(st.inc<3)return 'Incubate on ice, 10 minutes at a time.';if(!st.son)return 'It\'s stringy. Sonicate in short pulses.';return 'Next: clear.'}
+ if(s===4){if(!st.bal)return 'Add a balance tube.';if(!st.spun)return 'Spin cold.';if(!st.sup)return 'Take only the clear supernatant.';return 'Next: store.'}
+ if(!st.lab)return 'Label the tubes.';if(!st.store)return 'Aliquot and freeze.';return 'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage;let k='';
+ if(s===0)k='<div class="row"><span class="k">Cold</span>'+B('iceB','Put PBS and RIPA on ice',st.iceB)+B('cold','Pre-cool the centrifuge to 4 °C',st.cold)+'</div><div class="row"><span class="k">Inhibitors</span>'+B('pi','Add protease inhibitor',st.pi)+B('ppi','Add phosphatase inhibitor',st.ppi)+'</div>';
+ if(s===1)k='<div class="row"><span class="k">Wash</span>'+B('asp','Aspirate media',st.asp)+B('wash','Rinse with ice-cold PBS',!st.asp||st.wash>=2)+'</div>';
+ if(s===2)k='<div class="row"><span class="k">Dish</span>'+B('on','Set the dish on ice',st.ripa!=null,'',st.onIce===true)+B('off','Leave it on the bench',st.ripa!=null,'',st.onIce===false)+'</div>'
+  +'<div class="row"><span class="k">RIPA</span><input class="n" id="rv" type="number" min="1" value="'+st.rv+'" aria-label="RIPA volume in microliters"'+(st.ripa!=null||ov?' disabled':'')+'><span class="note">µL</span>'+B('ripa','Add RIPA',st.ripa!=null)+'</div>'
+  +'<div class="row"><span class="k">Collect</span>'+B('scr','Scrape the cells',st.scr||st.ripa==null)+B('move','Into a pre-chilled tube',st.moved||!st.scr)+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Incubate</span>'+B('inc','On ice 10 min, quick vortex',!!st.son||st.inc>=3)+'</div><div class="row"><span class="k">Sonicate</span>'+B('sp','3 × 5 s pulses on ice',!!st.son)+B('sl','1 min continuous',!!st.son)+B('sk','Skip it',!!st.son)+'</div>';
+ if(s===4)k='<div class="row"><span class="k">Spin</span>'+B('bal','Add a balance tube',st.bal||st.spun)+B('spin','14,000 × g, 15 min',st.spun)+'</div><div class="row"><span class="k">Collect</span>'+B('sc','Pipette off the clear supernatant',!!st.sup)+B('sa','Pour it all into the new tube',!!st.sup)+'</div>';
+ if(s===5)k='<div class="row"><span class="k">Store</span>'+B('lab','Label the tubes',st.lab)+B('fz','Aliquot, freeze at −80 °C',!!st.store)+B('fr','Whole tube into the fridge',!!st.store)+'</div><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+ else k+='<div class="row"><span class="k"></span>'+B('next','Next: '+STAGES[s+1].toLowerCase(),false,'pri')+'</div>';
+ $('ectl').innerHTML=k;
+ const map={iceB:A.iceB,cold:A.cold,pi:A.pi,ppi:A.ppi,asp:A.asp,wash:A.wash,on:()=>A.ice(true),off:()=>A.ice(false),ripa:A.ripa,scr:A.scr,move:A.move,inc:A.inc,sp:()=>A.son('pulse'),sl:()=>A.son('long'),sk:()=>A.son('skip'),bal:A.bal,spin:A.spin,sc:()=>A.sup('clear'),sa:()=>A.sup('all'),lab:A.lab,fz:()=>A.store('freeze'),fr:()=>A.store('fridge'),next:A.next,fin:A.finish};
+ $('ectl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ if($('rv'))$('rv').oninput=e=>{st.rv=e.target.value};
+}
+BB.module({id:'lysate',num:13,title:'Protein extraction',blurb:'Make a whole-cell protein lysate: cold, with fresh inhibitors, fully lysed, cleared and stored so it\'s ready for a BCA assay and a western blot.',
+ learnTitle:'How to make a protein lysate',intro:'Six steps, from chilling your buffers to freezing aliquots.',
+ controls:'work through the stages shown above the bench. Read the task first, because a phospho-protein needs an extra inhibitor and the lysis buffer volume depends on the dish size.',
+ startMsg:'Start by getting your buffers cold.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

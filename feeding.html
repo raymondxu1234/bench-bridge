@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge feeding cells</title>
+<meta name="claude:search" content="Bench Bridge cell culture module on feeding cells: set up the biosafety cabinet, warm media, spray everything that goes in, check the flask for contamination, aspirate old media from the corner without touching the cells, add fresh media down the side with a fresh pipette, return the flask and clean up. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+.dot{animation:jit .5s steps(2) infinite}
+@keyframes jit{50%{transform:translate(1px,-1px)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+@keyframes f1{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes f2{0%,20%{transform:translate(0,0)}60%,100%{transform:translate(-40px,30px)}}
+@keyframes f3{0%,30%{height:0}80%,100%{height:30px}}
+@keyframes f4{0%,100%{opacity:.2}50%{opacity:1}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const flask=(liq,extra)=>'<path d="M20 60l90-30 22 12v50l-90 30-22-10z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><path d="M132 48l14-5 4 10-14 5z" fill="#c9ced6"/><path d="M146 42l10-3 4 12-10 3z" fill="#2f6fe4"/>'+(liq?'<path d="M22 92l90-30 20 10v20l-90 30-20-10z" fill="'+liq+'"/>':'')+(extra||'');
+const hood='<rect x="10" y="12" width="140" height="10" fill="#8a93a0"/><path d="M14 22l8 30" stroke="#b8c2d0" stroke-width="2"/><rect x="10" y="100" width="140" height="10" fill="#c9d0da"/>';
+const STEPS=[
+ {h:'Get the cabinet ready',p:'Turn on the biosafety cabinet\'s blower and let it run a few minutes. Wipe the work surface with 70% ethanol. Warm the media in the 37 °C bath first, because cold media shocks the cells.',x:['Don\'t work in the cabinet before the blower is on','Don\'t skip wiping the surface with ethanol','Don\'t use cold media'],
+  art:hood+'<path class="a" d="M24 90h110" stroke="#9dc0ff" stroke-width="6" stroke-linecap="round" style="animation-name:f4"/>'},
+ {h:'Spray everything that goes in',p:'Spray each bottle, flask and pipette box with 70% ethanol and wipe it before it goes into the cabinet. The outside of a bottle from the water bath is a classic contamination source.',x:['Don\'t bring anything in without spraying it'],
+  art:'<path d="M60 40h30v60H60z" fill="#ffd2d8" stroke="#8e99aa" stroke-width="2"/><rect x="66" y="28" width="18" height="12" fill="#2f6fe4"/><g class="a" style="animation-name:f1">'+[[40,50],[34,60],[42,70],[36,80]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#9dc0ff"/>').join('')+'</g><rect x="12" y="50" width="16" height="30" rx="3" fill="#f3f4f6" stroke="#8a93a0"/>'},
+ {h:'Check the flask before you open it',p:'Healthy media is clear and pink-orange. Yellow and cloudy media, or tiny moving dots under the microscope, means bacteria. A contaminated flask gets bleached and thrown out, never opened and fed.',x:['Don\'t feed a contaminated flask','Don\'t throw out a healthy flask'],
+  art:flask('#f5b04a','<g class="a" style="animation-name:f1">'+[[50,96],[70,88],[90,82],[60,104]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2" fill="#8a6a1a"/>').join('')+'</g>')},
+ {h:'Aspirate from the corner',p:'Use a fresh sterile Pasteur pipette on the aspirator. Tilt the flask so the media pools in a corner, and take it from there, away from the cells growing on the bottom.',x:['Don\'t aspirate with a pipette that isn\'t fresh and sterile','Don\'t touch the cell layer with the aspirator'],
+  art:flask('#f08a8a')+'<path class="a" d="M150 10l-118 92" stroke="#8a93a0" stroke-width="3" style="animation-name:f1"/>'},
+ {h:'Fresh pipette, media down the side',p:'Use a new serological pipette to draw fresh media. Let it run down the side wall of the flask, not onto the cells. Squirting straight onto them knocks them loose. Use the right volume for the flask size.',x:['Don\'t reuse a pipette that touched the flask','Don\'t squirt media straight onto the cells','Don\'t add the wrong volume of media'],
+  art:flask('#ef8f9a')+'<path d="M140 4l-70 66" stroke="#8a93a0" stroke-width="5"/><path class="a" d="M72 68l-30 40" stroke="#ef8f9a" stroke-width="4" style="animation-name:f1"/>'},
+ {h:'Put things back and clean up',p:'Close the cap, put the flask back in the 37 °C incubator, and return the media to the fridge. Wipe down the work surface before you leave.',x:['Don\'t leave the media out of the fridge','Don\'t leave the cabinet without wiping it down'],
+  art:'<rect x="40" y="20" width="80" height="90" rx="6" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><text x="80" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#4d5768">37 °C</text><g class="a" style="animation-name:f1">'+flask('#f08a8a').replace(/<path/g,'<path transform="translate(40 50) scale(.5)"').replace(/<rect/g,'<rect transform="translate(40 50) scale(.5)"')+'</g>'},
+];
+const WHY=[["Cabinet airflow","The blower makes a curtain of filtered air that keeps room germs out and your cells in. It needs a few minutes to set up. Ethanol kills what landed on the surface."],
+["Spray everything","Every item carries microbes on its outside. Water bath water is full of bacteria and fungi, so wet bottles are the biggest risk."],
+["Check first","Opening a contaminated flask releases spores into the cabinet and incubator, and can wipe out everyone's cultures."],
+["Aspirate carefully","The cells are a single layer on the bottom of the flask. Scraping it with the aspirator tears off cells and leaves a bare streak."],
+["Fresh pipette, gentle media","A pipette that touched one flask can carry its microbes into the shared media bottle. A jet of media peels cells off the surface."],
+["Clean finish","Media breaks down at room temperature and in light. The next person expects a clean cabinet."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const STAGES=['Prepare','Check','Aspirate','Feed','Finish'];
+const FL={T25:5,T75:15,T175:30};
+let api,st;
+function mkTask(p){if(p)return {fl:'T75',cont:false,line:'HeLa',day:2};return {fl:R(Object.keys(FL)),cont:Math.random()<.4,line:R(['HeLa','HEK293','A549','MCF-7']),day:R([2,3])}}
+const ITEMS=[['media','Media bottle'],['flask','Cell flask'],['pip','Pipette box'],['pasteur','Box of Pasteur pipettes']];
+function mount(root,A){
+ api=A;st=A.st;window.__st=()=>st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,blower:false,wiped:false,warm:false,inHood:{},sprayed:{},verdict:null,scope:false,bleach:false,discarded:false,pasteur:null,asp:false,pip:null,vol:'',fed:false,where:null,capped:false,incub:false,fridge:false,wipe2:false});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="fsv" viewBox="0 0 880 320" role="img" aria-label="Biosafety cabinet with a cell flask, a media bottle and other supplies"></svg><div class="ctl" id="fctl"></div>';
+ render();
+}
+const lc=s=>s[0].toLowerCase()+s.slice(1);
+const need=()=>FL[st.task.fl];
+const mediaCol=()=>st.fed?'#ef8f9a':st.task.cont?'#f2c94c':st.task.day>=3?'#f3a56a':'#f29a8c';
+const A={
+ blower(){if(st.blower)return;st.blower=true;api.log('ok','Blower on. Airflow is running.');render()},
+ wipe(){if(st.wiped)return;if(!st.blower)api.mistake('Worked in the cabinet before the blower was on.','Without airflow there\'s no clean air curtain. Turn the blower on first.','blower');st.wiped=true;api.log('ok','Work surface wiped with 70% ethanol.');render()},
+ warm(){if(st.warm)return;st.warm=true;api.log('ok','Media warmed in the 37 °C bath.');render()},
+ spray(k){if(st.inHood[k]){api.log('info','It\'s already in the cabinet.');return render()}st.sprayed[k]=true;api.log('ok','Sprayed and wiped the '+lc(ITEMS.find(x=>x[0]===k)[1])+'.');render()},
+ bring(k){if(st.inHood[k])return;if(!st.blower)api.mistake('Worked in the cabinet before the blower was on.','Without airflow there\'s no clean air curtain. Turn the blower on first.','blower');
+  if(!st.sprayed[k])api.mistake('Brought something in without spraying it.','Microbes on the outside of the '+lc(ITEMS.find(x=>x[0]===k)[1])+' got into the cabinet. Spray and wipe every item.','spray');
+  if(k==='media'&&!st.warm)api.mistake('Used cold media.','Cold media shocks the cells and slows their growth. Warm it to 37 °C first.','cold');
+  st.inHood[k]=true;api.log('ok',ITEMS.find(x=>x[0]===k)[1]+' is in the cabinet.');render()},
+ scope(){st.scope=true;api.log('info','Looked at the flask under the microscope.');render()},
+ verdict(v){if(st.verdict)return;if(!st.scope){api.log('info','Look at the flask under the microscope first.');return render()}st.verdict=v;const c=st.task.cont;
+  if(v==='feed'&&c)api.mistake('Fed a contaminated flask.','The yellow, cloudy media and moving dots are bacteria. Opening it spreads them. Bleach it and throw it out.');
+  else if(v==='toss'&&!c)api.mistake('Threw out a healthy flask.','Clear pink-orange media and healthy cells only needed feeding. Those cells were lost.');
+  else api.log('ok',c?'Right call. It\'s contaminated.':'Right call. It just needs fresh media.');render()},
+ bleach(){if(st.bleach)return;st.bleach=true;api.log('ok','Added bleach to the flask and let it sit, capped.');render()},
+ discard(){if(st.discarded)return;if(!st.bleach)return api.log('info','Bleach it first.'),render();st.discarded=true;api.log('ok','Flask into the biohazard waste.');render()},
+ pasteur(v){if(st.asp)return;st.pasteur=v;api.log('info',v==='fresh'?'Fresh sterile Pasteur pipette attached.':'Reused the Pasteur pipette already on the aspirator.');render()},
+ asp(w){if(st.asp)return;if(!st.pasteur){api.log('info','Put a Pasteur pipette on the aspirator first.');return render()}
+  if(st.pasteur==='used')api.mistake('Aspirated with a used pipette.','The pipette already on the line has touched other flasks and waste. Use a fresh sterile one.');
+  if(w==='mid')api.mistake('Touched the cell layer with the aspirator.','Running the tip across the bottom scraped off a streak of cells. Tilt the flask and take media from the corner.');
+  st.asp=true;api.log('ok','Old media aspirated.');render()},
+ pip(v){st.pip=v;api.log('info',v==='fresh'?'Fresh serological pipette on the pipette aid.':'Reused the pipette from the last flask.');render()},
+ add(w){if(st.fed)return;if(!st.pip){api.log('info','Put a serological pipette on first.');return render()}const v=+$('vol').value;st.vol=$('vol').value;if(!(v>0&&v<=60)){api.log('info','Enter the media volume in mL.');return render()}
+  if(st.pip==='used')api.mistake('Reused a pipette that touched another flask.','It went back into the shared media bottle and could carry that flask\'s microbes. Fresh pipette every time.');
+  if(v!==need())api.mistake('Added the wrong volume of media.','A '+st.task.fl+' flask takes '+need()+' mL.');
+  if(w==='cells')api.mistake('Squirted media straight onto the cells.','The jet knocked cells loose. Let media run down the side wall.');
+  st.fed=true;st.where=w;api.log('ok','Added '+v+' mL of fresh media.');render()},
+ cap(){if(st.capped)return;st.capped=true;api.log('ok','Cap closed.');render()},
+ incub(){if(st.incub)return;if(!st.capped&&!st.discarded)return api.log('info','Close the cap first.'),render();st.incub=true;api.log('ok','Flask back in the 37 °C incubator.');render()},
+ fridge(){if(st.fridge)return;st.fridge=true;api.log('ok','Media back in the 4 °C fridge.');render()},
+ wipe2(){if(st.wipe2)return;st.wipe2=true;api.log('ok','Work surface wiped down.');render()},
+ next(){const s=st.stage;
+  if(s===0){if(!st.blower||!st.wiped){api.log('info',!st.blower?'Turn on the blower first.':'Wipe the work surface first.');return render()}const miss=ITEMS.filter(x=>!st.inHood[x[0]]);if(miss.length){api.log('info','Bring in: '+miss.map(x=>lc(x[1])).join(', ')+'.');return render()}}
+  if(s===1){if(!st.verdict){api.log('info','Decide what this flask needs first.');return render()}if(st.verdict==='toss'){if(!st.discarded){api.log('info','Bleach and discard the flask first.');return render()}st.stage=4;return render()}}
+  if(s===2&&!st.asp){api.log('info','Aspirate the old media first.');return render()}
+  if(s===3&&(!st.fed||!st.capped)){api.log('info',!st.fed?'Add fresh media first.':'Close the cap first.');return render()}
+  st.stage++;render()},
+ finish(){if(st.verdict!=='toss'&&!st.incub){api.log('info','Put the flask back in the incubator first.');return render()}
+  if(!st.fridge)api.mistake('Left the media out of the fridge.','Media breaks down at room temperature and in light. Put it back at 4 °C.');
+  if(!st.wipe2)api.mistake('Left the cabinet without wiping it down.','Spills and drips grow mold for the next person. Wipe with 70% ethanol when you finish.');
+  api.finish('');render()},
+};
+function render(){
+ if(!st)return;const s=st.stage,t=st.task;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='<rect x="0" y="0" width="880" height="320" fill="var(--wall)"/>';
+ // cabinet
+ h+='<rect x="200" y="20" width="660" height="250" rx="10" fill="#e9edf3" stroke="#8a93a0" stroke-width="3"/><rect x="200" y="20" width="660" height="40" rx="10" fill="#8a93a0"/><text x="530" y="46" text-anchor="middle" font-family="Lato,sans-serif" font-size="14" font-weight="700" fill="#fff">Biosafety cabinet · blower '+(st.blower?'ON':'off')+'</text>';
+ h+='<rect x="212" y="236" width="636" height="24" fill="'+(st.wiped&&!(s===4&&!st.wipe2&&st.stage===4&&false)?'#dfe9f6':'#d4d9e1')+'"/>';
+ if(st.blower)for(let i=0;i<8;i++)h+='<path class="dot" d="M'+(240+i*80)+' 64v16" stroke="#9dc0ff" stroke-width="2" opacity=".7"/>';
+ h+='<rect x="0" y="262" width="200" height="58" fill="var(--bench)"/><rect x="0" y="258" width="200" height="6" fill="var(--benchtop)"/><text x="100" y="300" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">Bench</text>';
+ // items
+ const pos={media:[[14,160],[300,130]],flask:[[30,218],[520,170]],pip:[[80,200],[700,190]],pasteur:[[146,196],[760,150]]};
+ ITEMS.forEach(([k])=>{if(k==='flask'&&st.discarded)return;const [x,y]=pos[k][st.inHood[k]?1:0],sc=st.inHood[k]?'':' scale(.55)',sp=st.sprayed[k]?'<circle cx="'+(x+44)+'" cy="'+(y-6)+'" r="6" fill="#2fa36b"/><path d="M'+(x+41)+' '+(y-6)+'l2 2 4-4" stroke="#fff" stroke-width="1.6" fill="none"/>':'';
+  if(k==='media')h+='<g transform="translate('+x+' '+y+')'+sc+'"><path d="M0 20h46v70H0z" fill="#fff" stroke="#8e99aa" stroke-width="2"/><path d="M2 40h42v48H2z" fill="'+(st.warm?'#f29a8c':'#e9a5ad')+'"/><rect x="12" y="4" width="22" height="16" fill="#2f6fe4"/><text x="23" y="68" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" font-weight="700" fill="#fff">'+(st.warm?'37°':'4°')+'</text></g>'+sp;
+  if(k==='flask'){h+='<g transform="translate('+x+' '+y+')'+sc+'"><path d="M0 30l110-34 26 14v54L26 98 0 86z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><path d="M136 10l16-6 5 12-16 6z" fill="#c9ced6"/><path d="M152 4l12-4 5 14-12 4z" fill="'+(st.capped||!st.inHood.flask||s<2?'#2f6fe4':'transparent')+'" stroke="#2f6fe4"/>';
+   const hasMedia=!(st.asp&&!st.fed);if(hasMedia)h+='<path d="M3 64l108-34 22 12v20L26 96 3 84z" fill="'+mediaCol()+'"/>';
+   if(t.cont&&hasMedia)for(let i=0;i<14;i++)h+='<circle class="dot" cx="'+(20+i*8)+'" cy="'+(70-i*2.2+(i%3)*5)+'" r="1.6" fill="#7a5a10"/>';
+   if(st.bleach)h+='<text x="60" y="58" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="#4d5768">bleached</text>';
+   h+='<text x="70" y="118" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="600" fill="#4d5768">'+t.fl+' · '+t.line+'</text></g>'+sp}
+  if(k==='pip')h+='<g transform="translate('+x+' '+y+')'+sc+'"><rect width="50" height="36" rx="3" fill="#f3f4f6" stroke="#8a93a0"/>'+[0,1,2,3,4].map(i=>'<path d="M'+(6+i*9)+' -10v40" stroke="#c9d6ea" stroke-width="4"/>').join('')+'</g>'+sp;
+  if(k==='pasteur')h+='<g transform="translate('+x+' '+y+')'+sc+'"><rect width="40" height="44" rx="3" fill="#f3f4f6" stroke="#8a93a0"/><path d="M8 -8v40M18 -8v40M28 -8v40" stroke="#cfd6e0" stroke-width="3"/></g>'+sp});
+ // aspirator line + scope panel
+ h+='<path d="M860 110h-60q-20 0-20 20v20" stroke="#8a93a0" stroke-width="4" fill="none"/>';
+ if(s===1&&st.scope){h+='<circle cx="100" cy="130" r="82" fill="#eef1f5" stroke="#30343c" stroke-width="6"/>';const rnd=(i,j)=>{const v=Math.sin(i*12.9898+j*78.233)*43758.5453;return v-Math.floor(v)};
+  for(let i=0;i<22;i++){const x=40+rnd(i,1)*120,y=75+rnd(i,2)*110;h+='<ellipse cx="'+x+'" cy="'+y+'" rx="13" ry="5" transform="rotate('+(rnd(i,3)*180)+' '+x+' '+y+')" fill="#c7cbd4" stroke="#9aa1ad"/>'}
+  if(t.cont)for(let i=0;i<40;i++)h+='<circle class="dot" style="animation-delay:'+(i*.03)+'s" cx="'+(35+rnd(i,4)*130)+'" cy="'+(70+rnd(i,5)*120)+'" r="1.8" fill="#30343c"/>';
+  h+='<text x="100" y="30" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">Under the microscope</text>'}
+ $('fsv').innerHTML=h;
+ api.stat('<dl><dt>Cabinet</dt><dd>'+(st.blower?'blower on':'off')+(st.wiped?', wiped':'')+'</dd><dt>Media</dt><dd>'+(st.warm?'warmed to 37 °C':'cold (4 °C)')+'</dd><dt>Flask</dt><dd>'+t.fl+', fed '+t.day+' days ago'+(st.discarded?', discarded':st.fed?', fed now':st.asp?', media removed':'')+'</dd><dt>In cabinet</dt><dd>'+(ITEMS.filter(x=>st.inHood[x[0]]).length)+' of '+ITEMS.length+' items</dd></dl>');
+ api.task('Feed the '+t.line+' cells in a '+t.fl+' flask (last fed '+t.day+' days ago). A '+t.fl+' takes '+need()+' mL of media.',hint(),[s,STAGES.length]);
+ ctl();
+}
+function hint(){const s=st.stage;
+ if(s===0){if(!st.blower)return 'Turn on the blower.';if(!st.wiped)return 'Wipe the work surface with ethanol.';if(!st.warm)return 'Warm the media in the water bath.';const it=ITEMS.find(x=>!st.inHood[x[0]]);if(it)return st.sprayed[it[0]]?'Bring the '+lc(it[1])+' in.':'Spray the '+lc(it[1])+' first.';return 'Next: check the flask.'}
+ if(s===1){if(!st.scope)return 'Look at it under the microscope.';if(!st.verdict)return st.task.cont?'Yellow, cloudy media and tiny moving dots mean bacteria.':'Pink-orange, clear media and normal cells. It just needs feeding.';if(st.verdict==='toss'&&!st.bleach)return 'Add bleach.';if(st.verdict==='toss'&&!st.discarded)return 'Discard it.';return 'Next.'}
+ if(s===2){if(st.pasteur!=='fresh'&&!st.asp)return 'Attach a fresh Pasteur pipette.';if(!st.asp)return 'Tilt and aspirate from the corner.';return 'Next: feed.'}
+ if(s===3){if(!st.fed){if(st.pip!=='fresh')return 'Fresh serological pipette.';return 'Add '+need()+' mL down the side wall.'}if(!st.capped)return 'Close the cap.';return 'Next: finish.'}
+ if(st.verdict!=='toss'&&!st.incub)return 'Back in the incubator.';if(!st.fridge)return 'Media back in the fridge.';if(!st.wipe2)return 'Wipe down the cabinet.';return 'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage;let k='';
+ if(s===0)k='<div class="row"><span class="k">Cabinet</span>'+B('blower','Turn on the blower',st.blower)+B('wipe','Wipe with 70% ethanol',st.wiped)+B('warm','Warm media in 37 °C bath',st.warm)+'</div>'
+  +ITEMS.map(([id,n])=>'<div class="row"><span class="k">'+n+'</span>'+B('sp-'+id,'Spray and wipe',st.sprayed[id]||st.inHood[id])+B('in-'+id,'Bring it in',st.inHood[id])+'</div>').join('')
+  +'<div class="row"><span class="k"></span>'+B('next','Next: check the flask',false,'pri')+'</div>';
+ if(s===1)k='<div class="row"><span class="k">Inspect</span>'+B('scope','Look under the microscope',st.scope)+'</div>'
+  +'<div class="row"><span class="k">Decision</span>'+B('vf','Healthy, feed it',!!st.verdict,'',st.verdict==='feed')+B('vt','Contaminated, bleach and discard',!!st.verdict,'',st.verdict==='toss')+'</div>'
+  +(st.verdict==='toss'?'<div class="row"><span class="k">Discard</span>'+B('bleach','Add bleach, cap and wait',st.bleach)+B('discard','Into biohazard waste',st.discarded||!st.bleach)+'</div>':'')
+  +'<div class="row"><span class="k"></span>'+B('next',st.verdict==='toss'?'Next: clean up':'Next: aspirate',false,'pri')+'</div>';
+ if(s===2)k='<div class="row"><span class="k">Aspirator</span>'+B('pf','Attach a fresh Pasteur pipette',st.asp,'',st.pasteur==='fresh')+B('pu','Keep the one already on',st.asp,'',st.pasteur==='used')+'</div>'
+  +'<div class="row"><span class="k">Aspirate</span>'+B('ac','Tilt, take media from the corner',st.asp)+B('am','Sweep across the bottom',st.asp)+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: feed',false,'pri')+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Pipette</span>'+B('qf','New serological pipette',st.fed,'',st.pip==='fresh')+B('qu','Reuse the last one',st.fed,'',st.pip==='used')+'</div>'
+  +'<div class="row"><span class="k">Volume</span><input class="n" id="vol" type="number" min="1" max="60" value="'+st.vol+'" aria-label="Media volume in mL"'+(st.fed||ov?' disabled':'')+'><span class="note">mL</span></div>'
+  +'<div class="row"><span class="k">Add</span>'+B('ws','Down the side wall',st.fed)+B('wc','Straight onto the cells',st.fed)+B('cap','Close the cap',st.capped||!st.fed)+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: finish',false,'pri')+'</div>';
+ if(s===4)k='<div class="row"><span class="k">Put away</span>'+(st.verdict==='toss'?'':B('incub','Flask into the 37 °C incubator',st.incub))+B('fridge','Media into the fridge',st.fridge)+B('wipe2','Wipe down the cabinet',st.wipe2)+'</div><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+ $('fctl').innerHTML=k;
+ const map={blower:A.blower,wipe:A.wipe,warm:A.warm,next:A.next,scope:A.scope,vf:()=>A.verdict('feed'),vt:()=>A.verdict('toss'),bleach:A.bleach,discard:A.discard,pf:()=>A.pasteur('fresh'),pu:()=>A.pasteur('used'),ac:()=>A.asp('corner'),am:()=>A.asp('mid'),qf:()=>A.pip('fresh'),qu:()=>A.pip('used'),ws:()=>A.add('side'),wc:()=>A.add('cells'),cap:A.cap,incub:A.incub,fridge:A.fridge,wipe2:A.wipe2,fin:A.finish};
+ ITEMS.forEach(([id])=>{map['sp-'+id]=()=>A.spray(id);map['in-'+id]=()=>A.bring(id)});
+ $('fctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ if($('vol'))$('vol').oninput=e=>{st.vol=e.target.value};
+}
+BB.module({id:'feeding',num:10,title:'Feeding cells',blurb:'Work in a biosafety cabinet, check a flask for contamination, and swap old media for fresh without disturbing the cells.',
+ learnTitle:'How to feed cultured cells',intro:'Six steps, from setting up the cabinet to cleaning up after.',
+ controls:'work through the stages shown above the cabinet. Spray each item before you bring it in. Look at the flask under the microscope before you decide what it needs.',
+ startMsg:'Start by turning on the cabinet blower.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

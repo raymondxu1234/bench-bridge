@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge sterile technique</title>
+<meta name="claude:search" content="Bench Bridge sterile technique module: wipe the bench, light a Bunsen burner, flame an inoculating loop, open a culture tube aseptically and streak an agar plate in four sections by dragging, then label and incubate it upside down to grow single colonies. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+#plate{touch-action:none;cursor:crosshair}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;left:0;bottom:0;height:4px;background:var(--acc);width:0}
+.flick{animation:fl .18s infinite alternate}
+@keyframes fl{from{transform:scaleY(1)}to{transform:scaleY(1.08)}}
+@media(prefers-reduced-motion:reduce){.flick{animation:none}}
+@keyframes t1{0%,20%{opacity:0;transform:translateX(0)}40%{opacity:1}80%,100%{opacity:0;transform:translateX(40px)}}
+@keyframes t1b{0%,40%{stroke-dashoffset:80}85%,100%{stroke-dashoffset:0}}
+@keyframes t2a{0%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes t2b{0%,40%{opacity:0}55%,100%{opacity:1}}
+@keyframes t3a{0%,10%{transform:translate(0,0)}35%,70%{transform:translate(-30px,18px)}95%,100%{transform:translate(0,0)}}
+@keyframes t3b{0%,35%{stroke:#8a93a0}55%,70%{stroke:#ff3b1f}100%{stroke:#8a93a0}}
+@keyframes t4{0%,15%{transform:translate(0,0) rotate(0)}45%,100%{transform:translate(26px,-18px) rotate(25deg)}}
+@keyframes t5{0%,15%{transform:rotate(0)}45%,85%{transform:rotate(-28deg)}100%{transform:rotate(0)}}
+@keyframes t6{0%{stroke-dashoffset:120}25%,100%{stroke-dashoffset:0}}
+@keyframes t7{0%,25%{transform:scaleY(1)}50%,100%{transform:scaleY(-1)}}
+@keyframes t8{0%,30%{opacity:1}45%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const burnerArt=(fl)=>'<rect x="64" y="96" width="32" height="10" rx="3" fill="#7b8491"/><rect x="74" y="58" width="12" height="40" fill="#a7afba"/>'+fl;
+const yellow='<path d="M80 58q-14-18 0-46q14 28 0 46z" fill="#ffb02e"/>',blue='<path d="M80 58q-9-14 0-34q9 20 0 34z" fill="#4d7cff"/><path d="M80 58q-4-8 0-18q4 10 0 18z" fill="#bcd0ff"/>';
+const plateArt=(inner)=>'<ellipse cx="80" cy="76" rx="56" ry="20" fill="#e9d39a" stroke="#c4ab6c" stroke-width="2"/>'+inner;
+const STEPS=[
+ {h:'Clean the bench first',p:'Spray 70% ethanol and wipe the bench before anything else, while the burner is still off.',x:['Don\'t skip wiping the bench before you start','Don\'t spray ethanol while the flame is lit'],
+  art:'<path d="M20 50h24v14h-6v46h-14v-46h-4z" fill="#dfe9ff" stroke="#8a93a0" stroke-width="1.5"/><rect x="40" y="46" width="14" height="6" fill="#8a93a0"/>'+[0,1,2].map(i=>'<circle class="a" cx="'+(64+i*6)+'" cy="'+(46+i*5)+'" r="3" fill="#9dbcf2" style="animation-name:t1;animation-delay:'+(i*.15)+'s"/>').join('')+'<path d="M70 112h76" stroke="#8a93a0" stroke-width="3"/><path class="a" d="M70 104h70" stroke="var(--ok)" stroke-width="3" stroke-dasharray="80" style="animation-name:t1b"/>'},
+ {h:'Light the burner, get a blue flame',p:'Light it, then open the air valve until the flame is blue with a pale inner cone. That is the hot, clean part of the flame.',x:['Don\'t work with a yellow flame'],
+  art:burnerArt('<g class="a" style="animation-name:t2a">'+yellow+'</g><g class="a" style="animation-name:t2b">'+blue+'</g>')},
+ {h:'Flame the loop, then let it cool',p:'Hold the wire in the flame until it glows red, about 2 seconds. Then wait a few seconds before it touches cells or agar.',x:['Don\'t use a loop that hasn\'t been flamed','Don\'t touch cells or agar while the loop is still hot'],
+  art:burnerArt(blue)+'<g class="a" style="animation-name:t3a"><path d="M150 20L100 44" stroke="#7b8491" stroke-width="4" stroke-linecap="round"/><circle class="a" cx="96" cy="46" r="5" fill="none" stroke="#8a93a0" stroke-width="2.5" style="animation-name:t3b"/></g>'},
+ {h:'Open the tube the right way',p:'Hold the cap in your hand, never on the bench. Flame the mouth of the tube after opening and again before closing, and keep it open for as short a time as you can.',x:['Don\'t set the cap down on the bench','Don\'t skip flaming the tube mouth','Don\'t leave the tube open for long'],
+  art:'<rect x="66" y="40" width="28" height="74" rx="4" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="68" y="80" width="24" height="32" fill="#e8d27a" opacity=".8"/><g class="a" style="animation-name:t4;transform-origin:80px 36px"><rect x="62" y="28" width="36" height="14" rx="4" fill="#ff5a36"/></g>'+'<g transform="translate(30 0) scale(.6)">'+blue.replace(/80/g,'80')+'</g>'},
+ {h:'Open the plate like a clamshell',p:'Lift the lid just enough to fit the loop and keep it above the agar. Air settling onto open agar brings in contaminants.',x:['Don\'t take the lid all the way off','Don\'t leave the plate open for long'],
+  art:plateArt('')+'<g class="a" style="animation-name:t5;transform-origin:26px 70px"><ellipse cx="80" cy="66" rx="58" ry="20" fill="rgba(255,255,255,.5)" stroke="var(--glassl)" stroke-width="2"/></g>'},
+ {h:'Streak four sections',p:'Streak section 1 from the culture. Flame and cool the loop, then start section 2 by dragging back through the end of section 1. Repeat for 3 and 4.',x:['Don\'t skip flaming the loop between sections','Don\'t start a section without crossing the one before'],
+  art:'<circle cx="80" cy="65" r="54" fill="#efd9a3" stroke="#c4ab6c" stroke-width="2"/>'+['M50 30l14 8-12 6 14 8-12 6','M92 30l10 14-14 4 12 12-14 4','M110 86l-14 10-4-14-12 12-4-14','M60 100l-14-10 14-4-12-12 14-4'].map((d,i)=>'<path class="a" d="'+d+'" fill="none" stroke="#a8823a" stroke-width="3" stroke-linecap="round" stroke-dasharray="120" style="animation-name:t6;animation-delay:'+(i*.6)+'s;animation-duration:3.4s"/>').join('')},
+ {h:'Flame, label, incubate upside down',p:'Close the lid and flame the loop before you put it down. Label the bottom of the plate, not the lid, and incubate it upside down so condensation can\'t drip onto the agar.',x:['Don\'t put down a dirty loop','Don\'t label the lid','Don\'t incubate the plate lid-up'],
+  art:'<g class="a" style="animation-name:t7;transform-origin:80px 70px"><ellipse cx="80" cy="76" rx="56" ry="18" fill="#efd9a3" stroke="#c4ab6c" stroke-width="2"/><ellipse cx="80" cy="64" rx="58" ry="18" fill="rgba(255,255,255,.55)" stroke="var(--glassl)" stroke-width="2"/></g><path d="M58 108h44" stroke="var(--band)" stroke-width="3"/>'},
+ {h:'Shut down and clean up',p:'Cap the culture tube, turn off the burner, then wipe the bench again with ethanol.',x:['Don\'t leave the culture tube open','Don\'t leave the burner on','Don\'t skip the final wipe','Don\'t forget to label the plate'],
+  art:burnerArt('<g class="a" style="animation-name:t8">'+blue+'</g>')+'<path d="M112 50h22v14h-5v44h-12v-44h-5z" fill="#dfe9ff" stroke="#8a93a0" stroke-width="1.5"/>'},
+];
+
+const $=i=>document.getElementById(i);
+let api,st,tk,dragging=false;
+const now=()=>Date.now();
+const C={x:220,y:212,r:178};
+const zone=(x,y)=>{const a=Math.atan2(y-C.y,x-C.x)*180/Math.PI;return a>=-135&&a<-45?0:a>=-45&&a<45?1:a>=45&&a<135?2:3};
+function rng(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+
+function mount(root,A){
+ api=A;st=A.st;
+ if(!st.lit&&st.lit!==false)Object.assign(st,{wiped0:false,wiped1:false,lit:false,air:false,loop:{ster:false,cells:false,hot:0},tube:{open:false,capDown:false,flA:false,flB:false,dipped:false,at:0,acc:0},
+  plate:{open:false,lidOff:false,at:0,acc:0},q:0,paths:[],dens:[],flamedSinceQ:true,loopDown:false,labeled:null,incub:null,contam:0,warned:{},result:false,started:false});
+ root.innerHTML='<svg id="psv" viewBox="0 0 880 430" role="img" aria-label="Agar plate seen from above, with a Bunsen burner, culture tube and ethanol bottle on the bench"></svg><div class="ctl" id="pctl"></div>';
+ const sv=$('psv');let drag=null;
+ const pt=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());return [q.x,q.y]};
+ sv.addEventListener('pointerdown',e=>{if(api.over||!e.target.closest('#plate'))return;e.preventDefault();
+  if(!st.plate.open){api.log('info','Open the lid first.');return draw()}
+  if(st.q>=4){api.log('info','All four sections are streaked.');return draw()}
+  if(now()<st.loop.hot){if(!st.warned.hotagar){st.warned.hotagar=1;api.mistake('Touched the agar with a hot loop.','It melts the agar and kills the cells. Wait a few seconds after flaming.')}return draw()}
+  sv.setPointerCapture(e.pointerId);drag=[pt(e)];dragging=true});
+ sv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=pt(e),l=drag[drag.length-1];if(Math.hypot(x-C.x,y-C.y)>C.r-8)return;if(Math.hypot(x-l[0],y-l[1])>4){drag.push([x,y]);drawLive(drag)}});
+ const up=()=>{if(!drag)return;const d=drag;drag=null;dragging=false;streak(d)};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+ clearInterval(tk);tk=setInterval(()=>{if(!api.over){timers();if(!dragging)draw(true)}},250);
+ draw();
+}
+function timers(){const t=now();
+ if(st.tube.open&&st.tube.acc+(t-st.tube.at)>30000&&!st.warned.topen){st.warned.topen=1;api.mistake('Left the tube open too long.','Every second open lets airborne microbes in. Open, dip and close quickly.')}
+ if(st.plate.open&&st.plate.acc+(t-st.plate.at)>60000&&!st.warned.popen){st.warned.popen=1;api.mistake('Left the plate open too long.','Keep the lid over the agar and close it as soon as you finish streaking.')}}
+const yellowCheck=()=>{if(st.lit&&!st.air&&!st.warned.yellow){st.warned.yellow=1;api.mistake('Worked with a yellow flame.','A yellow flame is cooler and sooty. Open the air valve for a blue flame.');return true}return st.lit&&!st.air};
+const A={
+ spray(){if(st.lit)api.mistake('Sprayed ethanol near a lit flame.','Ethanol is flammable. Wipe before you light the burner or after you turn it off.');
+  if(!st.started){st.wiped0=true;api.log('ok','Bench wiped with 70% ethanol.')}else if(st.incub){st.wiped1=true;api.log('ok','Bench wiped down at the end.')}else api.log('info','Bench wiped.');draw()},
+ light(){if(st.lit)return;if(!st.wiped0&&!st.warned.nowipe){st.warned.nowipe=1;st.contam++;api.mistake('Didn\'t wipe the bench first.','Spray and wipe with 70% ethanol before you light the burner.')}st.lit=true;st.air=false;api.log('info','Burner lit. The flame is yellow until you open the air valve.');draw()},
+ air(){if(!st.lit){api.log('info','Light the burner first.');return draw()}st.air=true;api.log('ok','Blue flame.');draw()},
+ off(){if(!st.lit)return;st.lit=false;st.air=false;api.log('ok','Burner off.');draw()},
+ flame(ms){if(!st.lit){api.log('info','Light the burner first.');return draw()}
+  if(yellowCheck())return draw();
+  if(ms<1500){api.log('warn','Not red-hot yet. Hold it in the flame for about 2 seconds.');return draw()}
+  st.loop={ster:true,cells:false,hot:now()+4000};st.loopDown=false;if(st.q>0)st.flamedSinceQ=true;api.log('ok','Loop is red-hot and sterile. Let it cool for a few seconds.');draw()},
+ uncap(bench){if(st.tube.open)return;st.started=true;st.tube.open=true;st.tube.at=now();st.tube.flA=false;st.tube.flB=false;st.tube.dipped=false;
+  if(bench){st.contam++;st.tube.capDown=true;api.mistake('Set the cap down on the bench.','The inside of the cap picks up whatever is on the bench. Keep it in your hand.')}else{st.tube.capDown=false;api.log('ok','Cap off and held in your hand.')}draw()},
+ mouth(){if(!st.tube.open){api.log('info','The tube is capped.');return draw()}if(!st.lit){api.log('info','Light the burner first.');return draw()}if(yellowCheck())return draw();
+  if(st.tube.dipped)st.tube.flB=true;else st.tube.flA=true;api.log('ok','Flamed the tube mouth.');draw()},
+ dip(){if(!st.tube.open){api.log('info','Uncap the tube first.');return draw()}
+  if(!st.tube.flA&&!st.warned.mouth){st.warned.mouth=1;st.contam++;api.mistake('Didn\'t flame the tube mouth.','Pass the mouth through the flame right after opening and again before closing.')}
+  if(!st.loop.ster&&!st.loop.cells){st.contam++;api.mistake('Used a loop that wasn\'t sterile.','Flame the loop red-hot before every use.')}
+  if(now()<st.loop.hot){api.mistake('Dipped a hot loop into the culture.','It kills the cells and can spatter. Wait a few seconds after flaming.');st.loop.cells=false}else{st.loop.cells=true;api.log('ok','Picked up cells on the loop.')}
+  st.loop.ster=false;st.tube.dipped=true;draw()},
+ recap(){if(!st.tube.open)return;if(st.tube.dipped&&!st.tube.flB&&!st.warned.mouth){st.warned.mouth=1;st.contam++;api.mistake('Didn\'t flame the tube mouth.','Pass the mouth through the flame again before you close it.')}
+  st.tube.acc+=now()-st.tube.at;st.tube.open=false;api.log('ok','Tube capped.');draw()},
+ clam(){if(st.plate.open)return;st.started=true;st.plate.open=true;st.plate.lidOff=false;st.plate.at=now();api.log('ok','Lid lifted like a clamshell.');draw()},
+ lidoff(){if(st.plate.open)return;st.started=true;st.contam++;st.plate.open=true;st.plate.lidOff=true;st.plate.at=now();api.mistake('Took the lid all the way off.','The open agar collects anything that falls on it. Lift the lid like a clamshell.');draw()},
+ close(){if(!st.plate.open)return;st.plate.acc+=now()-st.plate.at;st.plate.open=false;api.log('ok','Lid closed.');draw()},
+ down(){if(st.loopDown)return;if(!st.loop.ster&&(st.q>0||st.tube.dipped))api.mistake('Put down a dirty loop.','Flame it red-hot after you finish so live bacteria don\'t end up on the bench.');st.loopDown=true;api.log('info','Loop put down.');draw()},
+ lab(where){if(st.plate.open){api.log('info','Close the lid first.');return draw()}if(st.labeled)return;st.labeled=where;
+  if(where==='lid')api.mistake('Labeled the lid.','Lids get swapped between plates. Write on the bottom, the agar side.');else api.log('ok','Labeled the bottom of the plate.');draw()},
+ incub(how){if(st.plate.open){api.log('info','Close the lid first.');return draw()}if(st.q<4){api.log('info','Streak all four sections first.');return draw()}if(st.incub)return;st.incub=how;
+  if(how==='up')api.mistake('Incubated the plate lid-up.','Condensation drips onto the agar and smears the colonies. Incubate it upside down.');else api.log('ok','Into the incubator, upside down.');draw()},
+ finish(){if(!st.incub){api.log('info','Incubate the plate first.');return draw()}
+  if(st.tube.open)api.mistake('Left the culture tube open.','Cap it as soon as you have your cells.');
+  if(!st.loopDown&&!st.loop.ster)api.mistake('Put down a dirty loop.','Flame it before you set it down.');
+  if(st.lit)api.mistake('Left the burner on.','Turn the gas off when you are done.');
+  if(!st.wiped1)api.mistake('Skipped the final wipe.','Wipe the bench with ethanol again once the burner is off.');
+  if(!st.labeled)api.mistake('Didn\'t label the plate.','Write on the bottom: what it is, the date and your initials.');
+  clearInterval(tk);st.result=true;const iso=st.dens[3]>0&&st.dens[3]<.05||st.dens[2]>0&&st.dens[2]<.1;
+  api.finish('<p style="margin:10px 0 0;font-size:15px"><b>After a night at 37 °C:</b> '+(st.dens[0]>0?iso?'single colonies in the last sections. That is what you want.':'no single colonies. The bacteria never got thinned out.':'nothing grew from your culture.')+(st.contam?' Look for the odd-colored colonies: '+st.contam+' contamination '+(st.contam>1?'events':'event')+'.':'')+(st.incub==='up'?' Drips smeared part of the plate.':'')+'</p>');draw()},
+};
+function streak(d){
+ let len=0;for(let i=1;i<d.length;i++)len+=Math.hypot(d[i][0]-d[i-1][0],d[i][1]-d[i-1][1]);
+ if(len<120){api.log('info','Make a longer zigzag streak across the section.');return draw()}
+ const cnt=[0,0,0,0];d.forEach(p=>cnt[zone(p[0],p[1])]++);const z=cnt.indexOf(Math.max(...cnt)),q=st.q;
+ if(z!==q){api.log('info','That was in section '+(z+1)+'. Streak section '+(q+1)+' next.');return draw()}
+ let dens;
+ if(q===0){if(!st.loop.cells){api.log('warn','Nothing on the loop. Get cells from the culture tube first.');return draw()}dens=1}
+ else{const prev=st.dens[q-1],crossed=cnt[q-1]>0;
+  if(!st.flamedSinceQ){api.mistake('Didn\'t flame between sections.','Flame and cool the loop before each new section, or nothing gets thinned out.');dens=crossed?prev:prev*.5}
+  else if(!crossed){api.mistake('Didn\'t drag back through the last section.','Start each section by crossing the end of the one before, or no cells carry over.');dens=0}
+  else dens=prev*.22}
+ st.paths.push(d.filter((_,i)=>i%2===0));st.dens.push(dens);st.q++;st.flamedSinceQ=false;st.loop.ster=false;st.loop.cells=dens>0;st.loopDown=false;
+ api.log('ok','Streaked section '+st.q+'.');draw()}
+
+function drawLive(d){const g=$('live');if(g)g.setAttribute('points',d.map(p=>p.map(Math.round).join(',')).join(' '))}
+function colonies(){let h='';const r=rng(7);
+ st.paths.forEach((p,i)=>{const dn=st.dens[i];if(dn<=0)return;
+  if(dn>.3){h+='<polyline points="'+p.map(q=>q.map(Math.round).join(',')).join(' ')+'" fill="none" stroke="#f6f1de" stroke-width="'+(4+dn*6)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>';return}
+  const n=Math.max(1,Math.round(dn*160));for(let k=0;k<n;k++){const q=p[Math.floor(r()*p.length)];h+='<circle cx="'+(q[0]+(r()-.5)*6).toFixed(1)+'" cy="'+(q[1]+(r()-.5)*6).toFixed(1)+'" r="'+(2.2+r()*2.2).toFixed(1)+'" fill="#f6f1de" stroke="#d8cfa8" stroke-width=".6"/>'}});
+ for(let k=0;k<st.contam*3;k++){const a=r()*6.28,rr=r()*(C.r-20);h+='<circle cx="'+(C.x+Math.cos(a)*rr).toFixed(1)+'" cy="'+(C.y+Math.sin(a)*rr).toFixed(1)+'" r="'+(4+r()*5).toFixed(1)+'" fill="'+(k%2?'#7fb069':'#e8a33d')+'" opacity=".9"/>'}
+ if(st.incub==='up')h+='<path d="M'+(C.x-40)+' '+(C.y-120)+'q10 80 -6 200" stroke="#f6f1de" stroke-width="16" fill="none" opacity=".6"/>';
+ return h}
+function draw(light){
+ if(!st)return;const t=now(),hot=t<st.loop.hot;
+ let h='<rect x="430" y="380" width="450" height="50" fill="var(--bench)"/><rect x="430" y="376" width="450" height="6" fill="var(--benchtop)"/>';
+ // plate
+ h+='<g id="plate"><circle cx="'+C.x+'" cy="'+C.y+'" r="'+(C.r+12)+'" fill="#f4f6fa" stroke="#b6bfcc" stroke-width="3"/><circle cx="'+C.x+'" cy="'+C.y+'" r="'+C.r+'" fill="#efd9a3"/>';
+ if(!st.result){h+=[[-135,-45],[-45,45],[45,135],[135,225]].map(([a],i)=>'<path d="M'+C.x+' '+C.y+'L'+(C.x+Math.cos(a*Math.PI/180)*C.r).toFixed(1)+' '+(C.y+Math.sin(a*Math.PI/180)*C.r).toFixed(1)+'" stroke="#c4ab6c" stroke-width="1.5" stroke-dasharray="6 6"/>').join('');
+  h+=[[-90],[0],[90],[180]].map(([a],i)=>{const x=C.x+Math.cos(a*Math.PI/180)*C.r*.62,y=C.y+Math.sin(a*Math.PI/180)*C.r*.62;return '<text x="'+x.toFixed(0)+'" y="'+(y+8).toFixed(0)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="30" font-weight="700" fill="'+(i===st.q&&st.plate.open?'#a8823a':'#d9c088')+'">'+(i+1)+'</text>'}).join('');
+  h+=st.paths.map(p=>'<polyline points="'+p.map(q=>q.map(Math.round).join(',')).join(' ')+'" fill="none" stroke="#a8823a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>').join('')+'<polyline id="live" points="" fill="none" stroke="#7a5c22" stroke-width="3" stroke-linecap="round"/>'}
+ else h+=colonies();
+ if(!st.plate.open)h+='<circle cx="'+C.x+'" cy="'+C.y+'" r="'+(C.r+14)+'" fill="rgba(255,255,255,.28)" stroke="var(--glassl)" stroke-width="3"/><path d="M'+(C.x-120)+' '+(C.y-100)+'q60-60 150-40" stroke="#fff" stroke-width="10" fill="none" opacity=".5" stroke-linecap="round"/>';
+ else if(!st.plate.lidOff)h+='<path d="M'+(C.x-C.r-14)+' '+(C.y-30)+'A'+(C.r+14)+' '+(C.r+14)+' 0 0 1 '+(C.x+C.r+14)+' '+(C.y-30)+'" fill="none" stroke="var(--glassl)" stroke-width="5" opacity=".8"/>';
+ if(st.labeled==='bottom'||st.labeled==='lid')h+='<text x="'+C.x+'" y="'+(C.y+C.r-24)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="15" font-weight="700" fill="var(--band)">E. coli · LB · '+(new Date().getMonth()+1)+'/'+new Date().getDate()+'</text>';
+ if(st.incub==='down'&&!st.result)h+='<text x="'+C.x+'" y="'+(C.y)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="18" font-weight="700" fill="var(--ink)">In the incubator</text>';
+ h+='</g>';
+ // spray bottle
+ h+='<g transform="translate(490 0)"><path d="M-18 286h28v20h-8v70h-26v-70h6z" fill="#dfe9ff" stroke="#8a93a0" stroke-width="1.5"/><rect x="6" y="280" width="18" height="8" fill="#8a93a0"/><text x="-8" y="350" text-anchor="middle" font-size="11" font-weight="700" fill="#4d5768" font-family="Lato,sans-serif">70%</text></g>';
+ // burner
+ h+='<g transform="translate(610 0)"><rect x="-26" y="364" width="52" height="14" rx="4" fill="#7b8491"/><rect x="-9" y="296" width="18" height="70" fill="#a7afba"/>'+(st.lit?(st.air?'<g class="flick" style="transform-origin:0 296px"><path d="M0 296q-16-26 0-70q16 44 0 70z" fill="#4d7cff"/><path d="M0 296q-7-14 0-34q7 20 0 34z" fill="#bcd0ff"/></g>':'<g class="flick" style="transform-origin:0 296px"><path d="M0 296q-26-34 0-100q26 66 0 100z" fill="#ffb02e"/><path d="M0 296q-12-20 0-50q12 30 0 50z" fill="#ffe08a"/></g>'):'')+'</g>';
+ // loop
+ const lc=hot?'#ff3b1f':st.loop.cells?'#e6d37a':'#8a93a0';
+ h+='<g transform="translate(690 214)"><path d="M90 -40L0 0" stroke="#7b8491" stroke-width="6" stroke-linecap="round"/><path d="M0 0l-18 8" stroke="'+lc+'" stroke-width="3"/><circle cx="-24" cy="11" r="7" fill="none" stroke="'+lc+'" stroke-width="3"/>'+(hot?'<circle cx="-24" cy="11" r="13" fill="#ff3b1f" opacity=".25"/>':'')+'</g>';
+ // tube
+ h+='<g transform="translate(790 0)"><rect x="-16" y="276" width="32" height="100" rx="5" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="-14" y="320" width="28" height="54" rx="4" fill="#e8d27a" opacity=".85"/>'+(st.tube.open?(st.tube.capDown?'<rect x="-60" y="364" width="34" height="14" rx="4" fill="#ff5a36"/>':'<rect x="10" y="236" width="34" height="14" rx="4" fill="#ff5a36" transform="rotate(25 27 243)"/>'):'<rect x="-19" y="264" width="38" height="16" rx="4" fill="#ff5a36"/>')+'</g>';
+ h+=['Ethanol','Burner','Loop','Culture'].map((l,i)=>'<text class="lbl" x="'+[482,610,680,790][i]+'" y="410" text-anchor="middle">'+l+'</text>').join('');
+ $('psv').innerHTML=h;
+ const loopS=hot?'red-hot, cooling ('+Math.ceil((st.loop.hot-t)/1000)+' s)':st.loop.ster?'sterile and cool':st.loop.cells?'carrying cells':'not sterile';
+ api.stat('<dl><dt>Burner</dt><dd>'+(st.lit?(st.air?'blue flame':'yellow flame'):'off')+'</dd><dt>Loop</dt><dd>'+loopS+'</dd><dt>Culture</dt><dd>'+(st.tube.open?'open'+(st.tube.capDown?', cap on bench':', cap in hand'):'capped')+'</dd><dt>Plate</dt><dd>'+(st.plate.open?(st.plate.lidOff?'lid off':'open (clamshell)'):'closed')+', '+st.q+'/4 sections</dd></dl>');
+ if(light){api.task(taskT(),hint(),[Math.min(st.q,4),4]);return}
+ ctl();api.task(taskT(),hint(),[Math.min(st.q,4),4]);
+}
+const taskT=()=>'Streak E. coli from the culture tube onto the plate for single colonies, then clean up.';
+function hint(){const t=now();
+ if(st.result)return '';
+ if(!st.wiped0&&!st.started&&!st.lit)return 'Spray and wipe the bench with ethanol first.';
+ if(!st.lit&&!st.incub)return 'Light the burner.';
+ if(st.lit&&!st.air)return 'Open the air valve for a blue flame.';
+ if(st.q===0&&!st.loop.cells){
+  if(!st.loop.ster)return 'Hold the Flame loop button for about 2 seconds.';
+  if(!st.tube.open)return 'Uncap the culture tube, keeping the cap in your hand.';
+  if(!st.tube.flA)return 'Flame the tube mouth.';
+  if(t<st.loop.hot)return 'Let the loop cool for a moment.';
+  return 'Dip the loop into the culture.'}
+ if(st.tube.open)return st.tube.flB?'Recap the tube.':'Flame the tube mouth, then recap it.';
+ if(st.q<4){if(!st.plate.open)return 'Open the plate like a clamshell.';
+  if(st.q===0)return 'Drag a zigzag across section 1.';
+  if(!st.flamedSinceQ)return 'Flame the loop again before section '+(st.q+1)+'.';
+  if(t<st.loop.hot)return 'Let the loop cool.';
+  return 'Drag from the end of section '+st.q+' into section '+(st.q+1)+' and zigzag.'}
+ if(st.plate.open)return 'Close the lid.';
+ if(!st.loop.ster&&!st.loopDown)return 'Flame the loop, then put it down.';
+ if(!st.loopDown)return 'Put the loop down.';
+ if(!st.labeled)return 'Label the bottom of the plate.';
+ if(!st.incub)return 'Incubate it upside down.';
+ if(st.lit)return 'Turn off the burner.';
+ if(!st.wiped1)return 'Wipe the bench again.';
+ return 'All done. Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ $('pctl').innerHTML=
+  '<div class="row"><span class="k">Bench</span>'+B('spray','Spray and wipe with ethanol')+'</div>'
+ +'<div class="row"><span class="k">Burner</span>'+B('light','Light burner',st.lit)+B('air','Open air valve',!st.lit||st.air)+B('off','Turn off burner',!st.lit)+'</div>'
+ +'<div class="row"><span class="k">Loop</span><button class="b hold" id="flm"'+(ov?' disabled':'')+'>Hold to flame loop<i id="flb"></i></button>'+B('down','Put loop down',st.loopDown)+'</div>'
+ +'<div class="row"><span class="k">Culture</span>'+B('uncap','Uncap, cap in hand',st.tube.open)+B('uncapB','Uncap, cap on bench',st.tube.open)+B('mouth','Flame tube mouth',!st.tube.open)+B('dip','Dip loop in culture',!st.tube.open)+B('recap','Recap',!st.tube.open)+'</div>'
+ +'<div class="row"><span class="k">Plate</span>'+B('clam','Lift lid like a clamshell',st.plate.open)+B('lidoff','Take the lid off',st.plate.open)+B('close','Close lid',!st.plate.open)+'</div>'
+ +'<div class="row"><span class="k">Finish</span>'+B('labB','Label the bottom',!!st.labeled)+B('labL','Label the lid',!!st.labeled)+B('incD','Incubate upside down',!!st.incub)+B('incU','Incubate lid up',!!st.incub)+B('fin','Finish',false,'pri')+'</div>'
+ +'<p class="note" style="margin:0">To streak, drag on the agar inside the numbered section while the lid is open.</p>';
+ const map={spray:A.spray,light:A.light,air:A.air,off:A.off,down:A.down,uncap:()=>A.uncap(false),uncapB:()=>A.uncap(true),mouth:A.mouth,dip:A.dip,recap:A.recap,clam:A.clam,lidoff:A.lidoff,close:A.close,labB:()=>A.lab('bottom'),labL:()=>A.lab('lid'),incD:()=>A.incub('down'),incU:()=>A.incub('up'),fin:A.finish};
+ $('pctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ const f=$('flm');let t0=0,raf=0;
+ const go=()=>{if(api.over||t0)return;t0=now();const step=()=>{const p=Math.min(1,(now()-t0)/1500);$('flb').style.width=p*100+'%';if(t0)raf=requestAnimationFrame(step)};step()};
+ const stop=()=>{if(!t0)return;const ms=now()-t0;t0=0;cancelAnimationFrame(raf);A.flame(ms)};
+ f.addEventListener('pointerdown',e=>{e.preventDefault();go()});f.addEventListener('pointerup',stop);f.addEventListener('pointerleave',stop);f.addEventListener('pointercancel',stop);
+ f.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();go()}});f.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});
+}
+BB.module({id:'sterile',num:5,title:'Sterile technique',blurb:'Streak bacteria for single colonies without contaminating anything: ethanol, a blue flame, a flamed loop, and four sections on the plate.',
+ learnTitle:'How to streak a plate aseptically',intro:'Eight steps. Every one of them keeps unwanted microbes out of your culture and your plate.',
+ controls:'use the buttons under the bench for each object. Hold the flame button down for about 2 seconds to sterilize the loop. To streak, drag across the agar in the highlighted section while the lid is open.',
+ startMsg:'Start by cleaning the bench.',steps:STEPS,why:[["Wipe before you start", "Bacteria and spores sit on every bench. Ethanol kills most of them before your plate or tube gets anywhere near."], ["Ethanol and flames don't mix", "70% ethanol is flammable. Spraying near a lit burner can set the bench, or your sleeve, on fire."], ["Blue flame, not yellow", "The blue flame is hotter and burns clean. A yellow flame is cooler, leaves soot, and may not sterilize the loop."], ["Red-hot loop, then cool", "Heat kills whatever was on the wire. A hot loop kills your cells too and melts the agar, so let it cool."], ["Cap in hand", "The inside of the cap touches the culture. Setting it down lets bench microbes in."], ["Flame the tube mouth", "Heat creates an updraft and kills microbes on the rim, so nothing falls in while the tube is open."], ["Clamshell the lid", "Air carries dust and spores. A lid held over the plate blocks most of what would land on the agar."], ["Flame between sections", "Each section should have fewer cells than the last. A fresh loop picks up only a few cells from the section before, which leaves single colonies by the end."]],mount,redraw:()=>draw()});
+}
+</script>
+</body>
+</html>

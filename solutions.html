@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge making solutions</title>
+<meta name="claude:search" content="Bench Bridge making solutions module: calculate grams from molarity, weigh on a balance with a weigh boat and tare, dissolve in most of the water, adjust pH with a calibrated meter, rinse into a graduated cylinder, bring to volume at the meniscus and label the bottle. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+.stagebar{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.stagebar span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--panel);color:var(--mute)}
+.stagebar span.on{background:var(--band);color:#fff}.stagebar span.dn{color:var(--ok)}
+.chk2{display:flex;flex-wrap:wrap;gap:8px 16px}
+.chk2 label{display:flex;align-items:center;gap:8px;font-weight:500;min-height:44px}
+.chk2 input{width:22px;height:22px;accent-color:var(--band)}
+.res2{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:8px 0}
+@keyframes s1{0%,30%{opacity:0}55%,100%{opacity:1}}
+@keyframes s2a{0%,40%{opacity:1}50%,100%{opacity:0}}
+@keyframes s2b{0%,40%{opacity:0}50%,100%{opacity:1}}
+@keyframes s3a{0%,100%{transform:rotate(0)}20%,30%,50%,60%{transform:rotate(-8deg)}25%,55%{transform:rotate(4deg)}}
+@keyframes s3b{0%,15%{transform:scale(.3)}70%,100%{transform:scale(1)}}
+@keyframes s4a{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes s4b{0%,15%{opacity:1}80%,100%{opacity:0}}
+@keyframes s5a{0%,20%{opacity:1}30%,100%{opacity:0}}
+@keyframes s5b{0%,25%{opacity:0}35%,55%{opacity:1}65%,100%{opacity:0}}
+@keyframes s5c{0%,60%{opacity:0}70%,100%{opacity:1}}
+@keyframes s5d{0%,10%{transform:translateY(0);opacity:1}25%{transform:translateY(28px);opacity:0}100%{opacity:0}}
+@keyframes s6a{0%,20%{transform:rotate(0)}45%,70%{transform:rotate(-38deg)}90%,100%{transform:rotate(0)}}
+@keyframes s6b{0%,40%{transform:scaleY(.2)}75%,100%{transform:scaleY(1)}}
+@keyframes s7{0%,15%{transform:translateY(22px)}60%,100%{transform:translateY(0)}}
+@keyframes s8{0%,15%{stroke-dashoffset:60}75%,100%{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const TX=(x,y,s,c,txt,st)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="'+s+'" font-weight="700" fill="'+c+'"'+(st?' class="a" style="'+st+'"':'')+'>'+txt+'</text>';
+const balArt=(inner)=>'<rect x="30" y="86" width="100" height="30" rx="6" fill="#d6dbe3" stroke="#8a93a0"/><rect x="58" y="94" width="44" height="16" rx="3" fill="#0d1b2a"/><path d="M40 82h80" stroke="#8a93a0" stroke-width="5" stroke-linecap="round"/>'+inner;
+const beaker=(x,y,w,h,fill,lvl)=>'<path d="M'+x+' '+y+'v'+h+'q0 6 6 6h'+(w-12)+'q6 0 6-6v-'+h+'" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/>'+(fill?'<rect x="'+(x+2)+'" y="'+(y+h-lvl)+'" width="'+(w-4)+'" height="'+(lvl+4)+'" rx="4" fill="'+fill+'"/>':'');
+const STEPS=[
+ {h:'Calculate the grams',p:'grams = molarity (M) × volume (L) × molecular weight (g/mol). For 100 mL of 1 M Tris (121.14 g/mol): 1 × 0.1 × 121.14 = 12.11 g.',x:['Don\'t weigh anything until the math is right'],
+  art:'<rect x="14" y="26" width="132" height="80" rx="10" fill="var(--panel)" stroke="var(--line)"/>'+TX(80,58,13,'var(--ink)','1 M × 0.1 L × 121.14')+TX(80,88,17,'var(--band)','= 12.11 g','animation-name:s1')},
+ {h:'Weigh boat on, then tare',p:'Put an empty weigh boat on the pan and press tare so the display reads 0.00. Now the balance shows only your chemical.',x:['Don\'t scoop before the weigh boat is on','Don\'t forget to tare'],
+  art:balArt('<path d="M58 82l4-10h36l4 10z" fill="#f4f6fa" stroke="#8a93a0"/>'+TX(80,106,11,'#e8f0ff','1.85 g','animation-name:s2a')+TX(80,106,11,'#7fe0a8','0.00 g','animation-name:s2b'))},
+ {h:'Weigh carefully',p:'Big scoops to get close, then small scoops, then gentle taps of the spatula. Stop within 2% of your target.',x:['Don\'t put extra chemical back in the stock bottle','Don\'t stop more than 2% away from the target'],
+  art:balArt('<path d="M58 82l4-10h36l4 10z" fill="#f4f6fa" stroke="#8a93a0"/><ellipse class="a cc" cx="80" cy="72" rx="12" ry="5" fill="#fff" stroke="#c9ced8" style="animation-name:s3b;transform-origin:50% 100%"/>'+TX(80,106,11,'#e8f0ff','12.11 g')+'<g class="a" style="animation-name:s3a;transform-origin:130px 40px"><path d="M130 40L86 58" stroke="#8a93a0" stroke-width="4" stroke-linecap="round"/><ellipse cx="86" cy="58" rx="7" ry="3" fill="#fff" stroke="#8a93a0"/></g>')},
+ {h:'Dissolve in about 80% of the water',p:'Add roughly 80% of the final volume, drop in a stir bar and stir until nothing is left at the bottom. The last 20% is room for pH and topping up.',x:['Don\'t add the full volume of water yet','Don\'t move on before it has fully dissolved'],
+  art:beaker(46,30,68,72,'#d8e6fb',56)+'<ellipse class="a" cx="80" cy="102" rx="16" ry="4" fill="#fff" style="animation-name:s4b"/><g transform="translate(80 104)"><rect class="a" x="-9" y="-2" width="18" height="4" rx="2" fill="#ff5a36" style="animation-name:s4a;animation-timing-function:linear;animation-duration:1s"/></g><rect x="36" y="110" width="88" height="12" rx="3" fill="#8a93a0"/>'},
+ {h:'Adjust the pH, slowly',p:'Calibrate the meter with standard buffers first. Add acid in big squirts while far away, then drops as you get within about 0.5.',x:['Don\'t read pH on an uncalibrated meter','Don\'t overshoot. Slow down to drops near the target','Don\'t move on before the pH is on target'],
+  art:'<rect x="24" y="34" width="64" height="58" rx="8" fill="#d6dbe3" stroke="#8a93a0"/><rect x="32" y="44" width="48" height="24" rx="3" fill="#0d1b2a"/>'+TX(56,61,13,'#e8f0ff','10.40','animation-name:s5a')+TX(56,61,13,'#e8f0ff','8.60','animation-name:s5b')+TX(56,61,13,'#7fe0a8','8.00','animation-name:s5c')+beaker(100,58,44,46,'#d8e6fb',30)+'<path d="M122 22v20" stroke="#8a93a0" stroke-width="3"/><circle class="a" cx="122" cy="46" r="3" fill="var(--band)" style="animation-name:s5d"/>'},
+ {h:'Pour, then rinse the beaker',p:'Pour into a graduated cylinder, then rinse the beaker with a little water and add the rinse too. Beaker markings are only good to about 5%.',x:['Don\'t skip rinsing the beaker into the cylinder','Don\'t measure the final volume with the beaker\'s markings'],
+  art:'<g class="a" style="animation-name:s6a;transform-origin:62px 96px">'+beaker(30,50,40,44,'#d8e6fb',26)+'</g><path d="M104 20h22v96h-22z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect class="a tl" x="106" y="40" width="18" height="74" fill="#d8e6fb" style="animation-name:s6b"/>'+[40,58,76,94].map(y=>'<path d="M104 '+y+'h7" stroke="var(--glassl)"/>').join('')},
+ {h:'Bring it up to the line',p:'Add water until the bottom of the curved meniscus sits on the line, reading at eye level. Go slow at the end: a few drops at a time.',x:['Don\'t overshoot the line','Don\'t stop below the line'],
+  art:'<circle cx="80" cy="65" r="50" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><path d="M30 65h100" stroke="var(--ink)" stroke-width="2"/>'+TX(126,60,11,'var(--ink)','100')+'<g class="a" style="animation-name:s7"><path d="M34 63q46 16 92 0v52h-92z" fill="#d8e6fb" opacity=".9"/><path d="M34 63q46 16 92 0" fill="none" stroke="var(--band)" stroke-width="2"/></g>'},
+ {h:'Label the bottle',p:'Every bottle gets the name, concentration, pH if you set one, the date and your initials. Unlabeled bottles get thrown out.',x:['Don\'t leave any of those off the label'],
+  art:'<path d="M60 18h40v14l14 14v70h-68v-70l14-14z" fill="#f4f6fa" stroke="#8a93a0" stroke-width="2"/><rect x="54" y="58" width="52" height="40" rx="3" fill="#fff" stroke="#c9ced8"/>'+[66,76,86].map((y,i)=>'<path class="a" d="M60 '+y+'h'+[38,30,24][i]+'" stroke="var(--band)" stroke-width="3" stroke-dasharray="60" style="animation-name:s8"/>').join('')},
+];
+
+const SOL=[{n:'NaCl',mw:58.44},{n:'KCl',mw:74.55},{n:'Tris base',mw:121.14,ph:1},{n:'glucose',mw:180.16}];
+const R=a=>a[Math.floor(Math.random()*a.length)],rr=(a,b)=>a+Math.random()*(b-a);
+const BOAT=1.85;
+const $=i=>document.getElementById(i);
+let api,st,timer;
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const tgtG=()=>st.task.M*st.task.V/1000*st.task.mw;
+const STAGES=()=>['Calculate','Weigh','Dissolve'].concat(st.task.ph?['pH']:[]).concat(['Volume','Label']);
+
+function mount(root,A){
+ api=A;st=A.st;
+ if(!st.task){let task;
+  if(A.practice)task={n:'Tris base',mw:121.14,M:1,V:100,ph:8.0};
+  else{const s=R(SOL);task={n:s.n,mw:s.mw,M:R([.1,.25,.5,1]),V:R([50,100,250]),ph:s.ph?R([7.5,8.0]):null}}
+  Object.assign(st,{task,stage:0,gIn:'',calcOk:false,calcW:false,boat:false,tare:0,mass:0,tared:false,water:0,dis:0,stir:false,cal:false,probe:false,ph:rr(10.3,10.5),overW:false,cyl:0,poured:false,rinsed:false,vOverW:false,fullW:false,lab:{},warned:{}})}
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="ssv" viewBox="0 28 880 262" role="img" aria-label="Bench with a balance, a beaker on a stir plate, a pH meter, a graduated cylinder and a bottle"></svg><div class="ctl" id="sctl"></div>';
+ clearInterval(timer);timer=setInterval(tick,400);
+ render();
+}
+const cur=()=>STAGES()[st.stage];
+function next(){st.stage++;render()}
+function tick(){if(!st||api.over)return;if(st.stir&&st.water>0&&st.dis<100){st.dis=Math.min(100,st.dis+12);render(true)}}
+
+const act={
+ calc(){const g=+$('gIn').value;st.gIn=$('gIn').value;const t=tgtG();
+  if(Math.abs(g-t)/t<=.01){st.calcOk=true;api.log('ok','Right: '+f2(t)+' g of '+st.task.n+'.');next()}
+  else{if(!st.calcW){st.calcW=true;api.mistake('Wrong mass calculation.','grams = molarity × volume in litres × molecular weight. Watch the mL to L conversion.')}else api.log('warn','Not yet. Check your units.');render()}},
+ boat(){if(st.boat)return;st.boat=true;api.log('ok','Weigh boat on the pan.');render()},
+ tare(){st.tare=gross();st.tared=st.boat;api.log(st.boat?'ok':'info','Balance tared to 0.00 g'+(st.boat?' with the boat on.':'. Put the boat on first, then tare again.'));render()},
+ scoop(k){if(!st.boat){api.mistake('Scooped onto the bare balance pan.','Chemical on the pan contaminates the balance. Put a weigh boat down first.');return render()}
+  const t=tgtG(),a=k==='big'?t*rr(.18,.26):k==='small'?t*rr(.03,.05):t*rr(.003,.008);st.mass+=a;render()},
+ back(){if(!st.mass)return;if(!st.warned.back){st.warned.back=1;api.mistake('Put chemical back in the stock bottle.','Anything that leaves the bottle could be contaminated. Excess goes to waste.')}st.mass=Math.max(0,st.mass-tgtG()*rr(.02,.04));render()},
+ waste(){if(!st.mass)return;st.mass=Math.max(0,st.mass-tgtG()*rr(.02,.04));api.log('info','Tipped a little into the waste.');render()},
+ doneW(){if(st.mass<=0){api.log('info','Nothing weighed yet.');return render()}const t=tgtG();
+  if(!st.tared)api.mistake('Didn\'t tare with the boat on.','The display included the boat, so you weighed '+f2(st.mass)+' g of chemical instead of '+f2(t)+' g.');
+  else if(Math.abs(+f2(st.mass)-t)/t>.02+1e-9)api.mistake('Weighed the wrong amount.','You had '+f2(st.mass)+' g. The target was '+f2(t)+' g, and you need to be within 2%.');
+  else api.log('ok','Weighed '+f2(st.mass)+' g. Into the beaker it goes.');next()},
+ water(fr){if(st.water){api.log('info','You already added water.');return render()}st.water=st.task.V*fr;
+  if(fr>=1){st.fullW=true;api.mistake('Added the full volume of water.','Dissolve in about 80% so there is room to adjust pH and top up exactly.')}else api.log('ok','Added '+Math.round(st.water)+' mL of water.');render()},
+ stir(){if(!st.water){api.log('info','Add water first.');return render()}st.stir=!st.stir;api.log('info',st.stir?'Stir plate on.':'Stir plate off.');render()},
+ doneD(){if(!st.water){api.log('info','Add water first.');return render()}if(st.dis<100)api.mistake('Moved on before it dissolved.','Undissolved solid means the concentration will be low. Stir until nothing is left at the bottom.');st.stir=false;next()},
+ cal(){st.cal=true;api.log('ok','Meter calibrated with pH 4, 7 and 10 buffers.');render()},
+ probe(){st.probe=true;if(!st.cal&&!st.warned.cal){st.warned.cal=1;api.mistake('Read pH on an uncalibrated meter.','The reading can be off by a few tenths. Calibrate with standard buffers first.')}api.log('info','Probe in. Reading '+f2(reading())+'.');render()},
+ acid(k){if(!st.probe){api.log('info','Put the probe in first so you can watch the pH.');return render()}
+  let d=k==='sq'?.45:k==='few'?.1:.02;d*=rr(.8,1.2);if(Math.abs(st.ph-8.1)<.6)d*=.6;st.ph-=d;
+  if(+f2(st.ph)<st.task.ph-.05-1e-9&&!st.overW){st.overW=true;api.mistake('Overshot the pH.','Coming back up with base adds extra salt to your buffer. Use single drops near the target.')}render()},
+ base(){if(!st.probe)return;st.ph+=.02*rr(.8,1.2);render()},
+ doneP(){if(!st.probe){api.log('info','Read the pH first.');return render()}if(Math.abs(+f2(st.ph)-st.task.ph)>.05+1e-9&&!st.warned.cal&&!st.overW)api.mistake('Moved on with the pH off target.','It is at '+f2(st.ph)+'. Get within 0.05 of '+f2(st.task.ph)+' first.');next()},
+ pour(){if(st.poured)return;st.poured=true;st.cyl=st.water;api.log('ok','Poured into the graduated cylinder.');render()},
+ beakerMarks(){if(!st.warned.bm){st.warned.bm=1;api.mistake('Used the beaker markings.','Beaker lines are only good to about 5%. Measure the final volume in a graduated cylinder.')}act.pour()},
+ rinse(){if(!st.poured){api.log('info','Pour into the cylinder first, then rinse.');return render()}if(st.rinsed){api.log('info','Already rinsed.');return render()}st.rinsed=true;st.cyl+=Math.min(5,st.task.V*.05);checkOver();api.log('ok','Rinsed the beaker into the cylinder.');render()},
+ add(a){if(!st.poured){api.log('info','Pour into the cylinder first.');return render()}st.cyl+=a*rr(.9,1.1);checkOver();render()},
+ doneV(){if(!st.poured){api.log('info','Pour into the cylinder first.');return render()}
+  if(!st.rinsed)api.mistake('Didn\'t rinse the beaker.','Some of your chemical stayed behind, so the solution is a little weak.');
+  const tol=st.task.V*.005;if(rd(st.cyl)<st.task.V-tol)api.mistake('Stopped below the line.','It is at '+st.cyl.toFixed(1)+' mL. Bring the meniscus to '+st.task.V+' mL.');next()},
+ label(){const need=['name','conc'].concat(st.task.ph?['ph']:[]).concat(['date','init']);const nm={name:'name',conc:'concentration',ph:'pH',date:'date',init:'initials'};
+  const miss=need.filter(k=>!$('lb-'+k).checked);if(miss.length)api.mistake('Incomplete label.','It was missing: '+miss.map(k=>nm[k]).join(', ')+'.');else api.log('ok','Bottle labeled.');
+  st.labeled=true;done()}
+};
+const rd=v=>Math.round(v*10)/10;
+function checkOver(){const tol=st.task.V*.005;if(rd(st.cyl)>st.task.V+tol&&!st.vOverW){st.vOverW=true;if(st.fullW)api.log('warn','Over the line, because the full volume went in at the start.');else api.mistake('Overshot the line.','At '+st.cyl.toFixed(1)+' mL the solution is too dilute. Slow down to drops near the line.')}}
+const gross=()=>(st.boat&&st.stage===1?BOAT:0)+st.mass;
+const disp=()=>gross()-st.tare;
+const reading=()=>st.ph+(st.cal?0:.35);
+function done(){clearInterval(timer);const t=st.task,mol=st.mass*(st.rinsed?1:.97)*(st.dis>=100?1:.9)/t.mw,M=mol/(st.cyl/1000||1);
+ api.finish('<div class="res2"><span class="note">Concentration</span><strong>'+M.toFixed(3)+' M <span class="note">(target '+t.M+' M)</span></strong>'+(t.ph?'<span class="note">pH</span><strong>'+f2(st.ph)+' <span class="note">(target '+f2(t.ph)+')</span></strong>':'')+'<span class="note">Volume</span><strong>'+st.cyl.toFixed(1)+' mL <span class="note">(target '+t.V+' mL)</span></strong></div>')}
+
+function hint(){const c=cur(),t=st.task;
+ if(c==='Calculate')return 'grams = '+t.M+' M × '+(t.V/1000)+' L × '+t.mw+' g/mol.';
+ if(c==='Weigh'){if(!st.boat)return 'Put a weigh boat on the balance.';if(!st.tared)return 'Press Tare so the display reads 0.00 g with the boat on.';const g=tgtG(),d=disp();
+  if(d<g*.8)return 'Big scoops until you are near '+f2(g)+' g.';if(d<g*.97)return 'Small scoops now.';if(d<g*.98)return 'Gentle taps of the spatula.';if(d>g*1.02)return 'Too much. Tip a little into the waste, not back in the bottle.';return 'You are within 2%. Click Done weighing.'}
+ if(c==='Dissolve'){if(!st.water)return 'Add about 80% of the final volume.';if(!st.stir&&st.dis<100)return 'Turn on the stir plate.';if(st.dis<100)return 'Wait until it is fully dissolved.';return 'Dissolved. Move on.'}
+ if(c==='pH'){if(!st.cal)return 'Calibrate the meter first.';if(!st.probe)return 'Put the probe in and read the pH.';const r=+f2(reading()),g=t.ph;if(r>g+.6)return 'Far away: big squirts of HCl.';if(r>g+.15)return 'Getting close: a few drops at a time.';if(r>g+.05+1e-9)return 'One drop at a time.';if(r<g-.05-1e-9)return 'Too low: a drop of NaOH.';return 'On target. Move on.'}
+ if(c==='Volume'){if(!st.poured)return 'Pour into the graduated cylinder.';if(!st.rinsed)return 'Rinse the beaker into the cylinder.';const d=t.V-rd(st.cyl);if(d>12)return 'Add 10 mL at a time.';if(d>1.5)return 'Add 1 mL at a time.';if(d>t.V*.005)return 'A few drops at a time.';return 'Meniscus on the line. Move on.'}
+ return 'Tick everything that goes on the label, then apply it.'}
+
+function render(light){
+ if(!st)return;const t=st.task,c=cur(),ov=api.over;
+ $('sbar').innerHTML=STAGES().map((s,i)=>'<span class="'+(i===st.stage?'on':i<st.stage?'dn':'')+'">'+(i+1)+'. '+s+'</span>').join('');
+ // scene
+ const g=tgtG(),dv=st.stage===1?disp():0,inB=st.stage>1&&!st.poured?1:0;
+ let h='<rect x="0" y="250" width="880" height="40" fill="var(--bench)"/><rect x="0" y="246" width="880" height="6" fill="var(--benchtop)"/>';
+ const lab=(x,txt,on)=>'<text class="lbl'+(on?' on':'')+'" x="'+x+'" y="278" text-anchor="middle">'+txt+'</text>';
+ h+='<rect x="52" y="196" width="136" height="50" rx="8" fill="#d6dbe3" stroke="#8a93a0" stroke-width="1.5"/><rect x="82" y="210" width="76" height="26" rx="4" fill="#0d1b2a"/><text x="120" y="229" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="15" font-weight="700" fill="#e8f0ff">'+(st.stage===1?f2(dv):'0.00')+' g</text><path d="M68 192h104" stroke="#8a93a0" stroke-width="6" stroke-linecap="round"/>';
+ if(st.stage===1&&st.boat)h+='<path d="M96 189l5-14h38l5 14z" fill="#f4f6fa" stroke="#8a93a0"/>'+(st.mass?'<ellipse cx="120" cy="'+(178-Math.min(8,st.mass/g*6))+'" rx="'+(6+Math.min(12,st.mass/g*10))+'" ry="'+(2+Math.min(7,st.mass/g*5))+'" fill="#fff" stroke="#c9ced8"/>':'');
+ h+=lab(120,'Balance',c==='Weigh');
+ const wl=st.poured?0:Math.min(86,st.water/(t.V*1.15)*86);
+ h+='<rect x="268" y="232" width="124" height="14" rx="3" fill="#8a93a0"/>'+beaker(292,130,76,96,st.water?'#d8e6fb':'',wl);
+ if(inB&&st.dis<100)h+='<ellipse cx="330" cy="'+(226-2)+'" rx="22" ry="5" fill="#fff" opacity="'+(1-st.dis/100)+'"/>';
+ if(st.water&&!st.poured)h+='<rect x="320" y="222" width="20" height="4" rx="2" fill="#ff5a36"/>';
+ h+=lab(330,'Beaker',c==='Dissolve');
+ if(t.ph){h+='<rect x="470" y="166" width="96" height="80" rx="10" fill="#d6dbe3" stroke="#8a93a0" stroke-width="1.5"/><rect x="482" y="180" width="72" height="30" rx="4" fill="#0d1b2a"/><text x="518" y="201" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="16" font-weight="700" fill="'+(st.probe&&Math.abs(+f2(reading())-t.ph)<=.05+1e-9?'#7fe0a8':'#e8f0ff')+'">'+(st.probe?f2(reading()):'--.--')+'</text><text x="518" y="232" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">'+(st.cal?'calibrated':'not calibrated')+'</text>';
+  if(st.probe&&!st.poured)h+='<path d="M470 190q-60 -40 -130 -20v60" fill="none" stroke="#4d5768" stroke-width="2.5"/>';h+=lab(518,'pH meter',c==='pH')}
+ const cx=680,top=40,bot=242,cf=Math.min(1.15,st.cyl/t.V),ch=(bot-top-12)*cf/1.15;
+ h+='<path d="M'+(cx-20)+' '+top+'v'+(bot-top)+'h40v-'+(bot-top)+'" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/>'+(st.cyl?'<rect x="'+(cx-18)+'" y="'+(bot-ch)+'" width="36" height="'+ch+'" fill="#d8e6fb"/>':'');
+ const ly=bot-(bot-top-12)/1.15;h+='<path d="M'+(cx-20)+' '+ly+'h22" stroke="var(--band)" stroke-width="2.5"/><text x="'+(cx+26)+'" y="'+(ly+4)+'" font-family="Lato,sans-serif" font-size="12" font-weight="700" fill="var(--ink)">'+t.V+' mL</text>'+[.25,.5,.75].map(f=>'<path d="M'+(cx-20)+' '+(bot-(bot-top-12)/1.15*f)+'h10" stroke="var(--glassl)"/>').join('')+'<rect x="'+(cx-34)+'" y="242" width="68" height="6" rx="2" fill="var(--glassl)"/>';
+ h+=lab(cx,'Cylinder',c==='Volume');
+ h+='<path d="M800 150h30v14l14 14v68h-58v-68l14-14z" fill="'+(st.labeled?'#d8e6fb':'#f4f6fa')+'" stroke="#8a93a0" stroke-width="1.5"/>'+(st.labeled?'<rect x="792" y="196" width="46" height="34" rx="3" fill="#fff" stroke="#c9ced8"/><path d="M798 206h32M798 214h24M798 222h18" stroke="var(--band)" stroke-width="2.5"/>':'')+lab(815,'Bottle',c==='Label');
+ $('ssv').innerHTML=h;
+ // controls
+ const B=(id,txt,cls)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'">'+txt+'</button>';
+ let k='';const goal='<p class="note" style="margin:0">Make '+t.V+' mL of '+t.M+' M '+t.n+(t.ph?' at pH '+f2(t.ph):'')+'. Molecular weight: '+t.mw+' g/mol.</p>';
+ if(c==='Calculate')k='<div class="row"><span class="k">Grams</span><input class="n" id="gIn" type="number" step="0.01" value="'+st.gIn+'" aria-label="Grams needed">'+B('calc','Check','pri')+'</div>';
+ if(c==='Weigh')k='<div class="row"><span class="k">Setup</span>'+B('boat','Put weigh boat on')+B('tare','Tare (zero)')+'</div><div class="row"><span class="k">Add</span>'+B('big','Big scoop')+B('small','Small scoop')+B('tap','Tap the spatula')+'</div><div class="row"><span class="k">Remove</span>'+B('waste','Tip a little into waste')+B('back','Put some back in the bottle')+'</div><div class="row"><span class="k"></span>'+B('doneW','Done weighing','pri')+'</div>';
+ if(c==='Dissolve')k='<div class="row"><span class="k">Water</span>'+B('w5','About half')+B('w8','About 80%')+B('w10','The full volume')+'</div><div class="row"><span class="k">Stir</span>'+B('stir',st.stir?'Turn stir plate off':'Turn stir plate on')+'<span class="note" id="dpc">'+(st.water?Math.round(st.dis)+'% dissolved':'')+'</span></div><div class="row"><span class="k"></span>'+B('doneD','Next: '+(t.ph?'set the pH':'bring to volume'),'pri')+'</div>';
+ if(c==='pH')k='<div class="row"><span class="k">Meter</span>'+B('cal','Calibrate')+B('probe','Probe in and read')+'</div><div class="row"><span class="k">HCl</span>'+B('sq','Big squirt')+B('few','A few drops')+B('one','One drop')+'</div><div class="row"><span class="k">NaOH</span>'+B('base','One drop')+'</div><div class="row"><span class="k"></span>'+B('doneP','Next: bring to volume','pri')+'</div>';
+ if(c==='Volume'){const V=t.V,z=v=>60-(v-V)*18;
+  k='<div class="row"><span class="k">Transfer</span>'+B('pour','Pour into cylinder')+B('rinse','Rinse beaker into cylinder')+B('bm','Use the beaker markings instead')+'</div><div class="row"><span class="k">Water</span>'+B('a10','+10 mL')+B('a1','+1 mL')+B('a02','+ a few drops')+'</div>'
+  +'<div class="row" style="align-items:center"><span class="k">Eye level</span><svg viewBox="0 0 220 120" style="width:220px;height:120px;background:var(--panel);border-radius:12px" aria-label="Close-up of the meniscus at the '+V+' mL line">'+[-2,-1,0,1,2].map(d=>'<path d="M20 '+z(V+d)+'h'+(d?40:180)+'" stroke="var(--ink)" stroke-width="'+(d?1:2)+'"/><text x="66" y="'+(z(V+d)+4)+'" font-size="11" fill="var(--mute)" font-family="Lato,sans-serif">'+(V+d)+'</text>').join('')
+  +(st.poured?'<path d="M20 '+(z(st.cyl)-6)+'q90 14 180 0V120H20z" fill="#9dbcf2" opacity=".55"/><path d="M20 '+(z(st.cyl)-6)+'q90 14 180 0" fill="none" stroke="var(--band)" stroke-width="2"/>':'')+'</svg><span class="note">'+(st.poured?st.cyl.toFixed(1)+' mL':'')+'</span></div><div class="row"><span class="k"></span>'+B('doneV','Next: label','pri')+'</div>'}
+ if(c==='Label')k='<div class="chk2">'+[['name','Name ('+t.n+')'],['conc','Concentration ('+t.M+' M)']].concat(t.ph?[['ph','pH '+f2(t.ph)]]:[]).concat([['date','Date'],['init','Your initials']]).map(([id,l])=>'<label><input type="checkbox" id="lb-'+id+'">'+l+'</label>').join('')+'</div><div class="row">'+B('label','Apply label and finish','pri')+'</div>';
+ if(light&&$('dpc')){$('dpc').textContent=Math.round(st.dis)+'% dissolved';api.task('Make '+t.V+' mL of '+t.M+' M '+t.n+(t.ph?', pH '+f2(t.ph):'')+'.',hint(),[st.stage,STAGES().length]);return}
+ if(!ov){const keep=$('gIn')&&document.activeElement===$('gIn');if(!keep){$('sctl').innerHTML=goal+k}}
+ else $('sctl').innerHTML=goal+'<p class="note" style="margin:0">Done. See your results on the right.</p>';
+ const map={calc:act.calc,boat:act.boat,tare:act.tare,big:()=>act.scoop('big'),small:()=>act.scoop('small'),tap:()=>act.scoop('tap'),waste:act.waste,back:act.back,doneW:act.doneW,w5:()=>act.water(.5),w8:()=>act.water(.8),w10:()=>act.water(1),stir:act.stir,doneD:act.doneD,cal:act.cal,probe:act.probe,sq:()=>act.acid('sq'),few:()=>act.acid('few'),one:()=>act.acid('one'),base:act.base,doneP:act.doneP,pour:act.pour,rinse:act.rinse,bm:act.beakerMarks,a10:()=>act.add(10),a1:()=>act.add(1),a02:()=>act.add(.2),doneV:act.doneV,label:act.label};
+ $('sctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ api.task('Make '+t.V+' mL of '+t.M+' M '+t.n+(t.ph?', pH '+f2(t.ph):'')+'.',hint(),[st.stage,STAGES().length]);
+ api.stat('<dl><dt>Target mass</dt><dd>'+(st.calcOk?f2(g)+' g':'not worked out yet')+'</dd><dt>Weighed</dt><dd>'+(st.stage>1?f2(st.mass)+' g':'—')+'</dd>'+(t.ph?'<dt>pH</dt><dd>'+(st.probe?f2(reading()):'not read')+'</dd>':'')+'<dt>Volume</dt><dd>'+(st.poured?st.cyl.toFixed(1)+' mL in cylinder':st.water?Math.round(st.water)+' mL in beaker':'—')+'</dd></dl>');
+}
+BB.module({id:'solutions',num:3,title:'Making solutions',blurb:'Turn a recipe into a bottle: calculate, weigh, dissolve, set the pH, bring to volume and label. Assessment runs use a new chemical, concentration and volume.',
+ learnTitle:'How to make a solution',intro:'Eight steps, from the math to the label.',
+ controls:'work through the stages shown above the bench. Each stage has its own buttons under the bench, and the balance, pH meter and cylinder show live readings.',
+ startMsg:'Start by working out how many grams you need.',steps:STEPS,why:[["Calculate first", "Grams = molarity × liters × molecular weight. A slip here wastes chemicals and makes every experiment that uses the bottle wrong."], ["Tare with the boat on", "The weigh boat has mass too. Without taring, you weigh boat plus powder and end up short on chemical."], ["Extra powder goes to waste", "Powder that touched a spatula or boat can contaminate a whole bottle for the next person."], ["Dissolve in part of the water", "The powder takes up volume. Dissolving in about 80% leaves room to adjust pH and then hit the exact final volume."], ["Calibrate the pH meter", "Probes drift day to day. An uncalibrated meter can read several tenths off, and many enzymes care about that."], ["Add acid slowly near the target", "Close to the target pH, one drop moves it a lot. Overshoot and you have to add base back, which adds salt."], ["Cylinder, not beaker", "Beaker markings can be off by 5% or more. A graduated cylinder and the meniscus give the accurate final volume."], ["Label everything", "An unlabeled clear liquid is useless and unsafe. Labs throw them out."]],mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

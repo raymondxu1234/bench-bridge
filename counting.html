@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge counting cells</title>
+<meta name="claude:search" content="Bench Bridge cell culture module on counting cells with a hemocytometer: mix the suspension, stain 1:1 with trypan blue, load the chamber without overfilling, count live and dead cells in the four corner squares using the top-and-left edge rule, then calculate cells per mL, viability and a seeding volume. Clickable counting grid, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start;padding:16px;background:var(--wall)}
+@media(max-width:640px){.cgrid{grid-template-columns:1fr}}
+#csv{width:100%;max-width:520px;display:block;margin:0 auto;touch-action:manipulation}
+#csv .cell{cursor:pointer}
+.tally{display:grid;gap:8px}
+.tally b{font:700 28px 'Lato',sans-serif}
+@keyframes c1{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes c2{0%,20%{transform:translateY(-30px)}60%,100%{transform:translateY(0)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const grid=(inner)=>'<rect x="20" y="10" width="120" height="110" fill="#f6f7fa"/><path d="M30 20h100v100H30z" fill="none" stroke="#5d6570" stroke-width="2.5"/>'+[45,55,65,75,85,95,105].map(v=>'<path d="M'+(v+5)+' 20v100M30 '+(v+5)+'h100" stroke="#b6bfcc" stroke-width=".8"/>').join('')+inner;
+const live=(x,y,cls)=>'<circle '+(cls||'')+' cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="#7e8796" stroke-width="1.5"/>',dead=(x,y,cls)=>'<circle '+(cls||'')+' cx="'+x+'" cy="'+y+'" r="6" fill="#3b5bdb" stroke="#24398a" stroke-width="1.5"/>';
+const STEPS=[
+ {h:'Mix, then stain 1:1 with trypan blue',p:'Cells sink fast, so mix the suspension right before you take a sample. Mix 10 µL of cells with 10 µL of trypan blue. That doubles the volume, so the dilution factor is 2.',x:['Don\'t take a sample without mixing first'],
+  art:'<path d="M50 30h30v60l-8 16h-14l-8-16z" fill="#f4b3b8" stroke="#8e99aa" stroke-width="2"/><path d="M92 30h30v60l-8 16h-14l-8-16z" fill="#3b5bdb" opacity=".7" stroke="#8e99aa" stroke-width="2"/><text class="a" x="80" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1240e0" style="animation-name:c1">10 µL + 10 µL</text>'},
+ {h:'Load without overfilling',p:'Put the coverslip on the hemocytometer. Touch the pipette tip to the edge of the coverslip and let about 10 µL wick in. Stop when the chamber is full. Overflow into the moats changes the volume.',x:['Don\'t overfill the chamber'],
+  art:'<rect x="16" y="60" width="128" height="30" rx="4" fill="#dbe8f7" stroke="#8e99aa" stroke-width="2"/><rect x="40" y="52" width="80" height="8" fill="#eef3ff" stroke="#8e99aa"/><g class="a" style="animation-name:c2"><path d="M30 10h8l4 40h-16z" fill="#eef0f4" stroke="#8a93a0"/></g>'},
+ {h:'Count live and dead in the 4 corner squares',p:'Live cells are bright and clear, because they pump the dye out. Dead cells are blue. Count both in each of the 4 large corner squares, then average the live count.',x:['Don\'t count a blue cell as live','Don\'t count a clear cell as dead','Don\'t miss a cell you should count'],
+  art:grid(live(50,40)+live(70,70)+dead(100,50)+live(110,96)+live(56,100))},
+ {h:'Edge rule: top and left in, bottom and right out',p:'A cell touching the top or left boundary line counts. A cell touching the bottom or right line doesn\'t, and neither does anything outside the square. That way no cell gets counted twice.',x:['Don\'t count cells on the bottom or right line','Don\'t count cells outside the square'],
+  art:grid('<g class="a" style="animation-name:c1"><circle cx="70" cy="20" r="6" fill="#fff" stroke="#2fa36b" stroke-width="3"/><circle cx="30" cy="80" r="6" fill="#fff" stroke="#2fa36b" stroke-width="3"/><circle cx="130" cy="60" r="6" fill="#fff" stroke="#d23" stroke-width="3"/><circle cx="90" cy="120" r="6" fill="#fff" stroke="#d23" stroke-width="3"/></g>')},
+ {h:'Concentration and viability',p:'Cells per mL = average live count per square × dilution factor (2) × 10,000. Viability = live ÷ (live + dead) × 100.',x:['Don\'t calculate the concentration wrong','Don\'t calculate the viability wrong'],
+  art:'<text x="80" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1240e0">avg × 2 × 10⁴</text><text class="a" x="80" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#ff5a36" style="animation-name:c1">cells / mL</text>'},
+ {h:'Work out how much to seed',p:'To seed a set number of cells, divide the number you need by your concentration. That gives the volume of suspension, in mL.',x:['Don\'t calculate the seeding volume wrong'],
+  art:'<text x="80" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#1240e0">cells needed ÷ cells/mL</text><text class="a" x="80" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#ff5a36" style="animation-name:c1">= mL to add</text>'},
+];
+const WHY=[["Mix before sampling","Cells settle to the bottom within a minute. An unmixed sample from the top undercounts. One from the bottom overcounts."],
+["Exact chamber volume","Each large square holds exactly 0.1 µL under the coverslip. That's where the 10,000 comes from. Overfilling lifts the coverslip and breaks that math."],
+["Live versus dead","Trypan blue gets into cells with damaged membranes. Viability tells you whether the culture is healthy enough to use."],
+["The edge rule","Cells on a boundary would be counted in two squares. A fixed rule makes counts repeatable between people."],
+["The math","Average live per square × dilution × 10⁴ converts a count into cells per mL of your original suspension."],
+["Seeding","Experiments need the same number of cells in every dish or well, or results can't be compared."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const STAGES=['Prepare','Load','Count','Calculate','Seed'];
+const X0=60,Y0=60,SZ=360;// square in svg 480x480
+let api,st,rng;
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mkSquare(r){const cells=[],ok=(x,y)=>cells.every(c=>Math.hypot(c.x-x,c.y-y)>24);
+ const add=(x,y,d,zone)=>{if(ok(x,y)){cells.push({x,y,d,zone});return true}return false};
+ const nIn=12+Math.floor(r()*9),nDead=1+Math.floor(r()*3);let g=0;
+ while(cells.filter(c=>c.zone==='in').length<nIn+nDead&&g++<500){const n=cells.filter(c=>c.zone==='in').length;add(X0+16+r()*(SZ-32),Y0+16+r()*(SZ-32),n>=nIn,'in')}
+ const edge=[['top',()=>[X0+20+r()*(SZ-40),Y0]],['left',()=>[X0,Y0+20+r()*(SZ-40)]],['bottom',()=>[X0+20+r()*(SZ-40),Y0+SZ]],['right',()=>[X0+SZ,Y0+20+r()*(SZ-40)]]];
+ edge.forEach(([z,f],i)=>{const n=1+Math.floor(r()*2);for(let k=0;k<n;k++){for(let t=0;t<30;t++){const [x,y]=f();if(add(x,y,r()<.15,z))break}}});
+ for(let k=0;k<6;k++)for(let t=0;t<30;t++){const side=Math.floor(r()*4);const [x,y]=side===0?[r()*480,Y0-34+r()*10]:side===1?[X0-34+r()*10,r()*480]:side===2?[r()*480,Y0+SZ+26+r()*20]:[X0+SZ+26+r()*20,r()*480];if(add(x,y,r()<.2,'out'))break}
+ return cells}
+const counts=c=>c.zone==='in'||c.zone==='top'||c.zone==='left';
+function mkTask(p){const seed=p?20260101:Math.floor(Math.random()*1e9);const r=mulberry(seed);return {seed,squares:[0,1,2,3].map(()=>mkSquare(r)),need:p?2e5:R([1e5,2e5,2.5e5,5e5,1e6]),vessel:p?'6-well plate well':R(['6-well plate well','10 cm dish','T25 flask'])}}
+function mount(root,A){
+ api=A;st=A.st;window.__st=()=>st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,mixed:false,sampled:false,stain:false,cover:false,load:null,sq:0,tags:[{},{},{},{}],done:[],mode:'live',tl:[0,0,0,0],td:[0,0,0,0],conc:'',via:'',cok:null,vok:null,seed:'',sok:null});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><div class="cgrid"><svg id="csv" viewBox="0 0 480 480" role="img" aria-label="Hemocytometer counting square with cells"></svg><div class="tally" id="tally"></div></div><div class="ctl" id="cctl"></div>';
+ $('csv').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-c]');if(!c||api.over||st.stage!==2||st.done[st.sq])return;e.preventDefault();tag(+c.dataset.c)});
+ render();
+}
+function tag(i){const T=st.tags[st.sq];if(T[i]){delete T[i]}else T[i]=st.mode;render()}
+const totL=()=>st.tl.reduce((a,b)=>a+b,0),totD=()=>st.td.reduce((a,b)=>a+b,0);
+const concT=()=>totL()/4*2*1e4;
+const viaT=()=>totL()+totD()?totL()/(totL()+totD())*100:0;
+const parseN=s=>{s=String(s).replace(/[, ]/g,'').replace(/×10\^?/,'e').replace(/x10\^?/i,'e');return parseFloat(s)};
+const A={
+ mix(){if(st.sampled)return;st.mixed=true;api.log('ok','Pipetted the suspension up and down to mix.');render()},
+ sample(){if(st.sampled)return;if(!st.mixed)api.mistake('Took a sample without mixing first.','The cells had settled, so the sample didn\'t match the suspension. Mix right before you sample.');st.sampled=true;api.log('ok','Took 10 µL of cells.');render()},
+ stain(){if(st.stain)return;if(!st.sampled)return api.log('info','Take a sample first.'),render();st.stain=true;api.log('ok','Mixed with 10 µL trypan blue. Dilution factor 2.');render()},
+ cover(){if(st.cover)return;st.cover=true;api.log('ok','Coverslip on the hemocytometer.');render()},
+ load(w){if(st.load)return;if(!st.cover)return api.log('info','Put the coverslip on first.'),render();st.load=w;if(w==='over')api.mistake('Overfilled the chamber.','Liquid spilled into the moats and lifted the coverslip, so the volume per square is off. Load about 10 µL and stop.');else api.log('ok','Loaded 10 µL at the coverslip edge. It wicked in evenly.');render()},
+ mode(m){st.mode=m;render()},
+ doneSq(){const cells=st.task.squares[st.sq],T=st.tags[st.sq];let L=0,D=0;
+  cells.forEach((c,i)=>{const t=T[i];if(t==='live')L++;if(t==='dead')D++;
+   if(t&&!counts(c))api.mistake(c.zone==='out'?'Counted a cell outside the square.':'Counted a cell on the bottom or right line.',c.zone==='out'?'Only cells inside the square (or on its top and left lines) count.':'Cells touching the bottom or right line belong to the next square. Count top and left only.',c.zone==='out'?'out':'br');
+   if(t==='live'&&c.d&&counts(c))api.mistake('Counted a blue cell as live.','Blue means the dye got in, so the membrane is damaged and the cell is dead.','d2l');
+   if(t==='dead'&&!c.d&&counts(c))api.mistake('Counted a clear cell as dead.','Clear, bright cells kept the dye out, so they\'re alive.','l2d');
+   if(!t&&counts(c))api.mistake('Missed a cell you should have counted.','Every cell inside the square, or touching its top or left line, gets counted.','miss')});
+  st.tl[st.sq]=L;st.td[st.sq]=D;st.done[st.sq]=true;api.log('ok','Square '+(st.sq+1)+': '+L+' live, '+D+' dead.');if(st.sq<3)st.sq++;render()},
+ calc(){if(st.cok!=null)return;const c=parseN($('conc').value),v=parseFloat($('via').value);st.conc=$('conc').value;st.via=$('via').value;if(!(c>0)||!(v>=0))return api.log('info','Enter both numbers.'),render();
+  st.cok=Math.abs(c-concT())<=concT()*0.005+1;st.vok=Math.abs(v-viaT())<=0.15;
+  if(!st.cok)api.mistake('Calculated the concentration wrong.','Average live = '+totL()+' ÷ 4 = '+(totL()/4)+'. × 2 × 10,000 = '+fmtN(concT())+' cells/mL.');
+  if(!st.vok)api.mistake('Calculated the viability wrong.',totL()+' ÷ ('+totL()+' + '+totD()+') × 100 = '+viaT().toFixed(1)+'%.');
+  if(st.cok&&st.vok)api.log('ok','Correct: '+fmtN(concT())+' cells/mL, '+viaT().toFixed(1)+'% viable.');render()},
+ seedV(){if(st.sok!=null)return;const v=parseFloat($('sv').value);st.seed=$('sv').value;if(!(v>0))return api.log('info','Enter the volume in mL.'),render();const tr=st.task.need/concT();
+  st.sok=Math.abs(v-tr)<=Math.max(0.006,tr*0.01);if(!st.sok)api.mistake('Calculated the seeding volume wrong.',fmtN(st.task.need)+' ÷ '+fmtN(concT())+' = '+tr.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' mL.');else api.log('ok','Seed '+tr.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' mL into the '+st.task.vessel+'.');render()},
+ next(){const s=st.stage;
+  if(s===0&&!st.stain)return api.log('info','Mix, sample and stain first.'),render();
+  if(s===1&&!st.load)return api.log('info','Load the chamber first.'),render();
+  if(s===2&&st.done.filter(Boolean).length<4)return api.log('info','Count all 4 corner squares first.'),render();
+  if(s===3&&st.cok==null)return api.log('info','Check your numbers first.'),render();
+  st.stage++;render()},
+ finish(){if(st.sok==null)return api.log('info','Work out the seeding volume first.'),render();api.finish('');render()},
+};
+const fmtN=n=>Math.round(n).toLocaleString('en-US');
+function render(){
+ if(!st)return;const s=st.stage,t=st.task;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='';
+ if(s<2){h='<rect width="480" height="480" fill="var(--wall)"/><rect x="40" y="200" width="400" height="90" rx="10" fill="#dbe8f7" stroke="#8e99aa" stroke-width="3"/><path d="M60 245h360" stroke="#8e99aa" stroke-width="2"/><text x="240" y="320" text-anchor="middle" font-family="Lato,sans-serif" font-size="15" font-weight="600" fill="#4d5768">Hemocytometer</text>';
+  if(st.cover)h+='<rect x="110" y="188" width="260" height="12" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/>';
+  if(st.load)h+='<rect x="114" y="204" width="252" height="80" fill="#c9d6f5" opacity=".7"/>'+(st.load==='over'?'<path d="M60 230h50M370 230h50" stroke="#9db2ea" stroke-width="10"/>':'');
+  h+='<g transform="translate(60 40)"><path d="M0 20h44v80l-12 26H12L0 100z" fill="'+(st.stain?'#7a8fd8':'#f4b3b8')+'" stroke="#8e99aa" stroke-width="2"/>'+(!st.mixed&&!st.sampled?'<path d="M4 96h36l-8 24H12z" fill="#c9888f"/>':'')+'<text x="22" y="148" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" fill="#4d5768">'+(st.stain?'cells + trypan':'cell suspension')+'</text></g>'}
+ else{const cells=t.squares[st.sq],T=st.tags[st.sq],dn=st.done[st.sq];
+  h='<rect width="480" height="480" fill="#f6f7fa"/>';for(let v=0;v<=480;v+=22.5)h+='<path d="M'+v+' 0v480M0 '+v+'h480" stroke="#e1e5ec" stroke-width=".8"/>';
+  for(let k=1;k<4;k++)h+='<path d="M'+(X0+k*SZ/4)+' '+Y0+'v'+SZ+'M'+X0+' '+(Y0+k*SZ/4)+'h'+SZ+'" stroke="#b6bfcc" stroke-width="1.2"/>';
+  h+='<rect x="'+X0+'" y="'+Y0+'" width="'+SZ+'" height="'+SZ+'" fill="none" stroke="#4d5768" stroke-width="3"/>';
+  h+='<path d="M'+X0+' '+Y0+'h'+SZ+'M'+X0+' '+Y0+'v'+SZ+'" stroke="#2fa36b" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/><path d="M'+(X0+SZ)+' '+Y0+'v'+SZ+'M'+X0+' '+(Y0+SZ)+'h'+SZ+'" stroke="#d23" stroke-width="2" stroke-dasharray="6 6" opacity=".5"/>';
+  cells.forEach((c,i)=>{const tg=T[i];h+='<g class="cell" data-c="'+i+'" role="button" aria-label="'+(c.d?'Blue':'Clear')+' cell">'+(c.d?'<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="10" fill="#3b5bdb" stroke="#24398a" stroke-width="2"/>':'<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="11" fill="#e8f1ff" opacity=".7"/><circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="9" fill="#fff" stroke="#7e8796" stroke-width="1.6"/>');
+   if(tg)h+='<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="14" fill="none" stroke="'+(tg==='live'?'#2fa36b':'#ff5a36')+'" stroke-width="3"/><text x="'+(c.x+12).toFixed(1)+'" y="'+(c.y-10).toFixed(1)+'" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="'+(tg==='live'?'#1f7a4f':'#c2410c')+'">'+(tg==='live'?'L':'D')+'</text>';
+   h+='<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="16" fill="transparent"/></g>'});
+  h+='<text x="240" y="26" text-anchor="middle" font-family="Lato,sans-serif" font-size="14" font-weight="700" fill="#4d5768">Corner square '+(st.sq+1)+' of 4'+(dn?' (counted)':'')+'</text>'}
+ $('csv').innerHTML=h;
+ const T=st.tags[st.sq]||{},curL=Object.values(T).filter(v=>v==='live').length,curD=Object.values(T).filter(v=>v==='dead').length;
+ $('tally').innerHTML=s===2?'<div class="card" style="padding:12px"><span class="lbl">This square</span><div><b style="color:var(--ok)">'+curL+'</b> live · <b style="color:var(--acc)">'+curD+'</b> dead</div></div><div class="card" style="padding:12px"><span class="lbl">Squares done</span>'+st.tl.map((l,i)=>'<div class="note">'+(i+1)+': '+(st.done[i]?l+' live, '+st.td[i]+' dead':'—')+'</div>').join('')+'</div>':s>2?'<div class="card" style="padding:12px"><span class="lbl">Your counts</span>'+st.tl.map((l,i)=>'<div class="note">'+(i+1)+': '+l+' live, '+st.td[i]+' dead</div>').join('')+'<div class="note"><b style="font-size:15px">Total: '+totL()+' live, '+totD()+' dead</b></div></div>':'';
+ api.stat('<dl><dt>Sample</dt><dd>'+(st.stain?'stained 1:1':st.sampled?'taken':'not taken')+'</dd><dt>Chamber</dt><dd>'+(st.load?'loaded':st.cover?'coverslip on':'empty')+'</dd><dt>Squares</dt><dd>'+st.done.filter(Boolean).length+' of 4 counted</dd><dt>Totals</dt><dd>'+totL()+' live, '+totD()+' dead</dd></dl>');
+ api.task('Count the cells, find the concentration and viability, then work out how much suspension holds '+fmtN(t.need)+' cells for a '+t.vessel+'.',hint(),[s,STAGES.length]);
+ ctl();
+}
+function hint(){const s=st.stage;
+ if(s===0){if(!st.mixed)return 'Mix the suspension first.';if(!st.sampled)return 'Take 10 µL.';if(!st.stain)return 'Mix with 10 µL trypan blue.';return 'Next: load.'}
+ if(s===1){if(!st.cover)return 'Put the coverslip on.';if(!st.load)return 'Load 10 µL at the edge.';return 'Next: count.'}
+ if(s===2){if(st.done[st.sq])return 'Next: calculate.';const cells=st.task.squares[st.sq],T=st.tags[st.sq];const left=cells.filter((c,i)=>counts(c)&&T[i]!==(c.d?'dead':'live')).length,wrong=cells.filter((c,i)=>T[i]&&(!counts(c)||T[i]!==(c.d?'dead':'live'))).length;
+  return (wrong?wrong+' tag'+(wrong>1?'s are':' is')+' wrong. ':'')+(left?left+' cell'+(left>1?'s':'')+' still to tag. Use Live for clear cells and Dead for blue ones, including cells on the green (top and left) lines.':'All tagged. Press Done.')}
+ if(s===3)return 'Average = '+totL()+' ÷ 4. × 2 × 10,000. Viability = live ÷ all × 100.';
+ return st.sok==null?fmtN(st.task.need)+' ÷ '+fmtN(concT())+' cells/mL.':'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage;let k='';
+ if(s===0)k='<div class="row"><span class="k">Sample</span>'+B('mix','Pipette up and down to mix',st.sampled)+B('sample','Take 10 µL of cells',st.sampled)+B('stain','Add 10 µL trypan blue',st.stain)+'</div>';
+ if(s===1)k='<div class="row"><span class="k">Load</span>'+B('cover','Put on the coverslip',st.cover)+B('ld','Load 10 µL at the edge',!!st.load)+B('lo','Keep adding until it spills',!!st.load)+'</div>';
+ if(s===2)k='<div class="row"><span class="k">Tally</span>'+B('ml','Live (clear)',false,'',st.mode==='live')+B('md','Dead (blue)',false,'',st.mode==='dead')+'<span class="note">Click a cell to tag it. Click again to untag.</span></div><div class="row"><span class="k"></span>'+B('done','Done with square '+(st.sq+1),st.done[st.sq])+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Concentration</span><input class="n" id="conc" type="text" inputmode="decimal" style="width:160px" value="'+st.conc+'" aria-label="Live cells per mL"'+(st.cok!=null||ov?' disabled':'')+'><span class="note">live cells/mL (1200000 or 1.2e6)</span></div><div class="row"><span class="k">Viability</span><input class="n" id="via" type="number" step="0.1" value="'+st.via+'" aria-label="Viability percent"'+(st.cok!=null||ov?' disabled':'')+'><span class="note">%</span>'+B('calc','Check',st.cok!=null)+'</div>';
+ if(s===4)k='<div class="row"><span class="k">Seed</span><input class="n" id="sv" type="number" step="0.001" value="'+st.seed+'" aria-label="Volume to seed in mL"'+(st.sok!=null||ov?' disabled':'')+'><span class="note">mL</span>'+B('sv','Check',st.sok!=null)+'</div><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+ else k+='<div class="row"><span class="k"></span>'+B('next','Next: '+STAGES[s+1].toLowerCase(),false,'pri')+'</div>';
+ $('cctl').innerHTML=k;
+ const map={mix:A.mix,sample:A.sample,stain:A.stain,cover:A.cover,ld:()=>A.load('ok'),lo:()=>A.load('over'),ml:()=>A.mode('live'),md:()=>A.mode('dead'),done:A.doneSq,calc:A.calc,sv:A.seedV,next:A.next,fin:A.finish};
+ $('cctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ [['conc','conc'],['via','via'],['sv','seed']].forEach(([id,k])=>{if($(id))$(id).oninput=e=>{st[k]=e.target.value}});
+}
+BB.module({id:'counting',num:12,title:'Counting cells',blurb:'Stain with trypan blue, load a hemocytometer, count live and dead cells with the edge rule, then work out concentration, viability and how much to seed.',
+ learnTitle:'How to count cells with a hemocytometer',intro:'Six steps, from mixing the sample to working out a seeding volume.',
+ controls:'in the counting stage, pick Live or Dead, then click cells to tag them. Click a tag again to remove it. Press Done for each of the 4 corner squares.',
+ startMsg:'Start by mixing the cell suspension.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

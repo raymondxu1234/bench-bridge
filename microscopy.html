@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge microscopy</title>
+<meta name="claude:search" content="Bench Bridge microscopy module: use a compound light microscope on a blood smear. Start at 4x, coarse focus only at low power, center and focus before switching up, fine focus at 40x and 100x, add immersion oil for 100x without dragging the 40x through it, identify a white blood cell and clean up. Live eyepiece view with focus blur, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+.mscope{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:center;padding:16px;background:var(--wall)}
+@media(max-width:640px){.mscope{grid-template-columns:1fr}}
+#eye{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:0 auto;touch-action:none;cursor:grab;border-radius:50%;background:#000}
+#eye:active{cursor:grabbing}
+.knobs{display:grid;grid-template-columns:auto auto;gap:6px 8px;align-items:center}
+@keyframes q1{0%,100%{filter:blur(4px)}50%{filter:blur(0)}}
+@keyframes q2{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(60deg)}}
+@keyframes q3{0%,30%{transform:translateY(-24px);opacity:0}50%,100%{transform:translateY(0);opacity:1}}
+@keyframes q4{0%,30%{transform:translate(30px,20px)}70%,100%{transform:translate(0,0)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const view=(inner)=>'<circle cx="80" cy="66" r="52" fill="#f7eef0" stroke="#30343c" stroke-width="6"/><clipPath id="vc"><circle cx="80" cy="66" r="50"/></clipPath><g clip-path="url(#vc)">'+inner+'</g>';
+const rbcs=[[50,40],[70,30],[100,44],[56,84],[90,90],[112,70],[40,62],[120,96]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="10" fill="#e8a3ad"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#f2c7cd"/>').join('');
+const STEPS=[
+ {h:'Light on, slide on, lowest power',p:'Turn on the light, then clip the slide onto the stage with the 4× objective in place. Always start on the lowest power, where the view is widest and the lens sits far from the slide.',x:['Don\'t put the slide on with a 40× or 100× objective in place'],
+  art:'<rect x="30" y="96" width="100" height="10" rx="2" fill="#8a93a0"/><rect class="a" x="44" y="86" width="72" height="8" fill="#dbe8f7" stroke="#8e99aa" style="animation-name:q3"/><path d="M68 20h24v40h-24z" fill="#a7afba"/><path d="M72 60h16v14h-16z" fill="#ff5a36"/><text x="80" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4×</text>'},
+ {h:'Coarse focus at low power only',p:'At 4× (and 10×), use the coarse knob to get close, then the fine knob to sharpen. At 40× and 100× the lens nearly touches the slide, so only the fine knob is safe there.',x:['Don\'t use the coarse knob at 40× or 100×'],
+  art:view('<g class="a" style="animation-name:q1">'+rbcs+'</g>')},
+ {h:'Center, focus, then switch up',p:'Before you rotate to the next objective, put your target in the middle of the view and get it sharp. Each step up shows a smaller area, so anything off-center disappears.',x:['Don\'t switch to a higher objective before the view is in focus','Don\'t switch up without centering your target'],
+  art:view(rbcs+'<g class="a" style="animation-name:q4"><circle cx="80" cy="66" r="14" fill="#e9e2f2"/><circle cx="76" cy="62" r="6" fill="#6b3fa0"/><circle cx="86" cy="70" r="5" fill="#6b3fa0"/></g>')+'<path d="M80 60v12M74 66h12" stroke="#30343c" stroke-width="1.5"/>'},
+ {h:'Oil for 100×, never for 40×',p:'Rotate halfway between 40× and 100×, put one drop of immersion oil on the slide, then swing the 100× into the oil. Don\'t go back to 40× after that, because it isn\'t made for oil.',x:['Don\'t use the 100× objective without oil','Don\'t swing the 40× objective through oil'],
+  art:'<rect x="30" y="96" width="100" height="8" fill="#dbe8f7" stroke="#8e99aa"/><path d="M68 20h24v52h-24z" fill="#a7afba"/><path d="M72 72h16v14h-16z" fill="#ffd166"/><text x="80" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">100×</text><ellipse class="a" cx="80" cy="94" rx="12" ry="4" fill="#f5d77a" style="animation-name:q3"/>'},
+ {h:'Identify what you see',p:'At 100× you can see the shape of a white blood cell\'s nucleus. Neutrophils have 3 to 5 lobes. Lymphocytes have one round nucleus that fills the cell. Monocytes are big, with a kidney-shaped nucleus. Eosinophils have 2 lobes and orange-red granules.',x:['Don\'t misidentify the cell'],
+  art:view(rbcs+'<circle cx="80" cy="66" r="18" fill="#e9e2f2"/><circle cx="72" cy="60" r="6" fill="#6b3fa0"/><circle cx="84" cy="58" r="6" fill="#6b3fa0"/><circle cx="82" cy="72" r="6" fill="#6b3fa0"/>')},
+ {h:'Clean up properly',p:'Rotate back to 4× before you take the slide off. Wipe the oil off the 100× lens with lens paper. Turn off the light.',x:['Don\'t remove the slide with the 40× or 100× objective in place','Don\'t leave oil on the 100× lens','Don\'t leave the light on'],
+  art:'<path d="M68 20h24v52h-24z" fill="#a7afba"/><path d="M72 72h16v14h-16z" fill="#ffd166"/><rect class="a" x="58" y="76" width="44" height="14" rx="2" fill="#fff" stroke="#c9ced6" style="animation-name:q4"/>'},
+];
+const WHY=[["Start low","4× shows the widest area and sits far from the slide, so you can find your sample without hitting anything."],
+["Coarse knob at low power only","At high power the lens is a fraction of a millimeter from the slide. One turn of the coarse knob can crack the slide or scratch a lens that costs hundreds of dollars."],
+["Center and focus first","Objectives are built to stay nearly in focus and centered when you switch. If it's blurry or off-center at low power, you'll see nothing at high power."],
+["Oil for 100×","Oil matches the glass and bends light into the lens. Without it the 100× image is dim and blurry. The 40× isn't sealed for oil, so it gets ruined if it goes through."],
+["Identification","Telling cell types apart is the point of looking, and in a clinic it's how a blood count is done."],
+["Leave it ready","Dried oil ruins the lens for the next person, and a lamp left on burns out. Shared scopes are judged by how you leave them."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const OBJ=[4,10,40,100],DOF={4:30,10:10,40:3,100:1.5},ZF={4:0,10:3,40:-2,100:1};
+const TYPES={neutrophil:'Neutrophil',lymphocyte:'Lymphocyte',monocyte:'Monocyte',eosinophil:'Eosinophil'};
+const STAGES=['Set up','Find at 4×','Up to 40×','100× with oil','Identify','Clean up'];
+let api,st,cv,cx,off,drag=null,raf=0;
+const ppu=()=>st.obj*0.05,Rv=()=>160/ppu();
+const focused=()=>Math.abs(st.z-ZF[st.obj])<=DOF[st.obj]*0.5;
+const dist=()=>Math.hypot(st.sx-st.tx,st.sy-st.ty);
+const centered=()=>dist()<Rv()*0.2;
+function mkTask(p){if(p)return {type:'neutrophil',start:10,dx:420,dy:-300,z:-210};const a=Math.random()*Math.PI*2,d=350+Math.random()*250;return {type:R(Object.keys(TYPES)),start:R([10,40,100]),dx:Math.round(Math.cos(a)*d),dy:Math.round(Math.sin(a)*d),z:-(160+Math.round(Math.random()*100))}}
+function mount(root,A){
+ api=A;st=A.st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,light:false,bright:60,slide:false,obj:0,z:0,sx:0,sy:0,tx:0,ty:0,oil:false,lensOil:false,cleaned:false,removed:false,ans:null,seed:Math.floor(Math.random()*1e6)});
+ window.__st=()=>st;
+ if(!st.obj){st.obj=st.task.start;st.z=st.task.z;st.tx=st.task.dx;st.ty=st.task.dy}
+ root.innerHTML='<div class="stagebar" id="sbar"></div><div class="mscope"><canvas id="eye" width="680" height="680" aria-label="View through the eyepiece. Drag to move the slide."></canvas><svg id="msv" viewBox="0 0 240 300" role="img" aria-label="Side view of the microscope showing the current objective"></svg></div><div class="ctl" id="xctl"></div>';
+ cv=$('eye');cx=cv.getContext('2d');off=document.createElement('canvas');off.width=off.height=680;
+ cv.addEventListener('pointerdown',e=>{if(api.over||!st.slide||st.removed)return;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);e.preventDefault()});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const k=cv.width/cv.getBoundingClientRect().width/2;st.sx-=(e.clientX-drag.x)*k/ppu();st.sy-=(e.clientY-drag.y)*k/ppu();drag={x:e.clientX,y:e.clientY};draw()});
+ const up=()=>{if(drag){drag=null;render()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ render();
+}
+// deterministic hash
+const H=(a,b,s)=>{let h=(a*374761393+b*668265263+s*982451653)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296};
+function drawWBC(g,x,y,k,type){const r=(type==='monocyte'?8:type==='lymphocyte'?5.5:6.5)*k;
+ g.fillStyle=type==='eosinophil'?'#f3c7b8':type==='monocyte'?'#d9d4e8':'#e9e2f2';g.beginPath();g.arc(x,y,r,0,7);g.fill();
+ if(type==='eosinophil'&&k>1.5){g.fillStyle='#e0603f';for(let i=0;i<40;i++){const a=H(i,1,7)*6.28,d=H(i,2,7)*r*.9;g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,Math.max(.6,k*.35),0,7);g.fill()}}
+ g.fillStyle='#5b2f91';const L=(dx,dy,rr)=>{g.beginPath();g.arc(x+dx*k,y+dy*k,Math.max(1.2,rr*k),0,7);g.fill()};
+ if(k<1.2){L(0,0,r/k*0.8);return}
+ if(type==='neutrophil'){L(-2.6,-1.6,1.9);L(.2,-2.8,1.8);L(2.6,-.6,1.9);L(.6,2.4,1.8);g.strokeStyle='#5b2f91';g.lineWidth=Math.max(1,k*.6);g.beginPath();g.moveTo(x-2.6*k,y-1.6*k);g.lineTo(x+.2*k,y-2.8*k);g.lineTo(x+2.6*k,y-.6*k);g.lineTo(x+.6*k,y+2.4*k);g.stroke()}
+ if(type==='lymphocyte')L(.3,0,4.5);
+ if(type==='eosinophil'){L(-2.2,-.5,2.3);L(2.2,.4,2.3)}
+ if(type==='monocyte'){g.beginPath();g.ellipse(x+.5*k,y,5*k,3.6*k,0,0,7);g.fill();g.fillStyle='#d9d4e8';g.beginPath();g.arc(x+4.2*k,y-.4*k,2.6*k,0,7);g.fill()}}
+function draw(){
+ if(!cx||!st)return;const W=680,C=340,g=off.getContext('2d'),p=ppu(),Rr=Rv();
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);
+ const lit=st.light&&!st.removed?st.bright/100:0;
+ g.fillStyle='#f6f1f2';g.fillRect(0,0,W,W);
+ if(st.slide&&!st.removed){
+  const k=p*2;// px per µm on canvas (canvas is 2x)
+  if(p<0.6){g.fillStyle='rgba(222,140,152,.55)';g.fillRect(0,0,W,W);const cs=6;const ox=((-st.sx*k)%cs+cs)%cs,oy=((-st.sy*k)%cs+cs)%cs;g.fillStyle='rgba(200,110,125,.6)';for(let x=-cs;x<W+cs;x+=cs)for(let y=-cs;y<W+cs;y+=cs){if(H(Math.round((x-ox+st.sx*k)/cs),Math.round((y-oy+st.sy*k)/cs),3)>.5)g.fillRect(x+ox,y+oy,2,2)}}
+  else{const cell=11,x0=Math.floor((st.sx-Rr*1.1)/cell),x1=Math.ceil((st.sx+Rr*1.1)/cell),y0=Math.floor((st.sy-Rr*1.1)/cell),y1=Math.ceil((st.sy+Rr*1.1)/cell);
+   for(let i=x0;i<=x1;i++)for(let j=y0;j<=y1;j++){if(H(i,j,st.seed%97)<.12)continue;const wx=(i+H(i,j,1)*.7)*cell,wy=(j+H(i,j,2)*.7)*cell,sx=C+(wx-st.sx)*k,sy=C+(wy-st.sy)*k;
+    if(Math.hypot(wx-st.tx,wy-st.ty)<10)continue;
+    g.fillStyle='#e19aa6';g.beginPath();g.arc(sx,sy,3.8*k,0,7);g.fill();if(k>1.5){g.fillStyle='#efc3ca';g.beginPath();g.arc(sx,sy,1.6*k,0,7);g.fill()}}}
+  drawWBC(g,C+(st.tx-st.sx)*k,C+(st.ty-st.sy)*k,Math.max(k,1.1),st.task.type);
+  if(st.oil&&st.obj!==100&&st.obj!==40){}
+ }
+ cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,W);cx.save();cx.beginPath();cx.arc(C,C,C,0,7);cx.clip();
+ let blur=st.slide?Math.min(16,Math.abs(st.z-ZF[st.obj])/DOF[st.obj]*3):0;if(st.obj===100&&!st.oil)blur=Math.max(blur,7);
+ cx.filter=blur>0.3?'blur('+blur.toFixed(1)+'px)':'none';cx.drawImage(off,0,0);cx.filter='none';
+ cx.fillStyle='rgba(0,0,0,'+(1-Math.min(1,lit*1.4))+')';cx.fillRect(0,0,W,W);
+ if(lit>0.85){cx.fillStyle='rgba(255,255,255,'+((lit-.85)*3)+')';cx.fillRect(0,0,W,W)}
+ const vg=cx.createRadialGradient(C,C,C*.7,C,C,C);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');cx.fillStyle=vg;cx.fillRect(0,0,W,W);
+ if(lit>0){cx.strokeStyle='rgba(20,20,20,.75)';cx.lineWidth=3;cx.beginPath();cx.moveTo(C,C);cx.lineTo(C+70,C-6);cx.stroke()}
+ cx.restore();
+ cx.font='600 24px Lato,sans-serif';cx.fillStyle='rgba(255,255,255,.85)';cx.fillText(st.obj+'×',C-20,W-34);
+}
+function scope(){const o=st.obj;let h='<rect x="40" y="270" width="140" height="18" rx="6" fill="#6b7480"/><path d="M150 270V60q0-30-30-30H86" fill="none" stroke="#6b7480" stroke-width="22" stroke-linecap="round"/>';
+ h+='<rect x="62" y="12" width="42" height="40" rx="6" fill="#8a93a0" transform="rotate(-20 83 32)"/>';
+ h+='<rect x="40" y="172" width="120" height="10" rx="2" fill="#5d6570"/>';
+ if(st.slide&&!st.removed)h+='<rect x="52" y="164" width="90" height="7" fill="#dbe8f7" stroke="#8e99aa"/>'+(st.oil?'<ellipse cx="88" cy="164" rx="8" ry="3" fill="#f5d77a"/>':'');
+ h+='<rect x="66" y="58" width="44" height="40" rx="6" fill="#8a93a0"/>';
+ const L={4:[24,'#ff5a36'],10:[34,'#ffd166'],40:[48,'#5fb3ff'],100:[60,'#ffffff']},len=L[o][0];
+ h+='<path d="M78 98h20v'+len+'h-20z" fill="#b6bfcc" stroke="#6b7480"/><rect x="78" y="'+(98+len-12)+'" width="20" height="5" fill="'+L[o][1]+'" stroke="#6b7480" stroke-width=".5"/>';
+ if(st.lensOil&&!st.cleaned)h+='<ellipse cx="88" cy="'+(98+len+1)+'" rx="7" ry="2.5" fill="#f5d77a"/>';
+ h+='<text x="36" y="'+(110+len/2)+'" font-family="Lato,sans-serif" font-size="15" font-weight="700" fill="#4d5768">'+o+'×</text>';
+ h+='<circle cx="160" cy="210" r="16" fill="#8a93a0"/><circle cx="160" cy="210" r="8" fill="#b6bfcc"/><text x="182" y="206" font-family="Lato,sans-serif" font-size="11" fill="#4d5768">coarse</text><text x="182" y="222" font-family="Lato,sans-serif" font-size="11" fill="#4d5768">fine</text>';
+ h+='<circle cx="100" cy="240" r="10" fill="'+(st.light?'#ffd166':'#5d6570')+'"/><path d="M100 230v-48" stroke="'+(st.light?'#ffd166':'transparent')+'" stroke-width="4" opacity=".6"/>';
+ $('msv').innerHTML=h}
+const A={
+ light(){st.light=!st.light;api.log('info','Light '+(st.light?'on':'off')+'.');render()},
+ slide(){if(st.slide){api.log('info','The slide is already on.');return render()}if(st.obj!==4)api.mistake('Put the slide on with the '+st.obj+'× objective in place.','Start at 4×. A high-power lens sits so close that the slide can hit it, and the view is too small to find anything.','placehigh');st.slide=true;api.log('ok','Slide clipped onto the stage.');render()},
+ obj(o){if(o===st.obj)return;const up=o>st.obj;
+  if(st.slide&&!st.removed&&up){if(!focused())api.mistake('Switched up before focusing.','Objectives are made to stay roughly in focus when you switch. If it\'s blurry at '+st.obj+'×, you\'ll be lost at '+o+'×.','unfocused');
+   if(!centered())api.mistake('Switched up without centering the target.','A higher objective shows a smaller area. Your cell was off to the side, so it dropped out of view.','center')}
+  if(o===40&&st.oil&&!st.removed){st.lensOil40=true;api.mistake('Swung the 40× objective through oil.','The 40× isn\'t sealed for oil. Once the 100× is in oil, don\'t go back to 40×.','oil40')}
+  if(o===100&&!st.oil&&st.slide&&!st.removed)api.mistake('Used the 100× objective without oil.','Without oil the 100× image is dim and blurry. Add a drop first.','nooil');
+  if(o===100&&st.oil)st.lensOil=true,st.cleaned=false;
+  st.obj=o;api.log('info','Rotated to '+o+'×.');render()},
+ knob(kind,dir){if(!st.slide||st.removed){api.log('info','Put the slide on first.');return render()}
+  if(kind==='c'&&st.obj>=40){api.mistake('Used the coarse knob at '+(st.obj===100?'100×':'40×')+'.','At high power the lens nearly touches the slide. The coarse knob can crash into it. Use only the fine knob.','coarse')}
+  const step=kind==='c'?40:DOF[st.obj]*0.4;st.z+=dir*step;render()},
+ move(dx,dy){if(!st.slide||st.removed)return;const s=Rv()*0.25;st.sx+=dx*s;st.sy+=dy*s;render()},
+ oil(){if(!st.slide||st.removed){api.log('info','Put the slide on first.');return render()}if(st.oil)return api.log('info','There\'s already oil on the slide.'),render();st.oil=true;api.log('ok','One drop of immersion oil on the slide.');render()},
+ ans(v){if(st.ans)return;st.ans=v;if(v===st.task.type)api.log('ok','Correct, it\'s a '+TYPES[v].toLowerCase()+'.');else api.mistake('Misidentified the cell.','It\'s a '+TYPES[st.task.type].toLowerCase()+'. '+desc(st.task.type));render()},
+ remove(){if(st.removed)return;if(!st.slide)return;if(st.obj>=40)api.mistake('Removed the slide with the '+st.obj+'× objective in place.','Sliding the slide out under a high-power lens can scratch it. Rotate back to 4× first.','removehigh');st.removed=true;api.log('ok','Slide removed.');render()},
+ clean(){if(!st.lensOil){api.log('info','No oil on the lens to clean.');return render()}st.cleaned=true;api.log('ok','Wiped the 100× lens with lens paper.');render()},
+ next(){const s=st.stage;
+  if(s===0&&(!st.light||!st.slide)){api.log('info',!st.light?'Turn the light on first.':'Put the slide on first.');return render()}
+  if(s>=1&&s<=3){const need=[0,4,40,100][s];if(st.obj!==need||!focused()||!centered()||(s===3&&!st.oil)){api.log('info','Get the white blood cell centered and in focus at '+need+'×'+(s===3?' with oil':'')+' first.');return render()}}
+  if(s===4&&!st.ans){api.log('info','Pick the cell type first.');return render()}
+  st.stage++;render()},
+ finish(){if(!st.removed){api.log('info','Take the slide off first.');return render()}
+  if(st.lensOil&&!st.cleaned)api.mistake('Left oil on the 100× lens.','Dried oil ruins the lens for the next person. Wipe it with lens paper.');
+  if(st.light)api.mistake('Left the light on.','The lamp burns out and heats the scope. Turn it off when you\'re done.');
+  api.finish('');render()},
+};
+const desc=t=>({neutrophil:'Its nucleus has 3 to 5 connected lobes.',lymphocyte:'One round nucleus fills almost the whole cell.',monocyte:'It\'s large, with a kidney-shaped nucleus.',eosinophil:'Two lobes, with orange-red granules.'})[t];
+function render(light){
+ if(!st)return;const s=st.stage;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ draw();scope();
+ api.stat('<dl><dt>Objective</dt><dd>'+st.obj+'×</dd><dt>Focus</dt><dd>'+(!st.slide||st.removed?'no slide':focused()?'sharp':Math.abs(st.z-ZF[st.obj])<DOF[st.obj]*3?'close':'blurry')+'</dd><dt>Target</dt><dd>'+(!st.slide||st.removed?'—':centered()?'centered':dist()<Rv()?'in view, off-center':'out of view')+'</dd><dt>Oil</dt><dd>'+(st.oil?'on slide':'none')+(st.lensOil?(st.cleaned?', lens cleaned':', on 100× lens'):'')+'</dd></dl>');
+ api.task('Find the white blood cell on this blood smear, bring it up to 100× under oil and identify it.',hint(),[s,STAGES.length]);
+ if(!light)ctl();
+}
+function hint(){const s=st.stage,near=Math.abs(st.z-ZF[st.obj]),dir=st.z<ZF[st.obj]?'up':'down';
+ const fh=()=>near>DOF[st.obj]*2.5&&st.obj<40?'Coarse knob '+dir+'.':'Fine knob '+dir+'.';
+ const ch=()=>{const dx=st.tx-st.sx,dy=st.ty-st.sy;return 'Drag the view (or use the arrows) to bring the purple cell to the pointer tip'+(Math.abs(dx)>Math.abs(dy)?(dx>0?', it\'s to the right.':', it\'s to the left.'):(dy>0?', it\'s below.':', it\'s above.'))};
+ if(s===0){if(!st.light)return 'Turn on the light.';if(!st.slide)return st.obj!==4?'Rotate to 4× before putting the slide on.':'Put the slide on.';return 'Next: find it at 4×.'}
+ if(s>=1&&s<=3){const need=[0,4,40,100][s];
+  if(s===3&&!st.oil)return st.obj!==40?'Rotate to 40× first.':'Add a drop of oil.';
+  if(st.obj!==need){const nx=OBJ.find(o=>o>st.obj);if(!focused())return fh();if(!centered())return ch();return 'Rotate to '+nx+'×.'}
+  if(!focused())return fh();if(!centered())return ch();return 'Press Next.'}
+ if(s===4)return st.ans?'Next: clean up.':'Look at the nucleus shape. '+desc(st.task.type);
+ if(st.obj>=40&&!st.removed)return 'Rotate back to 4× before removing the slide.';if(!st.removed)return 'Remove the slide.';if(st.lensOil&&!st.cleaned)return 'Wipe the 100× lens.';if(st.light)return 'Turn off the light.';return 'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr,aria)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(aria?' aria-label="'+aria+'"':'')+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage;let k='<div class="row"><span class="k">Objective</span>'+OBJ.map(o=>B('o'+o,o+'×',false,'',st.obj===o)).join('')+'</div>'
+  +'<div class="row"><span class="k">Focus</span>'+B('cu','Coarse ▲',false,'',null,'Coarse focus up')+B('cd','Coarse ▼',false,'',null,'Coarse focus down')+B('fu','Fine ▲',false,'',null,'Fine focus up')+B('fd','Fine ▼',false,'',null,'Fine focus down')+'</div>'
+  +'<div class="row"><span class="k">Stage</span>'+B('ml','←',false,'',null,'Move left')+B('mu','↑',false,'',null,'Move up')+B('md','↓',false,'',null,'Move down')+B('mr','→',false,'',null,'Move right')+'<span class="note">or drag the view</span></div>';
+ if(s===0)k='<div class="row"><span class="k">Setup</span>'+B('light',st.light?'Light off':'Light on')+B('slide','Clip the slide on',st.slide)+'<label class="note" style="display:flex;align-items:center;gap:8px">Brightness <input id="br" type="range" min="10" max="100" value="'+st.bright+'" aria-label="Brightness"></label></div>'+k;
+ if(s===3)k+='<div class="row"><span class="k">Oil</span>'+B('oil','Add a drop of immersion oil',st.oil)+'</div>';
+ if(s===4)k='<p class="lbl" style="margin:4px 0 -4px">What kind of white blood cell is this?</p><div class="row">'+Object.keys(TYPES).map(t=>'<button class="b" data-q="'+t+'" aria-pressed="'+(st.ans===t)+'"'+(st.ans||ov?' disabled':'')+'>'+TYPES[t]+'</button>').join('')+'</div>'+k;
+ if(s===5)k='<div class="row"><span class="k">Objective</span>'+OBJ.map(o=>B('o'+o,o+'×',false,'',st.obj===o)).join('')+'</div><div class="row"><span class="k">Clean up</span>'+B('remove','Remove the slide',st.removed)+B('clean','Wipe the 100× lens',st.cleaned||!st.lensOil)+B('light',st.light?'Light off':'Light on')+'</div><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+ else k+='<div class="row"><span class="k"></span>'+B('next',['Next: find it at 4×','Next: go up to 40×','Next: 100× with oil','Next: identify it','Next: clean up'][s],false,'pri')+'</div>';
+ $('xctl').innerHTML=k;
+ const map={light:A.light,slide:A.slide,cu:()=>A.knob('c',1),cd:()=>A.knob('c',-1),fu:()=>A.knob('f',1),fd:()=>A.knob('f',-1),ml:()=>A.move(-1,0),mr:()=>A.move(1,0),mu:()=>A.move(0,-1),md:()=>A.move(0,1),oil:A.oil,next:A.next,remove:A.remove,clean:A.clean,fin:A.finish};
+ OBJ.forEach(o=>map['o'+o]=()=>A.obj(o));
+ $('xctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('xctl').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>A.ans(b.dataset.q));
+ if($('br'))$('br').oninput=e=>{st.bright=+e.target.value;draw()};
+}
+BB.module({id:'microscopy',num:9,title:'Microscopy',blurb:'Use a light microscope on a blood smear: start low, focus safely, center as you go up, add oil for 100× and identify a white blood cell.',
+ learnTitle:'How to use a compound microscope',intro:'Six steps, from turning on the light to leaving the scope clean.',
+ controls:'drag the eyepiece view (or use the arrows) to move the slide. Coarse and fine buttons move the stage up and down to focus. The small black pointer marks the center of the view. Put the purple white blood cell at its tip before you switch up.',
+ startMsg:'Start by turning on the light.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

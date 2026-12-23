@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge</title>
+<meta name="claude:search" content="Bench Bridge: a lab skills training app with interactive simulation modules for micropipetting, serial dilutions, making solutions, sterile technique, centrifuge balancing, gel electrophoresis, PCR setup, DNA extraction, microscopy, cell culture: feeding, splitting and counting cells, and the protein workflow: protein extraction, BCA protein assay, SDS-PAGE and western blot. Each module has an animated lesson to check off, a practice mode with hints and a scored assessment. A virtual lab course home screen with module cards and progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a2b);--ink:light-dark(#21242c,#eef1f6);--mute:light-dark(#5f6368,#a9b2c3);--band:light-dark(#0b2149,#0b1838);--pri:light-dark(#1865f2,#5a93ff);--panel:light-dark(#f7f8fa,#18223a);--line:light-dark(#dadce0,#2f3a52);--acc:light-dark(#1865f2,#5a93ff);--ok:light-dark(#00a60e,#4ccf5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif}
+h1,h2,h3{font-family:Lato,system-ui,sans-serif;line-height:1.05;margin:0}
+[hidden]{display:none!important}
+nav{background:var(--band);color:#fff;display:flex;align-items:center;gap:16px;padding:8px max(3vw,12px);flex:none}
+nav .brand{display:flex;align-items:center;gap:8px;font:700 18px Lato,system-ui,sans-serif;color:#fff;text-decoration:none;flex:none;min-height:44px}
+nav .back{flex:none;color:var(--band);background:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:0 14px;min-height:40px;display:flex;align-items:center;gap:6px;border-radius:10px}
+
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#home{flex:1;overflow:auto}
+#modw{flex:1;position:relative;display:flex}
+#modw[hidden]{display:none!important}
+iframe{flex:1;border:0;width:100%;display:block;background:var(--bg);color-scheme:normal;transition:opacity .15s}
+iframe.ld{opacity:0}
+#ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:600;pointer-events:none;opacity:0;transition:opacity .2s .25s}
+#modw.loading #ld{opacity:1}
+@media(prefers-reduced-motion:reduce){iframe,#ld{transition:none}}
+.hero{background:var(--band);color:#fff;padding:clamp(20px,3vw,40px) max(5vw,16px) clamp(24px,4vw,48px)}
+.hero .w,.mods .w{max-width:1240px;margin:0 auto}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:center}@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.hero svg{width:100%;height:auto;max-height:240px}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:16ch}
+.hero p{max-width:58ch;color:#dfe6ff;font-size:17px;margin:14px 0 0}
+.hero .sum{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px}
+.hero .sum b{display:block;font:700 34px Lato,system-ui,sans-serif;color:#fff}
+.hero .sum span{color:#dfe6ff;font-size:14px}
+.mods{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.mods h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}.grp{margin-bottom:32px}.grp>h3{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:0 0 12px;font-weight:900}.grp>h3 span{color:var(--ink);text-transform:none;letter-spacing:0;font-weight:400;margin-left:10px;font-size:15px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--panel);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.card:hover{border-color:var(--band)}
+.card svg{width:100%;height:120px;background:light-dark(#e6ecf7,#1b2438);border-radius:12px}
+.card .n{font:700 14px Lato,sans-serif;color:var(--acc)}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .st{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.card .st span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.card .st span.ok{color:var(--ok)}
+.soon{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.soon span{padding:10px 16px;border-radius:12px;border:1.5px dashed var(--line);color:var(--mute);font-weight:500}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+nav{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .brand{color:var(--pri);font-weight:900}
+nav .brand svg path{stroke:var(--pri)}
+nav .back{background:var(--bg);color:var(--pri);border:1px solid var(--line);border-radius:4px;font-weight:700}
+nav .back:hover{border-color:var(--pri)}
+h1,h2,h3{font-weight:700;line-height:1.15}
+.hero h1{font-weight:900}
+.hero p,.hero .sum span{color:#c6d1e6}
+.hero .sum b{font-weight:900}
+.mods h2{font-weight:900}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;transition:box-shadow .15s,border-color .15s}
+.card:hover{border-color:var(--line);box-shadow:0 8px 24px light-dark(rgba(33,36,44,.12),rgba(0,0,0,.4))}
+.card svg{border-radius:4px;background:light-dark(#eef3fd,#1b2742)}
+.card .n{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.card h3{font-size:20px;color:var(--pri)}
+.card .st span{border-radius:4px;background:var(--panel);font-weight:700}
+.card .st span.ok{color:var(--ok)}
+.card .bar{height:6px;border-radius:3px;background:var(--panel);overflow:hidden}.card .bar i{display:block;height:100%;background:var(--ok)}
+.soon span{border-radius:4px;border:1px dashed var(--line);font-weight:700}
+.grp{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:28px;background:var(--bg)}
+.grp>h3{margin:0;padding:14px 18px;border-bottom:1.5px solid var(--line);border-top:6px solid var(--gc);background:var(--panel);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;color:var(--ink);text-transform:none;letter-spacing:0;font-size:19px}
+.grp>h3 b{color:var(--gc);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:900}
+.grp>h3 span{margin-left:0;color:var(--mute)}
+.grp .cards{padding:16px}
+.cards .card{border:1.5px solid light-dark(#c3c7cf,#3a4560)}
+.cards a.card:hover{border-color:var(--gc)}
+.cards a.card h3{color:var(--ink)}
+.cards a.card:hover h3{color:var(--pri)}
+.card.locked{cursor:not-allowed;background:var(--panel);border-style:dashed}
+.card.locked>svg,.card.locked h3,.card.locked p,.card.locked .n{opacity:.45;filter:grayscale(1)}
+.card .lock svg{width:16px;height:18px;flex:none;background:none;border-radius:0}
+.lock{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--mute);padding-top:8px}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.demo{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-weight:700;order:2}
+.demo input{width:18px;height:18px;accent-color:var(--pri)}
+</style>
+</head>
+<body>
+<nav aria-label="Bench Bridge">
+ <a class="brand" href="#home"><svg width="30" height="20" viewBox="0 0 34 22" aria-hidden="true"><path d="M2 20h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M5 20V14q12-14 24 0v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M11 9v11M17 7v13M23 9v11" stroke="#fff" stroke-width="2"/></svg>Bench Bridge</a>
+ <a class="back" id="back" href="#home" hidden><span aria-hidden="true">←</span> All modules</a>
+</nav>
+<div id="home">
+ <section class="hero"><div class="w"><div>
+  <h1>Learn the bench before you're on it</h1>
+  <p>Hands-on simulations of the jobs new lab members get first. Each one teaches the steps, lets you practice with hints, then scores you with no hints at all.</p>
+  <div class="sum" id="sum"></div>
+ </div>
+ <svg viewBox="0 0 520 340" aria-hidden="true">
+  <rect x="0" y="270" width="520" height="70" rx="0" fill="#16336f"/><rect x="0" y="262" width="520" height="10" fill="#1865f2"/>
+  <circle cx="400" cy="150" r="96" fill="#d6dbe3" stroke="#8a93a0" stroke-width="4"/><circle cx="400" cy="150" r="16" fill="#8a93a0"/>
+  <g id="hr"></g>
+  <ellipse cx="150" cy="250" rx="92" ry="22" fill="#efd9a3" stroke="#c4ab6c" stroke-width="3"/><path d="M96 246l20 6-18 4 20 6M150 238l18 8-16 6" fill="none" stroke="#a8823a" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(250 40)"><rect x="-22" y="0" width="44" height="120" rx="14" fill="#eef0f4" stroke="#7b8491" stroke-width="3"/><rect x="-9" y="-22" width="18" height="24" rx="4" fill="#8a93a0"/><rect x="-16" y="-34" width="32" height="14" rx="6" fill="#ff5a36"/><rect x="-12" y="26" width="24" height="50" rx="4" fill="#0d1b2a"/><path d="M-9 120h18l4 70h-26z" fill="#c4cad3" stroke="#8a93a0" stroke-width="2"/><path d="M-3 190h6l6 44h-18z" fill="rgba(255,255,255,.75)" stroke="#8e99aa" stroke-width="2"/><path d="M-3 234h6l3 -18h-12z" fill="#2f6fe4"/></g>
+  <g id="ht"></g>
+ </svg>
+ </div></section>
+ <section class="mods"><div class="w">
+  <h2>Modules</h2>
+  <div id="cards"></div>
+  <h2 style="margin-top:36px">Coming next</h2>
+  <div class="soon"><span>qPCR</span><span>ELISA</span><span>Immunofluorescence</span><span>Lab notebook</span></div>
+ </div></section>
+ <footer><label class="demo"><input type="checkbox" id="demo"> Demo mode: unlock all modules</label> Bench Bridge prototype. Scores are practice scores, not an accredited certificate.</footer>
+</div>
+<div id="modw" hidden><div id="ld">Loading…</div><iframe id="mod" title="Bench Bridge module"></iframe></div>
+<script>
+{
+const MODS=[
+ {id:'pipetting',n:'Micropipetting',d:'Set volumes, change tips, and use the 1st and 2nd stops to move exact amounts.',steps:9,lk:'bb-learned',
+  art:'<rect x="0" y="100" width="300" height="20" fill="#c9d0da"/><path d="M128 20h44v62h-44z" fill="#eef0f4" stroke="#7b8491" stroke-width="2"/><rect x="142" y="8" width="16" height="14" rx="5" fill="#ff5a36"/><path d="M142 82h16l-6 18h-4z" fill="#c4cad3"/><rect x="190" y="70" width="22" height="30" rx="3" fill="#bcd0ff" stroke="#8e99aa"/><rect x="90" y="64" width="22" height="36" rx="3" fill="#2f6fe4" opacity=".8"/>'},
+ {id:'dilution',n:'Serial dilutions',d:'Plan the math, then make a series where every tube is one step weaker than the last.',steps:8,
+  art:'<rect x="0" y="100" width="300" height="20" fill="#c9d0da"/>'+[0,1,2,3,4].map(i=>'<path d="M'+(70+i*36)+' 46h22v38l-8 16h-6l-8-16z" fill="rgb('+[47,111,228].map(c=>Math.round(255-(255-c)*Math.pow(.45,i))).join(',')+')" stroke="#8e99aa" stroke-width="1.5"/>').join('')},
+ {id:'solutions',n:'Making solutions',d:'Calculate grams, weigh with a tared boat, set the pH and bring it up to the line.',steps:8,
+  art:'<rect x="0" y="100" width="300" height="20" fill="#c9d0da"/><rect x="60" y="72" width="80" height="28" rx="6" fill="#d6dbe3" stroke="#8a93a0"/><rect x="80" y="78" width="40" height="14" rx="2" fill="#0d1b2a"/><text x="100" y="89" text-anchor="middle" font-size="10" font-weight="700" fill="#e8f0ff" font-family="monospace">12.11</text><path d="M170 34v62h20v-62" fill="#d8e6fb" stroke="#8e99aa" stroke-width="2"/><path d="M210 54v40q0 6 6 6h28q6 0 6-6v-40" fill="#d8e6fb" stroke="#8e99aa" stroke-width="2"/>'},
+ {id:'centrifuge',n:'Centrifuge balancing',d:'Close caps, balance the rotor by mass, read × g versus rpm, and wait for a full stop.',steps:6,
+  art:'<circle cx="150" cy="60" r="50" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><circle cx="150" cy="60" r="9" fill="#8a93a0"/>'+Array.from({length:12},(_,i)=>{const a=(-90+i*30)*Math.PI/180;return '<circle cx="'+(150+Math.cos(a)*36).toFixed(1)+'" cy="'+(60+Math.sin(a)*36).toFixed(1)+'" r="7" fill="'+([0,4,8].includes(i)?'#ff8a5c':[3,9].includes(i)?'#9dc0ff':'#9aa3b1')+'"/>'}).join('')},
+ {id:'sterile',n:'Sterile technique',d:'Flame the loop, open tubes and plates the right way, and streak for single colonies.',steps:8,
+  art:'<circle cx="110" cy="62" r="46" fill="#efd9a3" stroke="#c4ab6c" stroke-width="2"/><path d="M84 40l14 8-12 6 14 8M124 40l10 14-14 4 12 12" fill="none" stroke="#a8823a" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="88" r="3" fill="#f6f1de"/><circle cx="110" cy="96" r="3" fill="#f6f1de"/><rect x="204" y="92" width="30" height="10" rx="3" fill="#7b8491"/><rect x="214" y="58" width="10" height="34" fill="#a7afba"/><path d="M219 58q-10-16 0-38q10 22 0 38z" fill="#4d7cff"/>'},
+ {id:'gel',n:'Gel electrophoresis',d:'Pour an agarose gel, load next to a ladder, run toward red and read your band sizes.',steps:8,
+  art:'<rect x="70" y="10" width="160" height="100" rx="8" fill="#141a26"/>'+[24,36,46,56,70,88].map(y=>'<path d="M86 '+y+'h26" stroke="#ffb36b" stroke-width="3"/>').join('')+'<path d="M124 46h26M162 70h26M200 36h20" stroke="#ffd9a8" stroke-width="4"/>'},
+ {id:'pcr',n:'PCR setup',d:'Plan a master mix, keep the polymerase cold, run a no-template control and program the cycler.',steps:8,
+  art:'<rect x="0" y="100" width="300" height="20" fill="#c9d0da"/><rect x="40" y="70" width="110" height="30" rx="6" fill="#dff1ff" stroke="#9cc6ea"/>'+['#9dc0ff','#ffd166','#7bd389','#ff5a36'].map((c,i)=>'<path d="M'+(56+i*26)+' 50h14v30l-4 10h-6l-4-10z" fill="#eef3ff" stroke="#8e99aa"/><rect x="'+(55+i*26)+'" y="44" width="16" height="7" rx="2" fill="'+c+'"/>').join('')+'<rect x="180" y="40" width="90" height="60" rx="8" fill="#d6dbe3" stroke="#8a93a0"/><rect x="192" y="50" width="66" height="22" rx="3" fill="#0d1b2a"/><text x="225" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#e8f0ff" font-family="monospace">72 °C</text>'},
+ {id:'miniprep',n:'DNA extraction (miniprep)',d:'Pull plasmid DNA out of bacteria with a spin column, then check yield and purity.',steps:8,
+  art:'<rect x="0" y="100" width="300" height="20" fill="#c9d0da"/><path d="M80 30h30v50l-10 20h-10l-10-20z" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/><path d="M83 52h24v28l-8 17h-8l-8-17z" fill="#c8d8ff"/><path d="M140 34h40l-6 40h-28z" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/><rect x="148" y="64" width="24" height="6" fill="#f3e9c6"/><path d="M136 72h48v20l-8 8h-32l-8-8z" fill="none" stroke="#8e99aa" stroke-width="2"/><rect x="200" y="50" width="70" height="50" rx="6" fill="#d6dbe3" stroke="#8a93a0"/><rect x="208" y="58" width="54" height="20" rx="3" fill="#0d1b2a"/><text x="235" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="#e8f0ff" font-family="monospace">1.88</text>'},
+ {id:'microscopy',n:'Microscopy',d:'Start low, focus safely, center as you go up, add oil for 100× and identify a white blood cell.',steps:6,
+  art:'<circle cx="110" cy="60" r="48" fill="#f3e6e8" stroke="#30343c" stroke-width="6"/>'+[[84,38],[124,34],[140,64],[96,90],[128,92],[78,66]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#e19aa6"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#efc3ca"/>').join('')+'<circle cx="110" cy="62" r="13" fill="#e9e2f2"/><circle cx="104" cy="58" r="5" fill="#5b2f91"/><circle cx="115" cy="57" r="5" fill="#5b2f91"/><circle cx="111" cy="68" r="5" fill="#5b2f91"/><path d="M220 100h50M250 100V30q0-12-12-12h-14" fill="none" stroke="#6b7480" stroke-width="10" stroke-linecap="round"/><rect x="206" y="40" width="16" height="26" fill="#a7afba"/><rect x="200" y="74" width="50" height="5" fill="#5d6570"/>'},
+ {id:'feeding',n:'Feeding cells',d:'Set up the biosafety cabinet, check a flask for contamination and swap in fresh media.',steps:6,
+  art:'<rect x="40" y="10" width="220" height="100" rx="8" fill="#e9edf3" stroke="#8a93a0" stroke-width="2"/><rect x="40" y="10" width="220" height="16" rx="8" fill="#8a93a0"/><path d="M70 70l90-28 20 12v34l-90 28-20-10z" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/><path d="M72 96l90-28 18 10v10l-90 28-18-10z" fill="#ef8f9a"/><path d="M180 52l12-4 3 9-12 4z" fill="#2f6fe4"/><path d="M210 40h26v60h-26z" fill="#fff" stroke="#8e99aa"/><path d="M211 56h24v43h-24z" fill="#f29a8c"/>'},
+ {id:'splitting',n:'Splitting cells',d:'Judge confluence, trypsinize, neutralize, do the split math and label the next passage.',steps:7,
+  art:'<circle cx="100" cy="60" r="46" fill="#eef1f5" stroke="#30343c" stroke-width="5"/>'+[[78,40,30],[110,38,120],[124,70,60],[90,80,150],[70,62,10]].map(([x,y,a])=>'<ellipse cx="'+x+'" cy="'+y+'" rx="14" ry="5" transform="rotate('+a+' '+x+' '+y+')" fill="#c7cbd4" stroke="#9aa1ad"/>').join('')+'<circle cx="104" cy="56" r="6" fill="#e9ecf2" stroke="#7e8796"/><circle cx="96" cy="98" r="6" fill="#e9ecf2" stroke="#7e8796"/><text x="210" y="56" text-anchor="middle" font-size="22" font-weight="700" fill="#1240e0" font-family="sans-serif">1:4</text><text x="210" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#4d5768" font-family="sans-serif">P12 → P13</text>'},
+ {id:'counting',n:'Counting cells',d:'Trypan blue, a hemocytometer and the edge rule, then concentration, viability and seeding volume.',steps:6,
+  art:'<rect x="90" y="8" width="120" height="104" fill="#f6f7fa"/><path d="M100 14h100v100H100z" fill="none" stroke="#4d5768" stroke-width="2.5"/><path d="M125 14v100M150 14v100M175 14v100M100 39h100M100 64h100M100 89h100" stroke="#b6bfcc"/>'+[[112,30],[140,50],[168,28],[186,74],[120,96],[158,92],[132,74]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="#7e8796" stroke-width="1.5"/>').join('')+'<circle cx="182" cy="44" r="6" fill="#3b5bdb"/><circle cx="110" cy="66" r="6" fill="#3b5bdb"/>'},
+ {id:'lysate',n:'Protein extraction',d:'Wash, lyse on ice with inhibitors, sonicate and spin to get a clean protein lysate.',steps:6,
+  art:'<rect x="0" y="100" width="300" height="20" fill="#c9d0da"/><path d="M40 84q0-14 50-14t50 14v16H40z" fill="#e9f3ff" stroke="#8e99aa" stroke-width="2"/><ellipse cx="90" cy="84" rx="50" ry="8" fill="#f2b8c0"/><rect x="160" y="70" width="120" height="30" rx="8" fill="#dff1ff" stroke="#9cc6ea"/><path d="M196 30h22v44l-7 14h-8l-7-14z" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/><path d="M198 56h18v18l-6 12h-6l-6-12z" fill="#c9b8f2"/><circle cx="207" cy="84" r="3" fill="#a7afba"/>'},
+ {id:'bca',n:'BCA protein assay',d:'Run standards and samples in duplicate, fit a standard curve and work out loading volumes.',steps:5,
+  art:'<rect x="40" y="14" width="150" height="92" rx="8" fill="#eef1f5" stroke="#8a93a0" stroke-width="2"/>'+Array.from({length:24},(_,i)=>{const r=i/8|0,c=i%8;return '<circle cx="'+(58+c*17)+'" cy="'+(34+r*26)+'" r="7" fill="'+(r<2?'rgb('+Math.round(190-c*14)+','+Math.round(220-c*22)+','+Math.round(180+c*4)+')':'#fff')+'" stroke="#9aa1ad"/>'}).join('')+'<path d="M214 100V20M214 100h70" stroke="#6b7480" stroke-width="2"/><path d="M218 94L280 30" stroke="#ff5a36" stroke-width="2.5"/>'+[[226,86],[240,72],[254,58],[270,42]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#1240e0"/>').join('')},
+ {id:'sdspage',n:'SDS-PAGE gel',d:'Cast a polyacrylamide gel, denature samples, load beside a prestained ladder and run it.',steps:8,
+  art:'<rect x="90" y="6" width="120" height="108" rx="4" fill="#eef3fb" stroke="#8e99aa" stroke-width="2"/><rect x="94" y="10" width="112" height="22" fill="#e4efdc"/><rect x="94" y="32" width="112" height="78" fill="#d7e5f7"/>'+[0,1,2,3,4].map(i=>'<rect x="'+(100+i*21)+'" y="12" width="15" height="10" fill="#c6d3e6"/>').join('')+[40,50,60,70,82,94].map((y,i)=>'<rect x="101" y="'+y+'" width="13" height="3" fill="'+(i===3?'#e03131':i===5?'#2f9e44':'#3b5bdb')+'"/>').join('')+'<rect x="122" y="104" width="76" height="3" fill="#3b5bdb" opacity=".8"/>'},
+ {id:'western',n:'Western blot',d:'Transfer to a membrane, block, probe with matched antibodies and normalize to a loading control.',steps:8,
+  art:'<rect x="70" y="10" width="160" height="100" rx="4" fill="#f1f2ef" stroke="#8a93a0" stroke-width="2"/>'+[0,1,2,3].map(i=>'<rect x="'+(86+i*36)+'" y="38" width="28" height="'+[5,6,9,10][i]+'" rx="3" fill="#20242b" opacity="'+[.45,.55,.85,.95][i]+'"/><rect x="'+(86+i*36)+'" y="78" width="28" height="6" rx="3" fill="#20242b" opacity=".75"/>').join('')},
+];
+document.getElementById('hr').innerHTML=Array.from({length:12},(_,i)=>{const a=(-90+i*30)*Math.PI/180;return '<circle cx="'+(400+Math.cos(a)*66).toFixed(1)+'" cy="'+(150+Math.sin(a)*66).toFixed(1)+'" r="13" fill="'+([0,4,8].includes(i)?'#ff8a5c':[2,6,10].includes(i)?'#9dc0ff':'#6b7480')+'"/>'}).join('');
+document.getElementById('ht').innerHTML=[0,1,2,3].map(i=>'<path d="M'+(318+i*44)+' 200h28v44l-10 20h-8l-10-20z" fill="rgb('+[47,111,228].map(c=>Math.round(255-(255-c)*Math.pow(.45,i))).join(',')+')" stroke="#8e99aa" stroke-width="2"/>').join('');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const $=i=>document.getElementById(i);
+function stats(m){const L=Math.min(m.steps,+(get(m.lk||'bb-learned-'+m.id)||0)),a=get('bb-best-'+m.id+'-assessment'),p=get('bb-best-'+m.id+'-practice');return {L,a:a==null?null:+a,p:p==null?null:+p}}
+function home(){
+ let passed=0,learned=0;
+ const GR=[['Bench basics','The moves every lab uses daily','#1865f2'],['Bacteria and DNA','Clean technique and working with plasmids','#0a8a3a'],['Cell culture','Keeping mammalian cells alive and counted','#c2185b'],['Western blotting','Extract, measure, separate and detect a protein','#7b3fe4']];
+ $('cards').innerHTML=GR.map((g,gi)=>'<section class="grp" style="--gc:'+g[2]+'"><h3><b>Unit '+(gi+1)+'</b>'+g[0]+'<span>'+g[1]+'</span></h3><div class="cards">'+MODS.slice(gi*4,gi*4+4).map((m,k)=>{const i=gi*4+k;const s=stats(m);if(s.a!=null&&s.a>=80)passed++;if(s.L>=m.steps)learned++;
+  if(!isOpen(i))return '<div class="card locked" aria-disabled="true"><svg viewBox="0 0 300 120" aria-hidden="true">'+m.art+'</svg><span class="n">Module '+(i+1)+'</span><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="lock"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="2" fill="currentColor"/><path d="M4 8V5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pass the Module '+i+' assessment to unlock</div></div>';
+  return '<a class="card" href="#'+m.id+'"><svg viewBox="0 0 300 120" aria-hidden="true">'+m.art+'</svg><span class="n">Module '+(i+1)+'</span><h3>'+m.n+'</h3><p>'+m.d+'</p><div class="bar" title="Progress"><i style="width:'+Math.round(s.L/m.steps*50+(s.a!=null&&s.a>=80?50:0))+'%"></i></div><div class="st"><span class="'+(s.L>=m.steps?'ok':'')+'">Learn '+s.L+'/'+m.steps+'</span>'+(s.p!=null?'<span>Best practice '+s.p+'</span>':'')+(s.a!=null?'<span class="'+(s.a>=80?'ok':'')+'">Assessment '+s.a+(s.a>=80?', passed':'')+'</span>':'<span>No assessment yet</span>')+'</div></a>'}).join('')+'</div></section>').join('');
+ $('sum').innerHTML='<div><b>'+MODS.length+'</b><span>modules</span></div><div><b>'+learned+'</b><span>lessons finished</span></div><div><b>'+passed+'</b><span>assessments passed</span></div>'}
+const passedM=m=>{const a=get('bb-best-'+m.id+'-assessment');return a!=null&&+a>=80};
+const demo=()=>get('bb-unlock-all')==='1';
+function isOpen(i){return demo()||i===0||passedM(MODS[i-1])}
+function route(){let id=location.hash.slice(1),m=MODS.find(x=>x.id===id);
+ if(m&&!isOpen(MODS.indexOf(m))){history.replaceState(null,'',location.pathname);id='';m=null}
+ $('back').hidden=!m;
+ if(m){
+  const f=$('mod'),w=$('modw');if(f.dataset.id!==id){f.dataset.id=id;
+   // keep the frame invisible until the module has drawn, so there's no blank or white flash
+   f.classList.add('ld');w.classList.add('loading');
+   f.onload=()=>setTimeout(()=>{f.classList.remove('ld');w.classList.remove('loading')},80);
+   f.src=id+'.html'}
+  w.hidden=false;$('home').hidden=true}
+ else{$('modw').hidden=true;$('home').hidden=false;home()}}
+addEventListener('hashchange',route);
+$('demo').checked=demo();$('demo').onchange=e=>{try{localStorage.setItem('bb-unlock-all',e.target.checked?'1':'0')}catch(_){}home()};
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge BCA protein assay</title>
+<meta name="claude:search" content="Bench Bridge BCA protein assay module: work out the working reagent (50:1 reagent A to B), load BSA standards and lysates in duplicate on a 96-well plate following a plate map with fresh tips, add working reagent, incubate at 37 °C for 30 minutes, read at 562 nm, fit a standard curve, calculate concentrations, dilute samples above the top standard and work out loading volumes for a western blot. Practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+#bsv .w{cursor:pointer}
+table.mm{border-collapse:collapse;font-size:14px}
+table.mm th,table.mm td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line)}
+table.mm td.n,table.mm th.n{text-align:right;font-variant-numeric:tabular-nums}
+@keyframes b1{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes b2{0%,20%{fill:#cfe6c9}80%,100%{fill:#7b3fa0}}
+@keyframes b3{0%,20%{transform:translateY(-26px)}50%,100%{transform:translateY(0)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const plate=(f)=>'<rect x="14" y="24" width="132" height="90" rx="8" fill="#f3f4f6" stroke="#8a93a0" stroke-width="2"/>'+Array.from({length:24},(_,i)=>{const c=i%6,r=Math.floor(i/6);return '<circle cx="'+(32+c*19)+'" cy="'+(44+r*20)+'" r="7" fill="'+(f?f(c,r):'#fff')+'" stroke="#b6bfcc"/>'}).join('');
+const STEPS=[
+ {h:'Work out the working reagent',p:'BCA working reagent is reagent A and reagent B mixed 50:1. Each well gets 200 µL. Count your wells (every standard and sample in duplicate), multiply by 0.2 mL, then B is that total ÷ 51.',x:['Don\'t make the wrong amount of working reagent','Don\'t use the wrong amount of reagent B'],
+  art:'<text x="80" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1240e0">wells × 0.2 mL</text><text x="80" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#1240e0">B = total ÷ 51</text><path class="a" d="M60 92h40v20H60z" fill="#cfe6c9" stroke="#8e99aa" style="animation-name:b1"/>'},
+ {h:'Standards and samples in duplicate',p:'Follow the plate map: BSA standards from 0 to 2,000 µg/mL, then your lysates, each in two wells. Use a fresh tip for every standard and sample.',x:['Don\'t load into a well that doesn\'t match the plate map','Don\'t reuse a tip between standards or samples'],
+  art:plate((c,r)=>r<2?['#fff','#f1ecf8','#e4d8f2','#cdb8e6','#b598d8','#9a75c6'][c]:'#fff')+'<g class="a" style="animation-name:b3"><path d="M106 4h8l3 26h-14z" fill="#eef0f4" stroke="#8a93a0"/></g>'},
+ {h:'Develop at 37 °C, read at 562 nm',p:'Add 200 µL working reagent to every well, mix on a plate shaker, cover and incubate at 37 °C for 30 minutes. The reagent goes from green to purple as it reacts with protein. Cool to room temperature, then read absorbance at 562 nm.',x:['Don\'t shorten the 37 °C, 30 minute incubation','Don\'t read at the wrong wavelength'],
+  art:plate((c,r)=>'#cfe6c9').replace(/fill="#cfe6c9"/g,'fill="#cfe6c9" class="a" style="animation-name:b2"')},
+ {h:'Fit the curve, stay inside it',p:'Plot the standards\' absorbance against concentration and fit a line. Find each sample on that line. A sample that reads above the top standard is outside the curve, so dilute it 1:2 and read again, then multiply by 2.',x:['Don\'t calculate a sample\'s concentration wrong','Don\'t report a reading that\'s above the top standard'],
+  art:'<path d="M24 110h120M24 110V14" stroke="#8a93a0" stroke-width="2"/>'+[[30,104],[44,94],[58,85],[80,68],[102,52],[124,36]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#1240e0"/>').join('')+'<path d="M26 106L132 28" stroke="#ff5a36" stroke-width="2"/><circle class="a" cx="140" cy="18" r="5" fill="#ff5a36" style="animation-name:b1"/>'},
+ {h:'Work out how much to load',p:'For a western blot you load the same mass of protein in every lane. Volume (µL) = protein wanted (µg) ÷ concentration (µg/µL). Divide µg/mL by 1,000 to get µg/µL.',x:['Don\'t calculate the loading volume wrong'],
+  art:'<text x="80" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#1240e0">20 µg ÷ 1.6 µg/µL</text><text class="a" x="80" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#ff5a36" style="animation-name:b1">= 12.5 µL</text>'},
+];
+const WHY=[["Right reagent amount","Too little and you run out halfway down the plate. The 50:1 ratio is what makes the color reaction work."],
+["Duplicates and a plate map","Duplicates catch pipetting slips. A map means the plate reader's numbers can be matched to the right sample later."],
+["Time, temperature and wavelength","The color keeps developing until it's done. Reading early or warm gives numbers that don't match the standards. The purple product absorbs most at 562 nm."],
+["Stay on the curve","The standards are the only part of the line you've actually measured. Above the top standard the line bends, so the math gives the wrong answer."],
+["Equal loading","Every lane needs the same protein mass, or differences on the blot just reflect how much you loaded."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const STD=[0,125,250,500,750,1000,1500,2000];
+const STAGES=['Plan','Load plate','Develop','Calculate','Loading volume'];
+const RW='ABCDEFGH';
+let api,st;
+const absOf=(c,k)=>0.095+0.00062*c*(1-c/9000)+((k*37)%11-5)/2000;
+function mkTask(p){if(p)return {names:['Control','Treated'],conc:[1240,860],ug:20};const n=R([2,3]),names=['Control','Treated','Knockdown'].slice(0,n);const conc=names.map(()=>Math.round(350+Math.random()*1500));if(Math.random()<.6)conc[Math.floor(Math.random()*n)]=Math.round(2300+Math.random()*1400);return {names,conc,ug:R([15,20,25,30])}}
+const wells=()=>(STD.length+st.task.names.length)*2;
+function mount(root,A){
+ api=A;st=A.st;window.__st=()=>st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,wr:'',b:'',planOk:null,sel:null,tip:null,loaded:{},wrAdded:false,shake:false,incub:null,cool:false,wl:null,read:false,fit:false,dil:{},cin:{},cok:{},vin:{},vok:{}});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="bsv" viewBox="0 0 880 340" role="img" aria-label="96-well plate and standard curve"></svg><div class="ctl" id="bctl"></div>';
+ $('bsv').addEventListener('pointerdown',e=>{const w=e.target.closest('[data-w]');if(!w||api.over||st.stage!==1)return;e.preventDefault();if(document.activeElement)document.activeElement.blur();load(w.dataset.w)});
+ render();
+}
+const items=()=>[...STD.map((c,i)=>({id:'S'+(i+1),lab:c+' µg/mL',row:0,col:i})),...st.task.names.map((n,i)=>({id:'U'+(i+1),lab:n,row:2,col:i}))];
+const wellOf=id=>{const it=items().find(x=>x.id===id);return RW[it.row]+(it.col+1)};
+function load(w){if(!st.sel)return api.log('info','Pick a standard or sample first.'),render();if(!st.tip)return api.log('info','Put a fresh tip on first.'),render();
+ const r=RW.indexOf(w[0]),c=+w.slice(1)-1,top=r%2===0?r:r-1,key=RW[top]+(c+1);
+ if(Object.values(st.loaded).includes(key))return api.log('info','Those wells are already loaded.'),render();
+ if(st.loaded[st.sel])return api.log('info','That one is already loaded.'),render();
+ if(st.tip.id&&st.tip.id!==st.sel)api.mistake('Reused a tip between standards or samples.','Carry-over changes the protein amount in the next wells. Fresh tip every time.','tip');
+ st.tip.id=st.sel;if(key!==wellOf(st.sel))api.mistake('Loaded a well that doesn\'t match the plate map.',it(st.sel).lab+' belongs in '+wellOf(st.sel)+' and '+RW[RW.indexOf(wellOf(st.sel)[0])+1]+wellOf(st.sel).slice(1)+'. Off-map wells get matched to the wrong sample.','map');
+ st.loaded[st.sel]=key;api.log('ok','10 µL of '+it(st.sel).lab+' into '+key+' and '+RW[top+1]+(c+1)+'.');st.sel=null;render()}
+const it=id=>items().find(x=>x.id===id);
+// readings, using the wells each item actually went into (duplicates averaged)
+function reading(id){const x=it(id);let c=x.id[0]==='S'?STD[x.col]:st.task.conc[x.col]/(st.dil[x.id]?2:1);const k=x.row*12+x.col+(st.dil[x.id]?5:0);let a=absOf(c,k);if(st.incub==='short')a=0.095+(a-0.095)*0.35;if(st.wl&&st.wl!==562)a=0.05+(a-0.05)*0.12;return Math.round(a*1000)/1000}
+function fitLine(){const xs=STD,ys=STD.map((c,i)=>reading('S'+(i+1)));const n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});const m=sxy/sxx,b=my-m*mx;return {m:+m.toPrecision(4),b:Math.round(b*1000)/1000}}
+const topA=()=>reading('S8');
+const trueC=id=>{const f=fitLine(),a=reading(id);return (a-f.b)/f.m*(st.dil[id]?2:1)};
+const A={
+ plan(){if(st.planOk!=null)return;const wr=+$('wr').value,b=+$('b').value;st.wr=$('wr').value;st.b=$('b').value;if(!(wr>0)||!(b>0))return api.log('info','Enter both amounts.'),render();
+  const wt=wells()*0.2,bt=wt/51*1000;const ok1=Math.abs(wr-wt)<0.051,ok2=Math.abs(b-bt)<=0.6;st.planOk=ok1&&ok2;
+  if(!ok1)api.mistake('Made the wrong amount of working reagent.',wells()+' wells × 0.2 mL = '+wt.toFixed(1)+' mL.');
+  if(!ok2)api.mistake('Used the wrong amount of reagent B.',wt.toFixed(1)+' mL ÷ 51 = '+bt.toFixed(1)+' µL of B, the rest reagent A.');
+  if(st.planOk)api.log('ok','Mixed '+wt.toFixed(1)+' mL working reagent with '+bt.toFixed(1)+' µL of B. It\'s green.');render()},
+ sel(id){st.sel=id;render()},
+ tip(){if(st.tip&&!st.tip.id)return api.log('info','You already have a fresh tip on.'),render();st.tip={id:null};api.log('ok','Fresh tip on.');render()},
+ wr(){if(st.wrAdded)return;st.wrAdded=true;api.log('ok','200 µL working reagent into every well with a multichannel.');render()},
+ shake(){if(!st.wrAdded)return api.log('info','Add working reagent first.'),render();st.shake=true;api.log('ok','Mixed on the plate shaker, 30 s.');render()},
+ incub(v){if(st.incub)return;if(!st.wrAdded)return api.log('info','Add working reagent first.'),render();st.incub=v;if(v==='short')api.mistake('Cut the 37 °C incubation short.','After 5 minutes at room temperature the color has barely started, so the readings are low and don\'t match a proper curve.');else api.log('ok','Covered, 37 °C for 30 min. Green to purple, darker with more protein.');render()},
+ cool(){if(!st.incub)return api.log('info','Incubate first.'),render();st.cool=true;api.log('ok','Cooled to room temperature.');render()},
+ wl(v){if(st.read)return;st.wl=v;render()},
+ read(){if(st.read)return;if(!st.incub)return api.log('info','Incubate first.'),render();if(!st.wl)return api.log('info','Pick a wavelength first.'),render();if(st.wl!==562)api.mistake('Read at the wrong wavelength.','The BCA product absorbs at 562 nm. At '+st.wl+' nm the signal is tiny and the curve is useless.');st.read=true;api.log('ok','Plate read at '+st.wl+' nm.');render()},
+ fit(){st.fit=true;const f=fitLine();api.log('ok','Standard curve: A562 = '+f.m+' × C + '+f.b+'.');render()},
+ dil(id){if(st.dil[id]||st.cin[id]!=null)return;st.dil[id]=true;api.log('ok',it(id).lab+' diluted 1:2 in RIPA and read again: A562 '+reading(id).toFixed(3)+'.');render()},
+ calc(id){if(st.cin[id]!=null)return;const v=+$('c-'+id).value;if(!(v>0))return api.log('info','Enter a concentration.'),render();st.cin[id]=v;
+  if(reading(id)>topA()+1e-9){api.mistake('Reported a reading above the top standard.',it(id).lab+' read '+reading(id).toFixed(3)+', higher than the 2,000 µg/mL standard ('+topA().toFixed(3)+'). Dilute it 1:2, read again and multiply by 2.','range');st.cok[id]=false;return render()}
+  const tc=trueC(id);st.cok[id]=Math.abs(v-tc)<=Math.max(5,tc*0.015);
+  if(st.cok[id])api.log('ok',it(id).lab+': '+Math.round(tc)+' µg/mL. Correct.');else api.mistake('Calculated a concentration wrong.','('+reading(id).toFixed(3)+' − '+fitLine().b+') ÷ '+fitLine().m+(st.dil[id]?' × 2':'')+' = '+Math.round(tc)+' µg/mL.','conc'+id);render()},
+ vol(id){if(st.vin[id]!=null)return;const v=+$('v-'+id).value;if(!(v>0))return api.log('info','Enter a volume.'),render();st.vin[id]=v;const c=st.cok[id]?st.cin[id]:trueC(id);const tv=st.task.ug/(c/1000);st.vok[id]=Math.abs(v-tv)<=Math.max(0.15,tv*0.02);
+  if(st.vok[id])api.log('ok',it(id).lab+': load '+tv.toFixed(1)+' µL.');else api.mistake('Calculated the loading volume wrong.',st.task.ug+' µg ÷ '+(c/1000).toFixed(3)+' µg/µL = '+tv.toFixed(1)+' µL.','vol'+id);render()},
+ next(){const s=st.stage;
+  if(s===0&&st.planOk==null)return api.log('info','Check your working reagent plan first.'),render();
+  if(s===1){const miss=items().filter(x=>!st.loaded[x.id]);if(miss.length)return api.log('info','Still to load: '+miss.map(x=>x.lab).join(', ')+'.'),render()}
+  if(s===2&&!st.read)return api.log('info','Develop and read the plate first.'),render();
+  if(s===3){if(!st.fit)return api.log('info','Fit the standard curve first.'),render();const left=st.task.names.filter((n,i)=>st.cin['U'+(i+1)]==null);if(left.length)return api.log('info','Work out '+left[0]+' first.'),render()}
+  st.stage++;st.tip=null;st.sel=null;render()},
+ finish(){const left=st.task.names.filter((n,i)=>st.vin['U'+(i+1)]==null);if(left.length)return api.log('info','Work out the volume for '+left[0]+' first.'),render();api.finish('');render()},
+};
+function render(){
+ if(!st)return;const s=st.stage,t=st.task;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='<rect x="20" y="20" width="460" height="300" rx="18" fill="#f3f4f6" stroke="#8a93a0" stroke-width="3"/>';
+ for(let c=0;c<12;c++)h+='<text x="'+(70+c*34)+'" y="46" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="#6b7480">'+(c+1)+'</text>';
+ const filled={};Object.entries(st.loaded).forEach(([id,key])=>{const r=RW.indexOf(key[0]);filled[key]=id;filled[RW[r+1]+key.slice(1)]=id});
+ for(let r=0;r<8;r++){h+='<text x="40" y="'+(72+r*32)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="#6b7480">'+RW[r]+'</text>';
+  for(let c=0;c<12;c++){const key=RW[r]+(c+1),id=filled[key];let fill='#fff';
+   if(id){if(!st.wrAdded)fill='#eef1f6';else if(!st.incub)fill='#cfe6c9';else{const a=reading(id),k=Math.max(0,Math.min(1,(a-0.08)/1.15));fill='rgb('+Math.round(207-(207-110)*k)+','+Math.round(230-(230-50)*k)+','+Math.round(201-(201-150)*k)+')'}}
+   else if(st.wrAdded&&false)fill='#cfe6c9';
+   const mapped=items().some(x=>{const w=wellOf(x.id);return (w===key)||(RW[RW.indexOf(w[0])+1]+w.slice(1)===key)});
+   h+='<g class="w" data-w="'+key+'" role="button" aria-label="Well '+key+'"><circle cx="'+(70+c*34)+'" cy="'+(68+r*32)+'" r="13" fill="'+fill+'" stroke="'+(s===1&&mapped&&!id?'#9dc0ff':'#b6bfcc')+'" stroke-width="'+(s===1&&mapped&&!id?2.5:1.5)+'"/></g>'}}
+ // right panel
+ if(s<3){h+='<text x="520" y="44" font-family="Lato,sans-serif" font-size="14" font-weight="700" fill="#4d5768">Plate map</text>';
+  items().forEach((x,i)=>{const w=wellOf(x.id);h+='<text x="520" y="'+(70+i*22)+'" font-family="Lato,sans-serif" font-size="13" fill="'+(st.loaded[x.id]?'#2fa36b':'#4d5768')+'">'+w+'/'+RW[RW.indexOf(w[0])+1]+w.slice(1)+'  '+x.lab+(st.loaded[x.id]?' ✓':'')+'</text>'})}
+ else{const X=520,Y=300,W=330,H=240,maxA=Math.max(topA(),...t.names.map((n,i)=>reading('U'+(i+1))))*1.08,maxC=Math.max(2200,...t.names.map((n,i)=>st.dil['U'+(i+1)]?0:t.conc[i]*1.05));
+  const px=c=>X+c/maxC*W,py=a=>Y-a/maxA*H;h+='<path d="M'+X+' '+Y+'h'+W+'M'+X+' '+Y+'v-'+H+'" stroke="#8a93a0" stroke-width="2"/><text x="'+(X+W/2)+'" y="'+(Y+30)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" fill="#6b7480">µg/mL</text><text x="'+(X-8)+'" y="'+(Y-H-8)+'" font-family="Lato,sans-serif" font-size="12" fill="#6b7480">A562</text>';
+  STD.forEach((c,i)=>h+='<circle cx="'+px(c).toFixed(1)+'" cy="'+py(reading('S'+(i+1))).toFixed(1)+'" r="5" fill="#1240e0"/>');
+  [0,1000,2000].forEach(c=>h+='<text x="'+px(c)+'" y="'+(Y+16)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" fill="#6b7480">'+c+'</text>');
+  if(st.fit){const f=fitLine();h+='<path d="M'+px(0)+' '+py(f.b)+'L'+px(maxC)+' '+py(f.b+f.m*maxC)+'" stroke="#ff5a36" stroke-width="2"/><text x="'+(X+10)+'" y="'+(Y-H+28)+'" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="12" font-weight="700" fill="#c2410c">A = '+f.m+' × C + '+f.b+'</text>'}
+  h+='<path d="M'+X+' '+py(topA())+'h'+W+'" stroke="#8a93a0" stroke-dasharray="4 4"/><text x="'+(X+W)+'" y="'+(py(topA())-4)+'" text-anchor="end" font-family="Lato,sans-serif" font-size="10" fill="#6b7480">top standard</text>';
+  t.names.forEach((n,i)=>{const a=reading('U'+(i+1));h+='<path d="M'+X+' '+py(a)+'h12" stroke="#2fa36b" stroke-width="3"/><text x="'+(X+16)+'" y="'+(py(a)+4)+'" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="#1f7a4f">'+n+'</text>'})}
+ $('bsv').innerHTML=h;
+ api.stat('<dl><dt>Working reagent</dt><dd>'+(st.planOk!=null?(wells()*0.2).toFixed(1)+' mL':'not made')+'</dd><dt>Plate</dt><dd>'+Object.keys(st.loaded).length+' of '+items().length+' loaded in duplicate</dd><dt>Develop</dt><dd>'+(st.incub?(st.incub==='full'?'37 °C, 30 min':'RT, 5 min'):st.wrAdded?'reagent added':'—')+'</dd><dt>Read</dt><dd>'+(st.read?st.wl+' nm':'—')+'</dd></dl>');
+ api.task('Measure the protein in '+t.names.length+' lysates ('+t.names.join(', ')+') with BCA, then work out how much of each to load for '+t.ug+' µg per lane.',hint(),[s,STAGES.length]);
+ ctl();
+}
+function hint(){const s=st.stage,t=st.task;
+ if(s===0)return st.planOk!=null?'Next: load the plate.':wells()+' wells (8 standards + '+t.names.length+' samples, each ×2) × 0.2 mL = '+(wells()*0.2).toFixed(1)+' mL. B = that ÷ 51 × 1000 µL.';
+ if(s===1){const nx=items().find(x=>!st.loaded[x.id]);if(!nx)return 'All loaded. Next: develop.';if(!st.tip||st.tip.id)return 'Fresh tip for '+nx.lab+'.';if(st.sel!==nx.id)return 'Select '+nx.lab+'.';return 'Click well '+wellOf(nx.id)+'.'}
+ if(s===2){if(!st.wrAdded)return 'Add working reagent.';if(!st.shake)return 'Mix on the shaker.';if(!st.incub)return '37 °C for 30 min.';if(!st.cool)return 'Cool to room temperature.';if(st.wl!==562&&!st.read)return 'Set 562 nm.';if(!st.read)return 'Read the plate.';return 'Next: calculate.'}
+ if(s===3){if(!st.fit)return 'Fit the standard curve.';const i=t.names.findIndex((n,j)=>st.cin['U'+(j+1)]==null);if(i<0)return 'Next: loading volumes.';const id='U'+(i+1);if(reading(id)>topA()&&!st.dil[id])return t.names[i]+' reads above the top standard. Dilute it 1:2 first.';const f=fitLine();return '('+reading(id).toFixed(3)+' − '+f.b+') ÷ '+f.m+(st.dil[id]?', then × 2':'')+'.'}
+ const i=t.names.findIndex((n,j)=>st.vin['U'+(j+1)]==null);if(i<0)return 'Press Finish.';const c=st.cok['U'+(i+1)]?st.cin['U'+(i+1)]:trueC('U'+(i+1));return t.ug+' ÷ ('+Math.round(c)+' ÷ 1000).'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage,t=st.task;let k='';
+ if(s===0)k='<div class="row"><span class="k">Working reagent</span><input class="n" id="wr" type="number" step="0.1" value="'+st.wr+'" aria-label="Working reagent in mL"'+(st.planOk!=null||ov?' disabled':'')+'><span class="note">mL total</span></div><div class="row"><span class="k">Reagent B</span><input class="n" id="b" type="number" step="0.1" value="'+st.b+'" aria-label="Reagent B in microliters"'+(st.planOk!=null||ov?' disabled':'')+'><span class="note">µL</span>'+B('plan','Mix it',st.planOk!=null)+'</div>';
+ if(s===1)k='<div class="row"><span class="k">Load</span><div class="chips">'+items().map(x=>'<button class="chip" data-s="'+x.id+'" aria-pressed="'+(st.sel===x.id)+'"'+(st.loaded[x.id]||ov?' disabled':'')+'>'+x.lab+(st.loaded[x.id]?' ✓':'')+'</button>').join('')+'</div></div><div class="row"><span class="k">Tip</span>'+B('tip','Fresh tip')+'<span class="note">Then click the top well of the pair. Its duplicate fills too.</span></div>';
+ if(s===2)k='<div class="row"><span class="k">Develop</span>'+B('wr2','Add 200 µL working reagent to all',st.wrAdded)+B('shake','Plate shaker 30 s',st.shake||!st.wrAdded)+'</div><div class="row"><span class="k">Incubate</span>'+B('i1','37 °C, 30 min',!!st.incub)+B('i2','Room temp, 5 min',!!st.incub)+B('cool','Cool to room temp',st.cool||!st.incub)+'</div><div class="row"><span class="k">Read at</span>'+[280,562,595].map(w=>B('w'+w,w+' nm',st.read,'',st.wl===w)).join('')+B('read','Read the plate',st.read,'pri')+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Curve</span>'+B('fit','Fit the standard curve',st.fit)+'</div><table class="mm"><tr><th>Sample</th><th class="n">A562</th><th class="n">µg/mL</th><th></th></tr>'+t.names.map((n,i)=>{const id='U'+(i+1);return '<tr><td>'+n+(st.dil[id]?' (1:2)':'')+'</td><td class="n">'+reading(id).toFixed(3)+'</td><td class="n"><input class="n" id="c-'+id+'" type="number" step="1" style="width:110px" value="'+(st.cin[id]??'')+'" aria-label="'+n+' concentration"'+(st.cin[id]!=null||!st.fit||ov?' disabled':'')+'></td><td>'+B('dl'+id,'Dilute 1:2, read again',st.dil[id]||st.cin[id]!=null||!st.fit)+B('cc'+id,'Check',st.cin[id]!=null||!st.fit)+'</td></tr>'}).join('')+'</table>';
+ if(s===4)k='<table class="mm"><tr><th>Sample</th><th class="n">µg/mL</th><th class="n">Load (µL)</th><th></th></tr>'+t.names.map((n,i)=>{const id='U'+(i+1),c=st.cok[id]?st.cin[id]:Math.round(trueC(id));return '<tr><td>'+n+'</td><td class="n">'+c+'</td><td class="n"><input class="n" id="v-'+id+'" type="number" step="0.1" style="width:100px" value="'+(st.vin[id]??'')+'" aria-label="'+n+' loading volume"'+(st.vin[id]!=null||ov?' disabled':'')+'></td><td>'+B('vv'+id,'Check',st.vin[id]!=null)+'</td></tr>'}).join('')+'</table><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+ else k+='<div class="row"><span class="k"></span>'+B('next','Next: '+STAGES[s+1].toLowerCase(),false,'pri')+'</div>';
+ $('bctl').innerHTML=k;
+ const map={plan:A.plan,tip:A.tip,wr2:A.wr,shake:A.shake,i1:()=>A.incub('full'),i2:()=>A.incub('short'),cool:A.cool,read:A.read,fit:A.fit,next:A.next,fin:A.finish};
+ [280,562,595].forEach(w=>map['w'+w]=()=>A.wl(w));t.names.forEach((n,i)=>{const id='U'+(i+1);map['dl'+id]=()=>A.dil(id);map['cc'+id]=()=>A.calc(id);map['vv'+id]=()=>A.vol(id)});
+ $('bctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('bctl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>A.sel(b.dataset.s));
+ [['wr','wr'],['b','b']].forEach(([id,k])=>{if($(id))$(id).oninput=e=>{st[k]=e.target.value}});
+}
+BB.module({id:'bca',num:14,title:'BCA protein assay',blurb:'Measure protein concentration with a BCA assay on a 96-well plate: standards, duplicates, a standard curve and loading volumes for your western.',
+ learnTitle:'How to run a BCA assay',intro:'Five steps, from mixing the working reagent to working out how much lysate to load.',
+ controls:'to load, pick a standard or sample, put on a fresh tip, then click the top well of its pair on the plate map. The well below fills with the duplicate. In the calculate stage, any sample that reads above the top standard needs diluting first.',
+ startMsg:'Start by working out the working reagent.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

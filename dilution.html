@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge serial dilutions</title>
+<meta name="claude:search" content="Bench Bridge serial dilution module: plan a dilution series, label tubes, pick the right pipette, add diluent, transfer with fresh tips and mix each tube. Animated lesson steps to check off, then a practice mode with hints and a scored assessment with random dilution factors.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+.plan{padding:16px;border-bottom:1px solid var(--line);background:var(--bg);display:grid;gap:10px}
+.plan h3{font-size:18px}
+.plan .ok{color:var(--ok);font-weight:600}
+.plan label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:600}
+.res{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.res div{display:grid;justify-items:center;gap:4px;font-size:13px;text-align:center}
+.res i{width:34px;height:46px;border-radius:6px 6px 14px 14px;border:1.5px solid var(--glassl)}
+@keyframes d1a{0%,15%{opacity:0}35%,100%{opacity:1}}
+@keyframes d1b{0%,45%{opacity:0}65%,100%{opacity:1}}
+@keyframes d2{0%,20%{stroke-dashoffset:40}60%,100%{stroke-dashoffset:0}}
+@keyframes d3{0%,25%{transform:translateX(0)}35%,60%{transform:translateX(44px)}70%,100%{transform:translateX(88px)}}
+@keyframes d4a{0%,10%{transform:scaleY(0)}30%,100%{transform:scaleY(1)}}
+@keyframes d4b{0%,35%{transform:scaleY(0)}55%,100%{transform:scaleY(1)}}
+@keyframes d4c{0%,60%{transform:scaleY(0)}80%,100%{transform:scaleY(1)}}
+@keyframes d5a{0%,20%{transform:translateY(0);opacity:1}55%{transform:translateY(46px);opacity:1}65%,100%{transform:translateY(52px);opacity:0}}
+@keyframes d5b{0%,65%{opacity:0;transform:translateY(-10px)}85%,100%{opacity:1;transform:translateY(0)}}
+@keyframes d6a{0%,100%{transform:translateY(0)}25%,75%{transform:translateY(18px)}50%{transform:translateY(0)}}
+@keyframes d6b{0%,15%{opacity:0}70%,100%{opacity:1}}
+@keyframes d7{0%,40%{opacity:0}55%,100%{opacity:1}}
+@keyframes d8{0%,60%{opacity:0;transform:scale(.4)}80%,100%{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const tube=(x,fill,h,cls,anim)=>'<path d="M'+(x-11)+' 62h22v38l-8 22h-6l-8-22z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/>'+(fill?'<path class="a tl" d="M'+(x-10)+' '+(100-h)+'h20v'+h+'l-8 21h-4l-8-21z" fill="'+fill+'" style="'+(anim?'animation-name:'+anim:'animation:none')+'"/>':'');
+const dyeC=c=>{const k=Math.pow(Math.max(0,Math.min(1,c)),.33);return 'rgb('+[255-(255-47)*k,255-(255-111)*k,255-(255-228)*k].map(Math.round)+')'};
+const pipArt=(x,y,lab,on)=>'<g transform="translate('+x+' '+y+')"><rect x="-9" y="-50" width="18" height="44" rx="6" fill="#eef0f4" stroke="'+(on?'var(--acc)':'#7b8491')+'" stroke-width="'+(on?3:1.5)+'"/><path d="M-4 -6h8l-2 26h-4z" fill="#c4cad3"/><text x="0" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" font-family="Lato,sans-serif">'+lab+'</text></g>';
+const STEPS=[
+ {h:'Do the math first',p:'Transfer volume = final volume ÷ dilution factor. Diluent volume = final volume − transfer. For 1:10 in 1000 µL: move 100 µL into 900 µL.',x:['Don\'t start pipetting with the wrong numbers'],
+  art:'<rect x="20" y="22" width="120" height="86" rx="10" fill="var(--panel)" stroke="var(--line)"/><text x="80" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" font-family="Lato,sans-serif" class="a" style="animation-name:d1a">1000 ÷ 10 = 100</text><text x="80" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="var(--dye)" font-family="Lato,sans-serif" class="a" style="animation-name:d1b">1000 − 100 = 900</text>'},
+ {h:'Label every tube',p:'Number the tubes in order before any liquid goes in. Unlabeled tubes look identical once they are full.',x:['Don\'t add liquid to unlabeled tubes'],
+  art:tube(55)+tube(105)+'<path class="a" d="M47 78h16" stroke="var(--acc)" stroke-width="3" stroke-dasharray="40" style="animation-name:d2"/><path class="a" d="M97 78h16" stroke="var(--acc)" stroke-width="3" stroke-dasharray="40" style="animation-name:d2"/><text x="55" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" class="a" style="animation-name:d1b">1</text><text x="105" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" class="a" style="animation-name:d1b">2</text>'},
+ {h:'Pick the smallest pipette that fits',p:'P20 covers 2 to 20 µL, P200 covers 20 to 200 µL and P1000 covers 100 to 1000 µL. Small volumes on a big pipette are less accurate.',x:['Don\'t use a bigger pipette than the volume needs'],
+  art:pipArt(36,80,'P20')+pipArt(80,80,'P200')+pipArt(124,80,'P1000')+'<rect class="a" x="22" y="22" width="28" height="80" rx="9" fill="none" stroke="var(--acc)" stroke-width="3" style="animation-name:d3"/>'},
+ {h:'Add diluent to every tube first',p:'Fill each tube with its diluent volume. One tip is fine for diluent alone, as long as it never touches dye.',x:['Don\'t put a tip that has touched dye back into the diluent'],
+  art:'<path d="M14 40h26v14l6 8v56h-38v-56l6-8z" fill="#e7f0ff" stroke="var(--glassl)" stroke-width="1.5"/>'+tube(70,'#dde8fb',22,1,'d4a')+tube(102,'#dde8fb',22,1,'d4b')+tube(134,'#dde8fb',22,1,'d4c')},
+ {h:'Fresh tip for every transfer',p:'Each transfer gets a new tip. A tip from a stronger tube carries dye on its outside and throws the next tube off.',x:['Don\'t draw from a tube with a tip that touched a stronger one','Don\'t throw away a tip that still has liquid in it'],
+  art:'<path d="M62 14h16l3 30h-22z" fill="#c4cad3" stroke="#8a93a0"/><g class="a" style="animation-name:d5a"><path d="M68 70h4l5-26h-14z" fill="var(--glass)" stroke="var(--glassl)"/><path d="M68 70h4l2-10h-8z" fill="var(--dye)"/></g><path d="M48 98h44l-5 24h-34z" fill="#d6dbe3" stroke="#8a93a0" stroke-width="1.5"/><g class="a" style="animation-name:d5b"><path d="M118 72h4l5-26h-14z" fill="var(--glass)" stroke="var(--glassl)"/><text x="120" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">new</text></g>'},
+ {h:'Mix before you move on',p:'Right after adding to a tube, pipette up and down at least 3 times so the dye spreads evenly, using the tip you just dispensed with. Then take a fresh tip for the next transfer.',x:['Don\'t draw from a tube you haven\'t mixed','Don\'t leave any tube unmixed'],
+  art:tube(80)+'<path d="M70 92h20v8l-8 21h-4l-8-21z" fill="#2f6fe4"/><path class="a" d="M70 80h20v20l-8 21h-4l-8-21z" fill="#8fb1ef" style="animation-name:d6b"/><g class="a" style="animation-name:d6a"><path d="M74 20h12l3 30h-18z" fill="#c4cad3" stroke="#8a93a0"/><path d="M78 76h4l5-26h-14z" fill="var(--glass)" stroke="var(--glassl)"/></g>'},
+ {h:'Never pour back',p:'Liquid only ever moves forward. Nothing goes back into the dye stock or the diluent bottle.',x:['Don\'t put liquid back into a stock or the diluent'],
+  art:'<path d="M20 40h26v14l6 8v56h-38v-56l6-8z" fill="#e7f0ff" stroke="var(--glassl)" stroke-width="1.5"/>'+tube(120,'#8fb1ef',24)+'<path d="M106 50q-26-24-52 0" fill="none" stroke="var(--mute)" stroke-width="2.5"/><path d="M54 50l2-10 8 6z" fill="var(--mute)"/><g class="a" style="animation-name:d7"><path d="M70 26l18 18M88 26l-18 18" stroke="var(--err)" stroke-width="4" stroke-linecap="round"/></g>'},
+ {h:'Each tube is one step weaker',p:'At 1:10, tube 1 is 1:10, tube 2 is 1:100, tube 3 is 1:1000. Check your row before you call it done.',x:['Don\'t finish with a tube at the wrong dilution'],
+  art:[0,1,2,3].map(i=>tube(26+i*36,dyeC(Math.pow(.1,i+1)*5),26)).join('')+'<g class="a cc" style="animation-name:d8"><circle cx="134" cy="30" r="12" fill="var(--ok)"/><path d="M128 30l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>'},
+];
+
+const PIPS={P20:[2,20],P200:[20,200],P1000:[100,1000]};
+const pipFor=v=>v<=20?'P20':v<=200?'P200':'P1000';
+const R=a=>a[Math.floor(Math.random()*a.length)];
+let api,st,el;
+const $=i=>document.getElementById(i);
+const ratio=c=>c>0?'1:'+Math.round(1/c).toLocaleString():'none';
+
+function mount(root,A){
+ api=A;st=A.st;el=root;
+ if(!st.task){const p=A.practice;const task=p?{f:10,fin:1000,n:4}:{f:R([2,4,5,10]),fin:R([500,1000]),n:R([4,5])};
+  Object.assign(st,{task,pT:'',pD:'',planOk:false,planWarn:false,labeled:false,lblWarn:false,pip:'P200',vol:100,tip:null,at:'tips',warned:{},stock:1500,dil:50000,
+   tubes:Array.from({length:task.n},()=>({v:0,c:0,mix:3,dye:false}))})}
+ const t=st.task;
+ root.innerHTML=`<div class="plan" id="plan"></div>
+ <svg id="dsv" viewBox="0 112 880 218" role="img" aria-label="Bench with a tip box, dye stock, diluent bottle, a row of numbered tubes and a tip waste bin"></svg>
+ <div class="ctl">
+  <div class="row"><span class="k">Pipette</span>${Object.keys(PIPS).map(k=>'<button class="b" data-pip="'+k+'">'+k+'</button>').join('')}</div>
+  <div class="row"><span class="k">Volume</span><input class="n" id="vol" type="number" aria-label="Volume in microlitres"><span class="note" id="rng"></span></div>
+  <div class="row"><span class="k">Actions</span><button class="b" id="lbl">Label tubes</button><button class="b" id="mix">Mix (pipette up and down)</button><button class="b" id="ej">Eject tip</button><button class="b pri" id="fin">Finish</button></div>
+  <p class="note" style="margin:0">Click an object on the bench to use it: the tip box to grab a tip, a tube or bottle to draw up or dispense, the waste to eject.</p>
+ </div>`;
+ root.querySelector('#dsv').addEventListener('pointerdown',e=>{if(e.button)return;const o=e.target.closest('[data-o]');if(o){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();act(o.dataset.o)}});
+ root.querySelector('#dsv').addEventListener('keydown',e=>{const o=e.target.closest('[data-o]');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(o.dataset.o)}});
+ root.querySelectorAll('[data-pip]').forEach(b=>b.onclick=()=>setPip(b.dataset.pip));
+ $('vol').onchange=e=>setVol(e.target.value);
+ $('lbl').onclick=label;$('mix').onclick=mix;$('ej').onclick=eject;$('fin').onclick=finish;
+ render();
+}
+const T=()=>st.task.fin/st.task.f,D=()=>st.task.fin-T();
+const X=o=>o==='tips'?60:o==='stock'?160:o==='dil'?262:o==='waste'?826:(st.task.n===5?370:385)+(+o.slice(1))*(st.task.n===5?84:100);
+const nm=o=>o==='stock'?'the dye stock':o==='dil'?'the diluent':'tube '+(+o.slice(1)+1);
+
+function checkPlan(){const a=+$('pT').value,b=+$('pD').value;st.pT=$('pT').value;st.pD=$('pD').value;
+ if(Math.abs(a-T())<.01&&Math.abs(b-D())<.01){st.planOk=true;api.log('ok','Plan checks out: '+T()+' µL into '+D()+' µL of diluent.')}
+ else{if(!st.planWarn){st.planWarn=true;api.mistake('Wrong dilution math.','Transfer = final volume ÷ dilution factor. Diluent = final volume − transfer.')}else api.log('warn','Still not right. Check '+(Math.abs(a-T())>=.01?'the transfer volume':'the diluent volume')+'.')}
+ render()}
+function setPip(p){if(api.over)return;if(st.tip){api.log('warn','Eject the tip before switching pipettes.');return render()}st.pip=p;st.vol=Math.max(PIPS[p][0],Math.min(PIPS[p][1],st.vol));api.log('info','Picked up the '+p+'.');render()}
+function setVol(v){if(api.over)return;if(st.tip&&st.tip.v>0){api.log('warn','Dispense what is in the tip before changing the volume.');return render()}
+ const [a,b]=PIPS[st.pip];st.vol=Math.max(a,Math.min(b,Math.round(+v||0)));render()}
+function act(o){
+ if(api.over)return;if(!st.planOk){api.log('info','Finish the plan above first.');return render()}
+ st.at=o;
+ if(o==='tips'){if(st.tip)api.log('info','There is already a tip on. Eject it first.');else{st.tip={v:0,c:0,dye:0};api.log('ok','Fresh tip on the '+st.pip+'.')}}
+ else if(o==='waste')return eject();
+ else if(!st.tip)api.log('warn','Grab a tip from the tip box first.');
+ else if(st.tip.v>0)dispense(o);else aspirate(o);
+ render()}
+function aspirate(o){
+ const tip=st.tip,vol=st.vol,isT=o[0]==='t',ti=isT?+o.slice(1):null,tb=isT?st.tubes[ti]:null;
+ const c=o==='stock'?1:o==='dil'?0:tb.c,avail=o==='stock'?st.stock:o==='dil'?st.dil:tb.v;
+ if(avail<=0){api.log('warn','There is nothing in '+nm(o)+' to draw up.');return}
+ if(pipFor(vol)!==st.pip&&!st.warned['big'+st.pip]){st.warned['big'+st.pip]=1;api.mistake('Used a bigger pipette than needed.','A '+st.pip+' is less accurate at '+vol+' µL. Use the '+pipFor(vol)+'.','big'+st.pip)}
+ // Problems with this draw are only charged once the liquid lands somewhere else:
+ // until then the student may just be mixing (drawing up and squirting back into the same tube).
+ let dc=c;const fl={};
+ if(o==='dil'&&tip.dye>0){api.mistake('Contaminated the diluent.','This tip has touched dye. Grab a fresh tip before going back into the diluent.','dilcont');st.dilBad=(st.dilBad||0)+1}
+ else if(tip.dye>c*1.001+1e-9){fl.reuse=true;dc=c+(tip.dye-c)*.05}
+ if(tb&&tb.dye&&tb.mix<3){fl.unmixed=true;dc*=.6}
+ const amt=Math.min(vol,avail);
+ tip.v=amt;tip.c=dc;tip.dye=Math.max(tip.dye,c);tip.fl=fl;tip.src=isT?ti:o;tip.srcC=c;tip.srcMix=tb?tb.mix:3;
+ if(o==='stock')st.stock-=amt;else if(o==='dil')st.dil-=amt;else{tb.v-=amt;if(tb.v<.5)Object.assign(tb,{v:0,c:0,dye:false,mix:3})}
+ api.log(amt<vol?'warn':'ok','Drew up '+Math.round(amt)+' µL from '+nm(o)+'.')}
+function dispense(o){
+ const tip=st.tip;
+ if(o==='stock'||o==='dil'){api.mistake('Put liquid back into a stock.','Nothing ever goes back into the dye stock or the diluent bottle.','putback');tip.v=0;tip.src=null;if(o==='dil'&&tip.c>0)st.dilBad=(st.dilBad||0)+1;return}
+ const i=+o.slice(1),tb=st.tubes[i];
+ if(!st.labeled)api.mistake('Added liquid to unlabeled tubes.','Label every tube before anything goes in.','unlabeled');
+ if(tip.src===i){
+  // Squirted back into the tube it came from: that's one mixing stroke, and the tube is exactly as strong as before.
+  tb.v+=tip.v;
+  if(tip.srcC>0){tb.c=tip.srcC;tb.dye=true;tb.mix=tip.srcMix+1;api.log(tb.mix>=3?'ok':'info','Pipetted tube '+(i+1)+' up and down ('+Math.min(tb.mix,3)+'/3).')}
+  else api.log('info','Put the liquid back into tube '+(i+1)+'.');
+  tip.v=0;tip.last=i;tip.src=null;return}
+ const fl=tip.fl||{};st.taint=st.taint||{};
+ if(fl.unmixed&&typeof tip.src==='number'){st.taint[i]=1;api.mistake('Didn\'t mix tube '+(tip.src+1)+' before drawing from it.','The dye had not spread through it yet, so the liquid you moved was weaker than you think. Pipette up and down 3 times first.','unmixed'+tip.src)}
+ if(fl.reuse){st.taint[i]=1;api.mistake('Reused a dirty tip for tube '+(i+1)+'.','That tip had been in something stronger, and the dye on it carried over. Use a fresh tip for every transfer.','reuse'+i)}
+ if(tb.v>0)tip.dye=Math.max(tip.dye,tb.c);
+ const nv=tb.v+tip.v;tb.c=(tb.c*tb.v+tip.c*tip.v)/nv;tb.v=nv;
+ if(tip.c>0){tb.dye=true;tb.mix=0}
+ if(tb.dye)tip.dye=Math.max(tip.dye,tb.c);
+ api.log('ok','Dispensed '+Math.round(tip.v)+' µL into tube '+(i+1)+'.');tip.v=0;tip.last=i;tip.src=null}
+function mix(){if(api.over)return;
+ if(!st.tip){api.log('warn','You need a tip on to mix.');return render()}
+ if(st.at[0]!=='t'||st.at==='tips'){api.log('info','Mix in a tube: click the tube first.');return render()}
+ const i=+st.at.slice(1),tb=st.tubes[i];
+ if(st.tip.v>0){api.log('info','Dispense first, then mix.');return render()}
+ if(tb.v<=0){api.log('info','Tube '+(i+1)+' is empty.');return render()}
+ tb.mix++;st.tip.dye=Math.max(st.tip.dye,tb.c);api.log(tb.mix>=3?'ok':'info','Pipetted tube '+(i+1)+' up and down ('+Math.min(tb.mix,3)+'/3).');render()}
+function eject(){if(api.over)return;
+ if(!st.tip){api.log('info','There is no tip to eject.');return render()}
+ if(st.tip.v>0)api.mistake('Threw away a loaded tip.',Math.round(st.tip.v)+' µL went in the bin.','loadedtip');
+ st.tip=null;st.at='waste';api.log('ok','Tip ejected.');render()}
+function label(){if(api.over)return;if(st.labeled){api.log('info','Tubes are already labeled.');return render()}st.labeled=true;api.log('ok','Labeled tubes 1 to '+st.task.n+'.');render()}
+function finish(){if(api.over)return;if(!st.planOk){api.log('info','Finish the plan first.');return render()}
+ const f=st.task.f;let rows='';
+ st.tubes.forEach((tb,i)=>{const tg=Math.pow(f,-(i+1));
+  if(tb.v<=0)api.mistake('Tube '+(i+1)+' is empty.','Every tube in the series needs diluent and a transfer.','empty'+i);
+  else if(Math.abs(tb.c-tg)/tg>.05){
+   // each tube is made from the one before, so a charged mistake in this tube or any earlier one already explains it
+   const caused=Object.keys(st.taint||{}).some(j=>+j<=i);
+   if(caused)api.log('info','Tube '+(i+1)+' ended up at '+ratio(tb.c)+' instead of '+ratio(tg)+'. That comes from a mistake already counted, so it costs nothing extra.');
+   else api.mistake('Tube '+(i+1)+' is at the wrong dilution.','It ended up at '+ratio(tb.c)+' instead of '+ratio(tg)+'. Check your transfer and diluent volumes.','wrong'+i)}
+  if(tb.dye&&tb.mix<3)api.mistake('Tube '+(i+1)+' was never mixed.','Pipette up and down at least 3 times after every transfer.','unmixed'+i);
+  rows+='<div><i style="background:'+dyeC(tb.c*Math.pow(f,1))+'"></i>Tube '+(i+1)+'<br>'+ratio(tb.c)+'<br><span class="note">want '+ratio(tg)+'</span></div>'});
+ if(st.dilBad)api.log('warn','Your diluent bottle is contaminated. In a real lab you would toss it.');
+ api.finish('<p class="note" style="margin:10px 0 0">Your tubes:</p><div class="res">'+rows+'</div>')}
+
+function hint(){
+ const t=st.tip,d=D(),tr=T(),f=st.task.f,fin=st.task.fin;
+ if(!st.planOk)return 'Work out the plan: transfer = '+fin+' ÷ '+f+', diluent = '+fin+' − transfer.';
+ if(!st.labeled)return 'Label your tubes first.';
+ const nd=st.tubes.findIndex(x=>x.v<d-.5&&!x.dye);
+ const k=st.tubes.findIndex(x=>!x.dye);
+ if(nd>=0&&(k===-1||nd<=k)&&!(t&&t.v>0&&t.c>0)){
+  if(t&&t.v>0)return 'Dispense the diluent into tube '+(nd+1)+'.';
+  if(st.pip!==pipFor(d))return (t?'Eject the tip, then switch':'Switch')+' to the '+pipFor(d)+' for '+d+' µL.';
+  if(st.vol!==d)return 'Set the volume to '+d+' µL.';
+  if(!t)return 'Grab a tip from the tip box. Tube '+(nd+1)+' still needs diluent.';
+  if(t.dye>0)return 'This tip has touched dye. Eject it and grab a fresh one.';
+  return 'Draw up diluent from the bottle for tube '+(nd+1)+'.'}
+ if(k>=0){
+  const sc=k===0?1:st.tubes[k-1].c,sn=k===0?'the dye stock':'tube '+k;
+  if(k>0&&st.tubes[k-1].mix<3)return st.at==='t'+(k-1)&&t?'Click Mix to pipette tube '+k+' up and down ('+st.tubes[k-1].mix+'/3).':'Mix tube '+k+': click it, then click Mix 3 times.';
+  if(t&&t.v>0)return 'Dispense into tube '+(k+1)+'.';
+  if(st.pip!==pipFor(tr))return (t?'Eject the tip, then switch':'Switch')+' to the '+pipFor(tr)+' for '+tr+' µL.';
+  if(st.vol!==tr)return 'Set the volume to '+tr+' µL.';
+  if(t&&t.dye>sc*1.001)return 'Eject this tip and grab a fresh one for the transfer.';
+  if(!t)return 'Grab a fresh tip.';
+  return 'Draw up '+tr+' µL from '+sn+'.'}
+ const L=st.tubes.length-1;if(st.tubes[L].mix<3)return 'Mix the last tube: click it, then click Mix ('+st.tubes[L].mix+'/3).';
+ return 'Series done. Eject your tip and press Finish.'}
+
+function pipG(x){const t=st.tip;const tc=t&&t.v>0?dyeC(t.c):'none',h=t?Math.min(22,t.v/PIPS[st.pip][1]*22):0;
+ return '<g transform="translate('+x+' 212) scale(.62)" style="pointer-events:none"><rect x="-4" y="-150" width="8" height="12" fill="#8a93a0"/><rect x="-10" y="-156" width="20" height="9" rx="4" fill="var(--acc)"/><rect x="-16" y="-140" width="32" height="88" rx="10" fill="#eef0f4" stroke="#7b8491" stroke-width="1.5"/><text x="0" y="-92" text-anchor="middle" font-size="11" font-weight="700" fill="#1240e0" font-family="Lato,sans-serif">'+st.pip+'</text><text x="0" y="-108" text-anchor="middle" font-size="12" font-weight="700" fill="#121826" font-family="IBM Plex Mono,ui-monospace,monospace">'+st.vol+'</text><path d="M-6 -52h12l-3 36h-6z" fill="#c4cad3" stroke="#8a93a0"/>'
+ +(t?'<path d="M-2 22h4l5-38h-14z" fill="var(--glass)" stroke="var(--glassl)"/>'+(h?'<path d="M-2 22h4l'+(h/38*5)+' -'+h+'h-'+(4+h/38*10)+'z" fill="'+tc+'"/>':''):'')+'</g>'}
+
+// liquid inside a bench tube, filled up to level y: straight walls 14 wide down to y=260, then a cone to 4 wide at y=285
+function liqP(x,y){y=Math.min(284,y);if(y<=260)return 'M'+(x-14)+' '+y+'H'+(x+14)+'V260L'+(x+4)+' 285H'+(x-4)+'L'+(x-14)+' 260Z';const w=14-(y-260)/25*10;return 'M'+(x-w).toFixed(1)+' '+y+'H'+(x+w).toFixed(1)+'L'+(x+4)+' 285H'+(x-4)+'Z'}
+function render(){
+ const t=st.task,ov=api.over;
+ $('plan').innerHTML='<h3>Make a 1:'+t.f+' serial dilution: '+t.n+' tubes, '+t.fin+' µL in each</h3>'+(st.planOk?'<div class="ok">Plan checked: '+T()+' µL of the previous tube into '+D()+' µL of diluent, '+t.n+' times.</div>':
+  '<div class="row"><label>Transfer volume (µL)<input class="n" id="pT" type="number" value="'+st.pT+'"></label><label>Diluent per tube (µL)<input class="n" id="pD" type="number" value="'+st.pD+'"></label><button class="b pri" id="pc" style="align-self:end">Check plan</button></div>');
+ if($('pc'))$('pc').onclick=checkPlan;
+ let h='<rect x="0" y="290" width="880" height="40" fill="var(--bench)"/><rect x="0" y="286" width="880" height="6" fill="var(--benchtop)"/>';
+ const obj=(o,inner,lab)=>{const x=X(o);return '<g class="obj" data-o="'+o+'" tabindex="0" role="button" aria-label="'+lab+'"><rect class="hit" x="'+(x-44)+'" y="180" width="88" height="150" rx="10"/>'+inner+'<text class="lbl'+(st.at===o?' on':'')+'" x="'+x+'" y="318" text-anchor="middle">'+lab+'</text></g>'};
+ h+=obj('tips','<rect x="25" y="245" width="70" height="42" rx="5" fill="#2a59ff"/>'+[0,1,2,3,4].map(i=>'<path d="M'+(32+i*13)+' 245h4l3-16h-10z" fill="#ffe28a" stroke="#c9a640" stroke-width=".8"/>').join(''),'Tip box');
+ h+=obj('stock','<path d="M146 190h28v80l-14 18-14-18z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/><path d="M147 '+(270-Math.min(78,st.stock/1500*78))+'h26v'+Math.min(78,st.stock/1500*78)+'l-13 17-13-17z" fill="'+dyeC(1)+'"/>','Dye stock');
+ h+=obj('dil','<path d="M244 196h36v14l8 10v66h-52v-66l8-10z" fill="'+(st.dilBad?'#cfdcf6':'#e7f0ff')+'" stroke="var(--glassl)" stroke-width="1.5"/><text x="262" y="258" text-anchor="middle" font-size="11" font-weight="600" fill="#4d5768">buffer</text>','Diluent');
+ st.tubes.forEach((tb,i)=>{const x=X('t'+i),fh=Math.min(56,tb.v/(t.fin*1.15)*56);
+  h+=obj('t'+i,'<path d="M'+(x-15)+' 222h30v38l-11 26h-8l-11-26z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/>'+(fh>0?'<path d="'+liqP(x,285-fh)+'" fill="'+(tb.dye?dyeC(tb.c):'#e1ebfc')+'"/>':'')+(tb.dye&&tb.mix<3&&tb.v>0?'<path d="'+liqP(x,Math.max(285-fh,270))+'" fill="'+dyeC(tb.c*3)+'"/>':'')
+   +'<rect x="'+(x-18)+'" y="216" width="36" height="7" rx="2" fill="var(--glassl)"/>'+(st.labeled?'<rect x="'+(x-10)+'" y="232" width="20" height="16" rx="3" fill="#fff" stroke="#c9ced8"/><text x="'+x+'" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#121826" font-family="Lato,sans-serif">'+(i+1)+'</text>':''),'Tube '+(i+1))});
+ h+=obj('waste','<path d="M792 236h68l-7 52h-54z" fill="#d6dbe3" stroke="#8a93a0" stroke-width="1.5"/><rect x="786" y="228" width="80" height="10" rx="3" fill="#8a93a0"/>','Tip waste');
+ h+=pipG(X(st.at));
+ $('dsv').innerHTML=h;
+ document.querySelectorAll('[data-pip]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.pip===st.pip);b.disabled=ov});
+ if(document.activeElement!==$('vol'))$('vol').value=st.vol;$('vol').disabled=ov;$('rng').textContent='µL ('+PIPS[st.pip].join('–')+' on the '+st.pip+')';
+ ['lbl','mix','ej','fin'].forEach(i=>$(i).disabled=ov||!st.planOk);
+ const done=st.tubes.filter(x=>x.dye&&x.mix>=3).length;
+ api.task('Make a 1:'+t.f+' serial dilution in '+t.n+' tubes, '+t.fin+' µL each.',hint(),[done,t.n]);
+ const tp=st.tip?(st.tip.v>0?Math.round(st.tip.v)+' µL, '+(st.tip.c>0?ratio(st.tip.c):'diluent'):'empty'+(st.tip.dye>0?', has touched dye':', clean')):'none';
+ api.stat('<dl><dt>Pipette</dt><dd>'+st.pip+' at '+st.vol+' µL</dd><dt>Tip</dt><dd>'+tp+'</dd><dt>At</dt><dd>'+(st.at==='tips'?'Tip box':st.at==='waste'?'Tip waste':nm(st.at))+'</dd></dl>');
+}
+BB.module({id:'dilution',num:2,title:'Serial dilutions',blurb:'Plan a dilution series, then make it: label, add diluent, transfer with fresh tips and mix every tube. Assessment runs use a new factor and volume each time.',
+ learnTitle:'How to make a serial dilution',intro:'Eight steps. A serial dilution only works if every tube is exactly one step weaker than the one before it.',
+ controls:'fill in the plan, then click objects on the bench. The tip box gives you a tip, a tube or bottle draws up or dispenses depending on whether your tip is full, and the waste ejects. Pick a pipette and volume below the bench. To mix, click Mix 3 times, or draw up from the tube and squirt it back in 3 times.',
+ startMsg:'Start with the plan above the bench.',steps:STEPS,why:[["Math before liquid", "Once liquid is in a tube you can't take it back out. A wrong transfer volume throws off every tube after it."], ["Label before you fill", "Full tubes of clear or similar-colored liquid look the same. One mix-up and the whole series is useless."], ["Smallest pipette that fits", "A pipette is least accurate at the bottom of its range. 10 µL on a P1000 can be off by much more than on a P20."], ["Diluent first", "Putting diluent in every tube up front means each transfer only adds sample, and one tip can handle all the diluent."], ["Fresh tip every transfer", "Liquid clings to the outside of a tip. Carry it from a strong tube to a weak one and that tube ends up stronger than it should be."], ["Mix before you move on", "Sample sits where you dispense it. Draw from an unmixed tube and you take too much or too little, and the error grows down the row."], ["Never pour back", "Anything returned to a stock can carry contamination or dye into it, and everyone who uses that bottle inherits the problem."], ["Errors multiply", "Each tube is made from the one before, so a 10% slip in tube 1 is still there in tube 4, plus every slip after it."]],mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

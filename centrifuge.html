@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge centrifuge balancing</title>
+<meta name="claude:search" content="Bench Bridge centrifuge balancing module: close tube caps, load a 12-slot rotor so it is balanced by mass, make water balance tubes for odd numbers, close the lid, set speed in g or rpm and time, and wait for it to stop. Animated lesson steps, practice with hints and a scored assessment with random loads.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px Lato,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:grab;touch-action:none;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:14px;height:14px;border-radius:50%;background:#ff8a5c}
+.chip.w i{background:#9dc0ff}
+.chip[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}
+.chip .open{color:var(--err);font-size:13px}
+.slot{cursor:pointer}
+.spin{animation:sp .35s linear infinite;transform-origin:240px 220px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.shake{animation:sh .09s linear 10}
+@keyframes sh{25%{transform:translate(5px,-3px)}75%{transform:translate(-5px,3px)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2s}.shake{animation:none}}
+@keyframes c1{0%,20%{transform:rotate(-70deg)}55%,100%{transform:rotate(0)}}
+@keyframes c2{0%,15%{stroke-dashoffset:90}60%,100%{stroke-dashoffset:0}}
+@keyframes c3{0%,40%{opacity:0;transform:scale(.3)}65%,100%{opacity:1;transform:scale(1)}}
+@keyframes c4{0%,20%{transform:rotate(-60deg)}60%,100%{transform:rotate(0)}}
+@keyframes c5a{0%,45%{opacity:1}55%,100%{opacity:0}}
+@keyframes c5b{0%,45%{opacity:0}55%,100%{opacity:1}}
+@keyframes c6{0%{transform:rotate(0)}60%,100%{transform:rotate(1080deg)}}
+@keyframes c6b{0%,70%{transform:rotate(0)}90%,100%{transform:rotate(-55deg)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const P=(i,r=38)=>{const a=(-90+i*30)*Math.PI/180;return [(80+Math.cos(a)*r).toFixed(1),(66+Math.sin(a)*r).toFixed(1)]};
+const rotorArt=(slots,extra,cls)=>'<g'+(cls||'')+'><circle cx="80" cy="66" r="52" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><circle cx="80" cy="66" r="9" fill="#8a93a0"/>'+Array.from({length:12},(_,i)=>{const [x,y]=P(i);return '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(slots[i]||'#9aa3b1')+'"/>'}).join('')+'</g>'+(extra||'');
+const O='#ff8a5c',W='#9dc0ff';
+const STEPS=[
+ {h:'Close every cap',p:'Check that every tube is snapped shut before it goes in. An open tube sprays its contents around the rotor.',x:['Don\'t spin a tube with its cap open'],
+  art:'<rect x="66" y="44" width="28" height="64" rx="4" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="68" y="76" width="24" height="30" fill="#ffb59a"/><g class="a" style="animation-name:c1;transform-origin:94px 42px"><rect x="62" y="34" width="34" height="10" rx="3" fill="'+O+'"/></g>'},
+ {h:'Balance by mass, in opposite pairs',p:'Each tube needs a tube of the same mass straight across from it. For water-like samples, the same volume means the same mass.',x:['Don\'t start an unbalanced rotor'],
+  art:rotorArt({0:O,6:O,3:O,9:O},'<path class="a" d="M'+P(0).join(' ')+'L'+P(6).join(' ')+'M'+P(3).join(' ')+'L'+P(9).join(' ')+'" stroke="var(--band)" stroke-width="3" stroke-dasharray="90" style="animation-name:c2"/>')},
+ {h:'Odd number? Add a balance tube',p:'Fill a tube with water to the same volume as the sample it faces. Three tubes spaced evenly, 120° apart, also balance on their own.',x:['Don\'t guess the volume of a balance tube'],
+  art:rotorArt({1:O,5:O,9:O,2:O},'<path d="M'+P(1).join(' ')+'L'+P(5).join(' ')+'L'+P(9).join(' ')+'Z" fill="none" stroke="var(--band)" stroke-width="2"/><circle class="a cc" cx="'+P(8)[0]+'" cy="'+P(8)[1]+'" r="7" fill="'+W+'" stroke="var(--band)" stroke-width="2" style="animation-name:c3"/>')},
+ {h:'Close the lid',p:'Close the rotor lid if it has one, then the centrifuge lid. It should not start with the lid open.',x:['Don\'t try to start it with the lid open'],
+  art:'<rect x="24" y="62" width="112" height="50" rx="8" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="40" y="76" width="36" height="16" rx="3" fill="#0d1b2a"/><g class="a" style="animation-name:c4;transform-origin:26px 62px"><rect x="24" y="52" width="112" height="12" rx="5" fill="#b6bfcc" stroke="#8a93a0" stroke-width="2"/></g>'},
+ {h:'Read the units: × g or rpm',p:'Protocols usually give relative force, written × g. Some give rpm. They are not the same number, so set the unit the protocol uses.',x:['Don\'t set rpm when the protocol says × g, or the other way round','Don\'t set the wrong speed or time'],
+  art:'<rect x="24" y="34" width="112" height="62" rx="8" fill="#0d1b2a"/><text x="80" y="66" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="18" font-weight="700" fill="#e8f0ff">5000</text><text class="a" x="80" y="86" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#7fe0a8" style="animation-name:c5a">× g</text><text class="a" x="80" y="86" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#ffb59a" style="animation-name:c5b">rpm</text>'},
+ {h:'Wait for a full stop',p:'Let the rotor come to a complete stop before you open the lid. A spinning rotor can injure you.',x:['Don\'t open the lid while it is spinning'],
+  art:rotorArt({0:O,6:O,3:W,9:W},'','  class="a" style="animation-name:c6;transform-origin:80px 66px"')},
+];
+
+const SLOTS=12,TOL=.06;
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const $=i=>document.getElementById(i);
+let api,st,dragId=null,spinTimer;
+const ang=i=>(-90+i*30)*Math.PI/180;
+const pos=(i,r=130)=>[240+Math.cos(ang(i))*r,220+Math.sin(ang(i))*r];
+const mass=id=>1+st.tubes[id].vol;
+function imbalance(){let x=0,y=0;st.slot.forEach((id,i)=>{if(id){x+=mass(id)*Math.cos(ang(i));y+=mass(id)*Math.sin(ang(i))}});return Math.hypot(x,y)}
+const fmtS=s=>s.toLocaleString();
+
+function mkRounds(p){
+ if(p)return [{vols:[1,1,1,1,1,1],open:[2],sp:2000,u:'g',t:5},{vols:[1,1,1,1,1],open:[],sp:10000,u:'g',t:1},{vols:[1.5,1.5,.8],open:[0],sp:3000,u:'rpm',t:2}];
+ const v=R([.5,1,1.5]);const rpmRound=R([0,1,2]);
+ return [0,1,2].map(i=>{const n=i===0?R([4,6]):i===1?R([3,5,7]):R([3,4,5]);const vols=i<2?Array(n).fill(i?R([.5,1,1.5]):v):Array.from({length:n},()=>R([.5,.8,1,1.5]));
+  return {vols,open:Math.random()<.5?[Math.floor(Math.random()*n)]:[],sp:i===rpmRound?R([3000,4000]):R([1000,2000,5000,10000,13000]),u:i===rpmRound?'rpm':'g',t:R([1,2,5,10])}})}
+function loadRound(){const r=st.rounds[st.r];st.tubes={};st.tray=[];st.slot=Array(SLOTS).fill(null);st.sel=null;st.lid=false;st.phase='load';st.unit='g';st.speed='';st.time='';st.nw=0;st.rw={};
+ r.vols.forEach((v,i)=>{const id='S'+i;st.tubes[id]={vol:v,kind:'s',cap:!r.open.includes(i),name:String.fromCharCode(65+i)};st.tray.push(id)})}
+function mount(root,A){
+ api=A;st=A.st;
+ if(!st.rounds){st.rounds=mkRounds(A.practice);st.r=0;loadRound()}
+ root.innerHTML='<svg id="csv" viewBox="0 0 880 440" role="img" aria-label="Top view of a 12-slot centrifuge rotor and the centrifuge control panel"></svg><div class="ctl" id="cctl"></div>';
+ $('csv').addEventListener('pointerdown',e=>{const s=e.target.closest('[data-slot]');if(!s||api.over)return;e.preventDefault();tapSlot(+s.dataset.slot)});
+ document.addEventListener('pointerup',e=>{if(!dragId)return;const id=dragId;dragId=null;const el=document.elementFromPoint(e.clientX,e.clientY),s=el&&el.closest&&el.closest('[data-slot]');if(s)place(id,+s.dataset.slot)});
+ if(st.phase==='spin'){st.phase='done'}
+ render();
+}
+const name=id=>st.tubes[id].kind==='s'?'Sample '+st.tubes[id].name:'Water balance';
+function tapSlot(i){if(st.phase!=='load'){api.log('info',st.phase==='spin'?'Wait for it to stop.':'Open the lid and take the tubes out first.');return render()}
+ const cur=st.slot[i];
+ if(st.sel&&st.tray.includes(st.sel)){place(st.sel,i);return}
+ if(cur){st.slot[i]=null;st.tray.push(cur);st.sel=cur;api.log('info',name(cur)+' back in the rack.');render()}}
+function place(id,i){if(st.phase!=='load'||api.over)return;if(st.lid){api.log('info','Open the lid to load tubes.');return render()}
+ const prev=st.slot[i];if(prev){st.tray.push(prev)}
+ const from=st.slot.indexOf(id);if(from>=0)st.slot[from]=null;
+ st.tray=st.tray.filter(x=>x!==id);st.slot[i]=id;st.sel=null;api.log('info',name(id)+' ('+st.tubes[id].vol+' mL) in slot '+(i+1)+'.');render()}
+const A={
+ cap(){const id=st.sel;if(!id||st.tubes[id].cap){api.log('info','Select a tube with an open cap first.');return render()}st.tubes[id].cap=true;api.log('ok','Closed the cap on '+name(id)+'.');render()},
+ make(){const v=Math.round(+$('bv').value*10)/10;if(!(v>=.1&&v<=2)){api.log('info','Pick a volume between 0.1 and 2.0 mL.');return render()}st.nw++;const id='W'+st.nw;st.tubes[id]={vol:v,kind:'w',cap:true,name:'W'+st.nw};st.tray.push(id);st.sel=id;api.log('ok','Made a water balance tube with '+v+' mL.');render()},
+ discard(){const id=st.sel;if(!id||st.tubes[id].kind!=='w'||!st.tray.includes(id)){api.log('info','Select an unused balance tube in the rack to discard it.');return render()}st.tray=st.tray.filter(x=>x!==id);delete st.tubes[id];st.sel=null;render()},
+ lid(){if(st.phase==='spin'){if(!st.rw.openSpin){st.rw.openSpin=1;mk('Opened the lid while it was spinning.','Wait for the rotor to stop completely. A spinning rotor can injure you.')}return render()}
+  if(st.phase==='done'){nextRound();return}st.lid=!st.lid;api.log('info',st.lid?'Lid closed.':'Lid open.');render()},
+ unit(u){if(st.phase!=='load')return;st.unit=u;render()},
+ start(){if(st.phase!=='load')return;const r=st.rounds[st.r];st.speed=$('sp').value;st.time=$('tm').value;
+  if(st.tray.some(id=>st.tubes[id].kind==='s')){api.log('info','Load every sample first.');return render()}
+  if(!st.slot.some(Boolean)){api.log('info','The rotor is empty.');return render()}
+  if(!st.lid){if(!st.rw.lid){st.rw.lid=1;mk('Tried to start with the lid open.','Close the lid first. Centrifuges should never run open.')}else api.log('warn','Close the lid first.');return render()}
+  if(st.slot.some(id=>id&&!st.tubes[id].cap)&&!st.rw.cap){st.rw.cap=1;mk('Spun a tube with its cap open.','It sprays sample around the rotor. Close every cap before loading.')}
+  if(st.unit!==r.u){if(!st.rw.unit){st.rw.unit=1;mk('Set the wrong units.','The protocol says '+(r.u==='g'?'× g':'rpm')+', not '+(st.unit==='g'?'× g':'rpm')+'.')}}
+  else if(+st.speed!==r.sp||+st.time!==r.t){if(!st.rw.set){st.rw.set=1;mk('Set the wrong speed or time.','The protocol says '+fmtS(r.sp)+' '+(r.u==='g'?'× g':'rpm')+' for '+r.t+' min.')}}
+  if(imbalance()>TOL){if(!st.rw.bal){st.rw.bal=1;mk('Started an unbalanced rotor.','It shook hard and you had to stop it. Opposite tubes need the same mass.')}else api.log('warn','Still unbalanced. It shook again.');
+   const sv=$('csv');sv.classList.remove('shake');void sv.getBoundingClientRect();sv.classList.add('shake');st.lid=false;return render()}
+  st.phase='spin';api.log('ok','Spinning.');render();clearTimeout(spinTimer);spinTimer=setTimeout(()=>{st.phase='done';api.log('ok','Run finished and the rotor has stopped.');render()},2600)},
+};
+// each load is its own run, so the same mistake can count once per load
+const mk=(m,w)=>api.mistake(m,w,m+'#'+st.r);
+function nextRound(){api.log('ok','Round '+(st.r+1)+' done.');st.r++;if(st.r>=st.rounds.length){st.r=st.rounds.length-1;st.phase='end';api.finish('<p style="margin:10px 0 0;font-size:15px">You loaded and ran '+st.rounds.length+' different loads.</p>');return render()}loadRound();render()}
+
+function hint(){const r=st.rounds[st.r];
+ if(st.phase==='spin')return 'Wait for it to stop.';if(st.phase==='done')return 'Open the lid and take the tubes out.';if(st.phase==='end')return '';
+ const open=Object.keys(st.tubes).find(id=>!st.tubes[id].cap);if(open)return 'Close the cap on '+name(open)+': select it, then click Close cap.';
+ const t=st.tray.find(id=>st.tubes[id].kind==='s');if(t)return 'Drag '+name(t)+' into a slot, or tap it and then tap a slot.';
+ if(imbalance()>TOL){for(let i=0;i<SLOTS;i++){const id=st.slot[i];if(!id)continue;const o=st.slot[(i+6)%SLOTS];
+   if(!o){const tri=[4,8].every(k=>{const x=st.slot[(i+k)%SLOTS];return x&&Math.abs(mass(x)-mass(id))<.01});if(!tri)return 'Slot '+(i+1)+' has nothing opposite. Make a water balance tube of '+st.tubes[id].vol+' mL for slot '+((i+6)%SLOTS+1)+', or space three tubes evenly.'}
+   else if(Math.abs(mass(o)-mass(id))>.01)return 'Slots '+(i+1)+' and '+((i+6)%SLOTS+1)+' face each other but hold different volumes.'}
+  return 'Not balanced yet. Pair every tube with an equal one straight across.'}
+ if(st.lid===false)return 'Balanced. Close the lid.';
+ if(st.unit!==r.u)return 'Switch the unit to '+(r.u==='g'?'× g':'rpm')+'.';
+ if(+($('sp')?$('sp').value:st.speed)!==r.sp||+($('tm')?$('tm').value:st.time)!==r.t)return 'Set '+fmtS(r.sp)+' '+(r.u==='g'?'× g':'rpm')+' for '+r.t+' min.';
+ return 'Press Start.'}
+
+function render(){
+ if(!st)return;const r=st.rounds[st.r],ov=api.over;
+ let h='<g id="rot" class="'+(st.phase==='spin'?'spin':'')+'"><circle cx="240" cy="220" r="190" fill="#c9d0da" stroke="#8a93a0" stroke-width="3"/><circle cx="240" cy="220" r="178" fill="#dde2e9"/><circle cx="240" cy="220" r="34" fill="#8a93a0"/><circle cx="240" cy="220" r="14" fill="#6b7480"/>';
+ for(let i=0;i<SLOTS;i++){const [x,y]=pos(i),id=st.slot[i];
+  h+='<g class="slot" data-slot="'+i+'" role="button" aria-label="Slot '+(i+1)+(id?', '+name(id)+' '+st.tubes[id].vol+' mL':', empty')+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="27" fill="#6b7480"/>';
+  if(id){const t=st.tubes[id];h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="23" fill="'+(t.kind==='s'?'#ff8a5c':'#9dc0ff')+'" stroke="'+(t.cap?'#fff':'#c42f1a')+'" stroke-width="'+(t.cap?2:4)+'"'+(t.cap?'':' stroke-dasharray="5 4"')+'/><text x="'+x.toFixed(1)+'" y="'+(y-2).toFixed(1)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#121826">'+t.name+'</text><text x="'+x.toFixed(1)+'" y="'+(y+12).toFixed(1)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="600" fill="#121826">'+t.vol+'</text>'}
+  h+='</g>';const [lx,ly]=pos(i,162);h+='<text x="'+lx.toFixed(1)+'" y="'+(ly+5).toFixed(1)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">'+(i+1)+'</text>'}
+ h+='</g>';
+ if(st.lid)h+='<circle cx="240" cy="220" r="196" fill="rgba(140,150,165,.55)" stroke="#6b7480" stroke-width="4"/><text x="240" y="226" text-anchor="middle" font-family="Lato,sans-serif" font-size="18" font-weight="700" fill="#121826">'+(st.phase==='spin'?'Spinning':'Lid closed')+'</text>';
+ // control panel
+ h+='<rect x="510" y="70" width="330" height="300" rx="18" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="540" y="100" width="270" height="96" rx="8" fill="#0d1b2a"/>';
+ h+='<text x="560" y="138" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="26" font-weight="700" fill="#e8f0ff">'+(st.speed?fmtS(+st.speed):'----')+'</text><text x="790" y="138" text-anchor="end" font-family="Lato,sans-serif" font-size="16" font-weight="700" fill="#7fe0a8">'+(st.unit==='g'?'× g':'rpm')+'</text>';
+ h+='<text x="560" y="178" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="22" font-weight="700" fill="#e8f0ff">'+(st.time?st.time+':00':'--:--')+'</text><text x="790" y="178" text-anchor="end" font-family="Lato,sans-serif" font-size="14" font-weight="600" fill="#a3adbf">min</text>';
+ h+='<circle cx="600" cy="260" r="26" fill="'+(st.phase==='spin'?'#4cc58b':'#a7afba')+'"/><text x="600" y="306" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">running</text>';
+ h+='<circle cx="750" cy="260" r="26" fill="'+(st.lid?'#1240e0':'#a7afba')+'"/><text x="750" y="306" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">lid locked</text>';
+ h+='<text x="675" y="350" text-anchor="middle" font-family="Lato,sans-serif" font-size="14" font-weight="600" fill="#121826">Protocol: '+fmtS(r.sp)+' '+(r.u==='g'?'× g':'rpm')+', '+r.t+' min</text>';
+ $('csv').innerHTML=h;
+ // controls
+ const B=(id,txt,dis,cls)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const L=st.phase==='load';
+ const keepFocus=['sp','tm','bv'].find(i=>$(i)&&document.activeElement===$(i));
+ const vals={sp:$('sp')?$('sp').value:st.speed,tm:$('tm')?$('tm').value:st.time,bv:$('bv')?$('bv').value:'1.0'};
+ if(!keepFocus){
+ $('cctl').innerHTML='<div class="row"><span class="k">Rack</span><div class="tray">'+(st.tray.length?st.tray.map(id=>{const t=st.tubes[id];return '<button class="chip'+(t.kind==='w'?' w':'')+'" data-t="'+id+'" aria-pressed="'+(st.sel===id)+'"'+(ov||!L?' disabled':'')+'><i></i>'+name(id)+' · '+t.vol+' mL'+(t.cap?'':' <span class="open">cap open</span>')+'</button>'}).join(''):'<span class="note">Everything is in the rotor.</span>')+'</div></div>'
+ +'<div class="row"><span class="k">Tubes</span>'+B('cap','Close cap',!st.sel||st.tubes[st.sel].cap||!L)+'<input class="n" id="bv" type="number" min="0.1" max="2" step="0.1" value="'+vals.bv+'" aria-label="Balance tube volume in mL"'+(ov||!L?' disabled':'')+'>'+B('make','Make water balance tube (mL)',!L)+B('discard','Discard balance tube',!L)+'</div>'
+ +'<div class="row"><span class="k">Settings</span>'+B('ug','× g',!L).replace('data-a="ug"','data-a="ug" aria-pressed="'+(st.unit==='g')+'"')+B('ur','rpm',!L).replace('data-a="ur"','data-a="ur" aria-pressed="'+(st.unit==='rpm')+'"')+'<input class="n" id="sp" type="number" placeholder="speed" value="'+vals.sp+'" aria-label="Speed"'+(ov||!L?' disabled':'')+'><input class="n" id="tm" type="number" placeholder="min" value="'+vals.tm+'" aria-label="Time in minutes"'+(ov||!L?' disabled':'')+'></div>'
+ +'<div class="row"><span class="k">Run</span>'+B('lid',st.phase==='done'?'Open lid, take tubes out':st.lid?'Open lid':'Close lid')+B('start','Start',!L,'pri')+'<span class="note">Round '+(st.r+1)+' of '+st.rounds.length+'</span></div>'
+ +'<p class="note" style="margin:0">Drag a tube from the rack onto a slot, or tap the tube and then the slot. Tap a loaded slot to take its tube back out.</p>';
+ const map={cap:A.cap,make:A.make,discard:A.discard,lid:A.lid,ug:()=>A.unit('g'),ur:()=>A.unit('rpm'),start:A.start};
+ $('cctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('cctl').querySelectorAll('[data-t]').forEach(c=>c.addEventListener('pointerdown',e=>{if(api.over||st.phase!=='load')return;e.preventDefault();const id=c.dataset.t;dragId=id;st.sel=id;$('cctl').querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===id));
+   const cb=$('cctl').querySelector('[data-a="cap"]');if(cb)cb.disabled=st.tubes[id].cap}));
+ ['sp','tm'].forEach(i=>$(i).addEventListener('input',()=>{st.speed=$('sp').value;st.time=$('tm').value;api.task(taskT(),hint(),[st.r,st.rounds.length])}));
+ }
+ api.task(taskT(),hint(),[st.r+(st.phase==='end'?1:0),st.rounds.length]);
+ api.stat('<dl><dt>Round</dt><dd>'+(st.r+1)+' of '+st.rounds.length+'</dd><dt>Samples</dt><dd>'+r.vols.length+' tubes</dd><dt>In rotor</dt><dd>'+st.slot.filter(Boolean).length+' tubes</dd><dt>Lid</dt><dd>'+(st.lid?'closed':'open')+'</dd></dl>');
+}
+const taskT=()=>{const r=st.rounds[st.r];return 'Spin '+r.vols.length+' samples ('+[...new Set(r.vols)].join(', ')+' mL) at '+fmtS(r.sp)+' '+(r.u==='g'?'× g':'rpm')+' for '+r.t+' min.'};
+BB.module({id:'centrifuge',num:4,title:'Centrifuge balancing',blurb:'Load a rotor so it spins safely: caps closed, tubes balanced by mass, the right units and settings, and hands off until it stops.',
+ learnTitle:'How to run a centrifuge safely',intro:'Six steps. An unbalanced centrifuge can wreck the machine, so balance is everything.',
+ controls:'drag tubes from the rack onto rotor slots, or tap a tube and then a slot. Make water balance tubes when you need them, close the lid, set the speed, units and time, then press Start. There are three loads to run.',
+ startMsg:'Close any open caps, then load the rotor.',steps:STEPS,why:[["Caps closed", "At thousands of g an open tube sprays its sample around the rotor, contaminating it and possibly spreading a hazard."], ["Balance by mass", "Uneven weight makes the rotor wobble at speed. That can wreck the motor, and a failed rotor can break out of the machine."], ["Opposite pairs", "Opposite tubes of the same mass cancel out. Three equal tubes 120° apart also cancel."], ["Match balance tube volume", "A water tube has to match the mass it faces. For most samples, the same volume is close enough."], ["Lid closed", "The lid contains the rotor and anything that breaks or leaks. Most machines lock it while spinning."], ["× g versus rpm", "Rpm is how fast it turns. × g is the force your sample feels, which also depends on the rotor's size. The same rpm gives a different g in a different rotor."], ["Right speed and time", "Too gentle and cells don't pellet. Too hard and you can break cells or pack the pellet so tight it won't resuspend."], ["Wait for a full stop", "A spinning rotor has a lot of energy. Opening early can hurt your hand and swirls the pellet back up."]],mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

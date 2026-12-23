@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge SDS-PAGE</title>
+<meta name="claude:search" content="Bench Bridge SDS-PAGE module: cast a polyacrylamide gel for a western blot. Wear gloves, pick the resolving gel percentage for your protein's size, add APS and TEMED last, overlay with isopropanol, pour a pH 6.8 stacking gel, prepare samples in Laemmli buffer with reducing agent and heat, check the tank for leaks, load a prestained ladder and samples, run at 80 V then 120 V, stop at the bottom and find where the target runs. Practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+#psv .lane,#psv .tgt{cursor:pointer}
+.bub{animation:bub .8s linear infinite}
+@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+@keyframes d1{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes d2{0%,20%{height:0}70%,100%{height:60px}}
+@keyframes d3{0%{transform:translateY(0)}100%{transform:translateY(64px)}}
+@keyframes d4{0%,20%{transform:translateY(-30px)}55%,100%{transform:translateY(0)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const cass=(inner)=>'<rect x="40" y="10" width="80" height="112" rx="3" fill="#e8eef8" stroke="#8e99aa" stroke-width="2"/>'+(inner||'');
+const LADC=['#3b5bdb','#3b5bdb','#3b5bdb','#e03131','#3b5bdb','#3b5bdb','#2f9e44','#3b5bdb','#3b5bdb','#3b5bdb'];
+const STEPS=[
+ {h:'Gloves on, pick the percentage',p:'Unpolymerized acrylamide is a neurotoxin, so wear gloves. Match the resolving gel to your protein: about 8% for big proteins over 100 kDa, 10% for 30 to 100 kDa, 15% for small ones under 30 kDa.',x:['Don\'t handle acrylamide without gloves','Don\'t use the wrong gel percentage for your protein\'s size'],
+  art:cass('<text x="80" y="70" text-anchor="middle" font-size="20" font-weight="700" fill="#1240e0">10%</text>')},
+ {h:'Resolving gel: APS and TEMED last',p:'Mix water, pH 8.8 Tris, acrylamide and SDS first. APS and TEMED start polymerization, so they go in last, right before you pour. Then cover the top with isopropanol so it sets flat.',x:['Don\'t add APS and TEMED before the other ingredients','Don\'t skip the isopropanol overlay'],
+  art:cass('<rect class="a" x="42" y="40" width="76" style="animation-name:d2" fill="#cfe0f7"/><rect x="42" y="36" width="76" height="4" fill="#f3e9c6"/>')},
+ {h:'Stacking gel: pH 6.8, then the comb',p:'Wait until the resolving gel has set, pour off the isopropanol and rinse. The stacking gel uses pH 6.8 Tris, which squeezes the samples into a thin line before they enter the resolving gel. Pour it and slide the comb in.',x:['Don\'t pour the stacking gel before the resolving gel has set','Don\'t use pH 8.8 buffer in the stacking gel'],
+  art:cass('<rect x="42" y="44" width="76" height="76" fill="#cfe0f7"/><rect x="42" y="22" width="76" height="22" fill="#e9f2e3"/><g class="a" style="animation-name:d4">'+[0,1,2,3,4].map(i=>'<rect x="'+(48+i*14)+'" y="14" width="10" height="20" fill="#5d6570"/>').join('')+'<rect x="44" y="8" width="72" height="8" fill="#5d6570"/></g>')},
+ {h:'Prepare samples: Laemmli, reducing agent, heat',p:'Add 4× Laemmli buffer at one third of your sample volume so it ends up 1×. Make sure it contains a reducing agent (β-mercaptoethanol or DTT). Heat at 95 °C for 5 minutes, then spin down. This unfolds the proteins and coats them in negative charge.',x:['Don\'t add the wrong volume of 4× Laemmli buffer','Don\'t leave out the reducing agent','Don\'t skip heating the samples'],
+  art:'<path d="M56 30h24v46l-7 16h-10l-7-16z" fill="#c9b8f2" stroke="#8e99aa" stroke-width="2"/><rect x="20" y="90" width="120" height="26" rx="6" fill="#ffd2c2" stroke="#e08a6a"/><text class="a" x="80" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#b8431c" style="animation-name:d1">95 °C · 5 min</text>'},
+ {h:'Set up the tank, check for leaks',p:'Clamp the gel in, fill the inner chamber with running buffer first and watch for a minute. If the level drops, it leaks, and the run will fail. Then fill the outer chamber and pull the comb.',x:['Don\'t skip the leak check'],
+  art:'<rect x="20" y="20" width="120" height="96" rx="8" fill="#cfe0f7" stroke="#8e99aa" stroke-width="2"/><rect x="50" y="30" width="60" height="80" fill="#e8eef8" stroke="#8e99aa"/><path class="a" d="M50 40h60" stroke="#1240e0" stroke-width="3" style="animation-name:d1"/>'},
+ {h:'Load the ladder and your samples',p:'Prestained ladder in lane 1, then your samples in the planned lanes. Fresh tip for every sample, tip just inside the well, dispense slowly.',x:['Don\'t load a sample into the wrong lane','Don\'t reuse a tip between samples'],
+  art:cass([0,1,2,3,4].map(i=>'<rect x="'+(48+i*14)+'" y="16" width="10" height="8" fill="'+(i===0?'#3b5bdb':i<3?'#8a6be0':'#c9ced6')+'"/>').join('')+'<g class="a" style="animation-name:d4"><path d="M76 -10h6l2 26h-10z" fill="#eef0f4" stroke="#8a93a0"/></g>')},
+ {h:'Run: 80 V, then 120 V, stop at the bottom',p:'Lid on, red to red. Run at 80 V until the dye front enters the resolving gel, then turn it up to about 120 V. Never go over 150 V. Stop when the dye front reaches the bottom, so your proteins don\'t run off.',x:['Don\'t run above 100 V while samples are still in the stacking gel','Don\'t run above 150 V','Don\'t stop before the dye front is near the bottom','Don\'t run the dye front off the gel'],
+  art:cass('<g class="a" style="animation-name:d3"><path d="M42 34h76" stroke="#3b5bdb" stroke-width="4"/></g>')},
+ {h:'Find your target on the ladder',p:'A prestained ladder is visible without staining. Find the two ladder bands your target\'s size falls between. That\'s where your protein is, and where you\'ll look on the blot.',x:['Don\'t misplace where your target runs'],
+  art:cass([22,34,46,58,72,86,100,112].map((y,i)=>'<rect x="46" y="'+y+'" width="14" height="3" fill="'+LADC[i]+'"/>').join('')+'<rect class="a" x="64" y="64" width="40" height="4" rx="2" fill="#ff5a36" style="animation-name:d1"/>')},
+];
+const WHY=[["Safety and resolution","Liquid acrylamide is absorbed through skin and damages nerves. The gel percentage sets the pore size. Too tight and big proteins barely move, too loose and small ones run off together."],
+["Polymerization order","APS makes radicals and TEMED speeds that up, so the gel starts setting at once. Added early, it sets in the tube. Air stops polymerization, so the isopropanol layer gives a straight, set top edge."],
+["The stacking gel","Its lower pH and looser mesh pack every protein into one thin line before separation starts. That's what makes bands sharp. With the wrong buffer, bands come out fuzzy."],
+["Denature and reduce","SDS coats proteins in negative charge so they separate by size alone. Heat unfolds them, and the reducing agent breaks disulfide bonds. Without it, proteins stay folded or stuck together and run at the wrong size."],
+["Leak check","If the inner chamber drains, the top of the gel loses contact with the buffer and current stops flowing through your lanes."],
+["Loading","The ladder is your size ruler. A lane plan and fresh tips mean each lane holds exactly one sample."],
+["Voltage","A slow start lets proteins stack. Too hot and the gel warms, which curves and smears bands. Stopping at the bottom gives the most separation without losing the smallest proteins."],
+["Find the target","Knowing where your protein runs tells you where to look on the blot and whether a band is the right size."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const LAD=[250,150,100,75,50,37,25,20,15,10];
+const STAGES=['Cast','Samples','Set up','Load','Run','Read'];
+const GX=150,GY=70,GW=420,GH=210,LW=42;
+let api,st,tk;
+const pctFor=kd=>kd>100?8:kd>=30?10:15;
+function mkTask(p){if(p)return {tgt:{n:'β-catenin',kd:92},names:['Control','Treated'],vol:[12.4,16.2]};const T=R([{n:'mTOR',kd:289},{n:'EGFR',kd:175},{n:'β-catenin',kd:92},{n:'Akt',kd:60},{n:'ERK1/2',kd:42},{n:'GFP',kd:27},{n:'LC3B',kd:15},{n:'Histone H3',kd:17}]);const n=R([2,3]);return {tgt:T,names:['Control','Treated','Knockdown'].slice(0,n),vol:Array.from({length:n},()=>Math.round((8+Math.random()*12)*10)/10)}}
+function mount(root,A){
+ api=A;st=A.st;window.__st=()=>st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,gloves:false,pct:null,base:false,apsR:false,poured:false,iso:false,setR:false,sbuf:null,sPoured:false,comb:false,setS:false,lae:{},red:false,heat:false,spin:false,clamp:false,leak:false,outer:false,pulled:false,sel:null,tip:null,lanes:Array(10).fill(null),volt:'',lid:false,on:false,p:0,hot:false,click:null});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="psv" viewBox="0 0 880 320" role="img" aria-label="Vertical gel cassette in a tank, next to a power supply"></svg><div class="ctl" id="pctl"></div>';
+ $('psv').addEventListener('pointerdown',e=>{if(api.over)return;const l=e.target.closest('[data-lane]');if(l&&st.stage===3){e.preventDefault();load(+l.dataset.lane);return}
+  if(st.stage===5&&st.click==null&&e.target.closest('#gelarea')){const pt=$('psv').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const y=pt.matrixTransform($('psv').getScreenCTM().inverse()).y;answer(y)}});
+ clearInterval(tk);tk=setInterval(tick,200);
+ render();
+}
+const plan=()=>['L',...st.task.names.map((n,i)=>'S'+(i+1))];
+const nm=id=>id==='L'?'the ladder':st.task.names[+id.slice(1)-1];
+function tick(){if(!st||api.over||!st.on)return;const v=+st.volt;
+ if(st.p<0.15&&v>100&&!st.fastStack){st.fastStack=1;api.mistake('Ran above 100 V while samples were in the stacking gel.','Proteins need a slow start to stack into a thin line. Run 80 V until the dye enters the resolving gel.','stack')}
+ if(v>150&&!st.hot){st.hot=true;api.mistake('Ran the gel above 150 V.','The gel heats up, and bands curve and smear. Stay around 120 V.')}
+ st.p+=0.006*(v/100);if(st.p>=1.08){st.p=1.08;st.on=false;api.mistake('Ran the dye front off the gel.','The smallest proteins ran out into the buffer. Stop when the dye reaches the bottom.','off')}render(true)}
+// ladder/target band position (fraction down resolving gel at full run)
+function frac(kd){const w={8:[300,25],10:[220,12],15:[110,7]}[st.pct||10];let f=(Math.log10(w[0])-Math.log10(kd))/(Math.log10(w[0])-Math.log10(w[1]));if(f<0)f=f*.15;if(f>1)f=1+(f-1)*.2;return Math.max(-.02,f)}
+const bandY=kd=>GY+26+Math.min(st.p,1.08)/1*(GH-30)*frac(kd)*0.95;
+function answer(y){const kd=st.task.tgt.kd,ty=bandY(kd);let lo=null,hi=null;LAD.forEach(s=>{const yy=bandY(s);if(s>=kd&&(lo==null||yy>lo))lo=yy;if(s<=kd&&(hi==null||yy<hi))hi=yy});
+ const top=lo==null?ty-15:Math.min(lo,ty-6),bot=hi==null?ty+15:Math.max(hi,ty+6);st.click=y;
+ if(y>=top-3&&y<=bot+3)api.log('ok','Right. '+st.task.tgt.n+' ('+kd+' kDa) runs there.');else api.mistake('Misplaced where your target runs.',st.task.tgt.n+' is '+kd+' kDa, so it runs between the ladder bands just above and below that size.');render()}
+const lv=i=>Math.round(st.task.vol[i]/3*10)/10;
+const A={
+ gloves(){st.gloves=true;api.log('ok','Gloves on.');render()},
+ pct(x){if(st.poured)return;st.pct=x;api.log('info',x+'% resolving gel selected.');render()},
+ base(){if(st.base)return;if(!st.pct)return api.log('info','Pick the percentage first.'),render();if(!st.gloves)api.mistake('Handled acrylamide without gloves.','Unpolymerized acrylamide is absorbed through skin and is a neurotoxin. Gloves on first.','gloves');st.base=true;api.log('ok','Water, pH 8.8 Tris, acrylamide and SDS mixed.');render()},
+ aps(){if(st.apsR)return;if(!st.pct)return api.log('info','Pick the percentage first.'),render();if(!st.gloves)api.mistake('Handled acrylamide without gloves.','Unpolymerized acrylamide is absorbed through skin and is a neurotoxin. Gloves on first.','gloves');if(!st.base)api.mistake('Added APS and TEMED before the other ingredients.','Polymerization started in an incomplete mix, so it set unevenly. They go in last.');st.apsR=true;st.base=true;api.log('ok','APS and TEMED in. Pour right away.');render()},
+ pour(){if(st.poured)return;if(!st.apsR)return api.log('info','Mix the gel, with APS and TEMED last, first.'),render();if(st.pct!==pctFor(st.task.tgt.kd))api.mistake('Used the wrong gel percentage.','A '+st.task.tgt.kd+' kDa protein separates best in a '+pctFor(st.task.tgt.kd)+'% gel.');st.poured=true;api.log('ok','Resolving gel poured to about 1 cm below where the comb will sit.');render()},
+ iso(){if(st.iso||!st.poured||st.setR)return;st.iso=true;api.log('ok','Thin layer of isopropanol on top.');render()},
+ setR(){if(!st.poured)return api.log('info','Pour the gel first.'),render();if(st.setR)return;if(!st.iso)api.mistake('Skipped the isopropanol overlay.','Air stopped the top from setting flat, so the stacking interface is wavy and bands will be crooked.');st.setR=true;api.log('ok','Waited 20 min. Set. Poured off the isopropanol and rinsed with water.');render()},
+ sbuf(v){if(st.sPoured)return;st.sbuf=v;render()},
+ spour(){if(st.sPoured)return;if(!st.poured)return api.log('info','Pour the resolving gel first.'),render();if(!st.sbuf)return api.log('info','Pick the stacking gel buffer first.'),render();
+  if(!st.setR){api.mistake('Poured the stacking gel before the resolving gel set.','The two layers mixed, so there\'s no sharp boundary for proteins to stack against.');st.setR=true}
+  if(st.sbuf==='8.8')api.mistake('Used pH 8.8 buffer in the stacking gel.','The stacking effect needs pH 6.8. Without it the bands come out fuzzy.');
+  st.sPoured=true;api.log('ok','Stacking gel poured.');render()},
+ comb(){if(!st.sPoured||st.comb)return;st.comb=true;api.log('ok','Comb in, no bubbles under the teeth.');render()},
+ setS(){if(!st.comb||st.setS)return;st.setS=true;api.log('ok','Stacking gel set.');render()},
+ lae(i){if(st.lae[i]!=null)return;const v=+$('lv'+i).value;if(!(v>0))return api.log('info','Enter the Laemmli volume.'),render();st.lae[i]=v;if(Math.abs(v-st.task.vol[i]/3)>0.11)api.mistake('Added the wrong volume of 4× Laemmli buffer.',st.task.vol[i]+' µL ÷ 3 = '+lv(i)+' µL, so the final buffer is 1×.','lae');else api.log('ok','Added '+v+' µL 4× Laemmli to '+st.task.names[i]+'.');render()},
+ red(){st.red=true;api.log('ok','β-mercaptoethanol added to the Laemmli buffer.');render()},
+ heat(){if(st.heat)return;if(Object.keys(st.lae).length<st.task.names.length)return api.log('info','Add Laemmli to every sample first.'),render();if(!st.red)api.mistake('Left out the reducing agent.','Disulfide bonds hold some proteins folded or stuck together, so they run at the wrong size.');st.heat=true;api.log('ok','95 °C for 5 min.');render()},
+ spin(){st.spin=true;api.log('ok','Quick spin to bring everything down.');render()},
+ clamp(){st.clamp=true;api.log('ok','Gel clamped in the tank, short plate facing in.');render()},
+ leak(){if(!st.clamp)return api.log('info','Clamp the gel in first.'),render();st.leak=true;api.log('ok','Inner chamber filled. Level holds steady after a minute, no leak.');render()},
+ outer(){if(!st.clamp)return api.log('info','Clamp the gel in first.'),render();if(!st.leak)api.mistake('Skipped the leak check.','If the inner chamber had been leaking, the run would fail. Fill it first and watch the level.');st.outer=true;st.leak=true;api.log('ok','Outer chamber filled.');render()},
+ pull(){if(!st.outer)return api.log('info','Fill the tank first.'),render();st.pulled=true;api.log('ok','Comb pulled straight up. Wells rinsed with running buffer.');render()},
+ tip(){if(st.tip&&!st.tip.id)return api.log('info','You already have a fresh tip on.'),render();st.tip={id:null};api.log('ok','Fresh tip on.');render()},
+ sel(id){st.sel=id;render()},
+ volt(){st.volt=$('vin').value},
+ lid(){if(st.on)return api.log('info','Turn the power off first.'),render();st.lid=!st.lid;api.log('info',st.lid?'Lid on, red to red.':'Lid off.');render()},
+ power(){if(st.on){st.on=false;api.log('info','Power off. Dye front '+Math.round(Math.min(st.p,1)*100)+'% down.');return render()}const v=+st.volt;if(!(v>=20&&v<=300))return api.log('info','Set a voltage first.'),render();if(!st.lid)return api.log('info','Put the lid on first.'),render();st.on=true;api.log('ok','Running at '+v+' V.');render()},
+ next(){const s=st.stage;
+  if(s===0&&!st.setS)return api.log('info','Finish casting: resolving gel, stacking gel, comb, then let it set.'),render();
+  if(s===1){if(Object.keys(st.lae).length<st.task.names.length)return api.log('info','Add Laemmli to every sample first.'),render();if(!st.red)api.mistake('Left out the reducing agent.','Disulfide bonds hold some proteins folded or stuck together, so they run at the wrong size.')}
+  if(s===2&&!st.pulled)return api.log('info','Set up the tank and pull the comb first.'),render();
+  if(s===3){const miss=plan().filter(id=>!st.lanes.some(l=>l&&l.id===id));if(miss.length)return api.log('info','Load '+nm(miss[0])+' first.'),render()}
+  if(s===4){if(st.on)return api.log('info','Turn the power off first.'),render();if(st.p<=0)return api.log('info','Run the gel first.'),render();if(st.p<0.8)api.mistake('Stopped before the dye front was near the bottom.','The proteins haven\'t separated much yet. Run until the dye reaches the bottom.')}
+  if(s===1&&!st.heat)api.mistake('Skipped heating the samples.','Without heat the proteins stay partly folded and run as smears.');
+  st.stage++;st.tip=null;st.sel=null;render()},
+ finish(){if(st.click==null)return api.log('info','Click on the gel where your target runs first.'),render();clearInterval(tk);api.finish('');render()},
+};
+function load(i){if(!st.sel)return api.log('info','Pick a sample first.'),render();if(!st.tip)return api.log('info','Put a fresh tip on first.'),render();if(st.lanes[i])return api.log('info','Lane '+(i+1)+' is already loaded.'),render();
+ const id=st.sel;if(st.lanes.some(l=>l&&l.id===id))return api.log('info',nm(id)+' is already loaded.'),render();
+ if(st.tip.id&&st.tip.id!==id)api.mistake('Reused a tip between samples.','The last sample on the tip went into this well too.','tip');st.tip.id=id;
+ const exp=plan().indexOf(id);if(i!==exp)api.mistake('Loaded a sample into the wrong lane.','Your plan puts '+nm(id)+' in lane '+(exp+1)+'.','lane');
+ st.lanes[i]={id};api.log('ok','Loaded '+nm(id)+' into lane '+(i+1)+'.');st.sel=null;render()}
+function render(light){
+ if(!st)return;const s=st.stage,t=st.task;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='';
+ if(s===1){h='<rect x="0" y="250" width="880" height="70" fill="var(--bench)"/><rect x="0" y="246" width="880" height="6" fill="var(--benchtop)"/>';
+  t.names.forEach((n,i)=>{const x=200+i*120;h+='<path d="M'+(x-18)+' 120h36v80l-12 26h-12l-12-26z" fill="'+(st.lae[i]!=null?'#c9b8f2':'#eef1f8')+'" stroke="#8e99aa" stroke-width="2"/><rect x="'+(x-20)+'" y="110" width="40" height="10" rx="3" fill="#a78bfa"/><text x="'+x+'" y="276" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">'+n+'</text><text x="'+x+'" y="294" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" fill="#6b7480">'+t.vol[i]+' µL lysate</text>'});
+  h+='<rect x="600" y="150" width="200" height="90" rx="10" fill="#ffd2c2" stroke="#e08a6a" stroke-width="2"/><text x="700" y="200" text-anchor="middle" font-family="Lato,sans-serif" font-size="16" font-weight="700" fill="#b8431c">'+(st.heat?'95 °C done':'Heat block 95 °C')+'</text>'}
+ else{
+  // tank + gel
+  if(s>=2)h+='<rect x="110" y="20" width="500" height="290" rx="14" fill="'+(st.outer?'#cfe0f7':'#e4e9f1')+'" stroke="#8a93a0" stroke-width="3"/>';
+  if(s>=4&&st.lid)h+='<rect x="104" y="14" width="512" height="302" rx="16" fill="rgba(120,135,160,.25)" stroke="#6b7480" stroke-width="3"/>';
+  h+='<g id="gelarea"><rect x="'+(GX-20)+'" y="'+(GY-40)+'" width="'+(GW+40)+'" height="'+(GH+50)+'" rx="4" fill="#eef3fb" stroke="#8e99aa" stroke-width="2"/>';
+  if(st.poured){const top=GY+26;h+='<rect x="'+(GX-16)+'" y="'+(st.sPoured?top:top+6)+'" width="'+(GW+32)+'" height="'+(GY+GH+6-top-(st.sPoured?0:6))+'" fill="#d7e5f7"/>';if(st.iso&&!st.setR)h+='<rect x="'+(GX-16)+'" y="'+(top-4)+'" width="'+(GW+32)+'" height="10" fill="#f3e9c6"/>'}
+  if(st.sPoured)h+='<rect x="'+(GX-16)+'" y="'+(GY-24)+'" width="'+(GW+32)+'" height="50" fill="#e4efdc"/>';
+  if(st.comb&&!st.pulled){h+='<rect x="'+(GX-18)+'" y="'+(GY-38)+'" width="'+(GW+36)+'" height="12" fill="#5d6570"/>';for(let i=0;i<10;i++)h+='<rect x="'+(GX+i*LW+4)+'" y="'+(GY-26)+'" width="'+(LW-12)+'" height="30" fill="#5d6570"/>'}
+  if(st.pulled)for(let i=0;i<10;i++){const l=st.lanes[i];h+='<rect x="'+(GX+i*LW+4)+'" y="'+(GY-24)+'" width="'+(LW-12)+'" height="28" fill="'+(l&&st.p===0?(l.id==='L'?'#9db2ea':'#b9a6ee'):'#c6d3e6')+'"/>';
+   if(s===3)h+='<g class="lane" data-lane="'+i+'" role="button" aria-label="Lane '+(i+1)+'"><rect x="'+(GX+i*LW)+'" y="'+(GY-60)+'" width="'+LW+'" height="80" fill="transparent"/><text x="'+(GX+i*LW+LW/2-2)+'" y="'+(GY-30)+'" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="700" fill="#4d5768">'+(i+1)+'</text></g>'}
+  // run: dye front and prestained ladder
+  if(st.p>0){const dy=GY+4+Math.min(st.p,1.08)*(GH-4);if(st.p<1.06)st.lanes.forEach((l,i)=>{if(l)h+='<rect x="'+(GX+i*LW+2)+'" y="'+(dy-2)+'" width="'+(LW-8)+'" height="4" fill="#3b5bdb" opacity=".8"/>'});
+   const li=st.lanes.findIndex(l=>l&&l.id==='L');if(li>=0)LAD.forEach((kd,k)=>{const y=bandY(kd);if(y<GY+GH+4)h+='<rect x="'+(GX+li*LW+3)+'" y="'+(y-2)+'" width="'+(LW-10)+'" height="'+(st.hot?6:4)+'" rx="1" fill="'+LADC[k]+'" opacity=".9"/>'+(s===5?'<text x="'+(GX-24)+'" y="'+(y+4)+'" text-anchor="end" font-family="Lato,sans-serif" font-size="11" fill="#4d5768">'+kd+'</text>':'')})}
+  if(s===5&&st.click!=null)h+='<path d="M'+GX+' '+st.click+'h'+(10*LW)+'" stroke="#ff5a36" stroke-width="2" stroke-dasharray="6 4"/>';
+  h+='</g>';
+  if(st.on)for(let k=0;k<12;k++)h+='<circle class="bub" style="animation-delay:'+(k*.06)+'s" cx="'+(140+k*38)+'" cy="300" r="2.5" fill="#fff"/>';
+  // power supply
+  if(s>=4){h+='<rect x="650" y="90" width="200" height="160" rx="14" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="674" y="110" width="152" height="54" rx="6" fill="#0d1b2a"/><text x="750" y="146" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="26" font-weight="700" fill="#e8f0ff">'+(st.volt?st.volt+' V':'--- V')+'</text><circle cx="710" cy="210" r="14" fill="'+(st.on?'#4cc58b':'#a7afba')+'"/><text x="790" y="215" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">'+(st.p>0?'dye '+Math.round(Math.min(st.p,1)*100)+'%':'')+'</text>'}
+  if(s===0)h+='<text x="700" y="120" font-family="Lato,sans-serif" font-size="14" font-weight="600" fill="#4d5768">'+(st.gloves?'Gloves on':'No gloves')+'</text>';
+ }
+ $('psv').innerHTML=h;
+ api.stat('<dl><dt>Gel</dt><dd>'+(st.pct?st.pct+'% resolving':'not chosen')+(st.sPoured?', '+(st.sbuf==='6.8'?'pH 6.8':'pH 8.8')+' stack':'')+'</dd><dt>Samples</dt><dd>'+(st.heat?'denatured':Object.keys(st.lae).length?'in Laemmli':'lysate')+'</dd><dt>Tank</dt><dd>'+(st.outer?'filled':st.leak?'inner filled':st.clamp?'gel clamped':'—')+'</dd><dt>Run</dt><dd>'+(st.on?'running':'off')+(st.p>0?', dye '+Math.round(Math.min(st.p,1)*100)+'%':'')+'</dd></dl>');
+ api.task('Run '+t.names.join(', ')+' on an SDS-PAGE gel to blot for '+t.tgt.n+' ('+t.tgt.kd+' kDa). Plan: ladder in lane 1, then '+t.names.join(', ')+' in lanes 2 to '+(t.names.length+1)+'.',hint(),[s,STAGES.length]);
+ if(!light)ctl();
+}
+function hint(){const s=st.stage,t=st.task;
+ if(s===0){if(!st.gloves)return 'Gloves on first.';if(!st.pct)return t.tgt.kd+' kDa means a '+pctFor(t.tgt.kd)+'% gel.';if(!st.base)return 'Mix the base ingredients.';if(!st.apsR)return 'Now APS and TEMED.';if(!st.poured)return 'Pour it.';if(!st.iso)return 'Overlay isopropanol.';if(!st.setR)return 'Wait for it to set.';if(st.sbuf!=='6.8'&&!st.sPoured)return 'Stacking gel takes pH 6.8 Tris.';if(!st.sPoured)return 'Pour the stacking gel.';if(!st.comb)return 'Insert the comb.';if(!st.setS)return 'Let it set.';return 'Next: samples.'}
+ if(s===1){const i=t.names.findIndex((n,j)=>st.lae[j]==null);if(i>=0)return t.vol[i]+' ÷ 3 = '+lv(i)+' µL for '+t.names[i]+'.';if(!st.red)return 'Add reducing agent.';if(!st.heat)return 'Heat 95 °C, 5 min.';if(!st.spin)return 'Quick spin.';return 'Next: set up.'}
+ if(s===2){if(!st.clamp)return 'Clamp the gel in.';if(!st.leak)return 'Fill the inner chamber and check for leaks.';if(!st.outer)return 'Fill the outer chamber.';if(!st.pulled)return 'Pull the comb.';return 'Next: load.'}
+ if(s===3){const nx=plan().find(id=>!st.lanes.some(l=>l&&l.id===id));if(!nx)return 'All loaded. Next: run.';if(!st.tip||st.tip.id)return 'Fresh tip for '+nm(nx)+'.';if(st.sel!==nx)return 'Select '+nm(nx)+'.';return 'Click lane '+(plan().indexOf(nx)+1)+'.'}
+ if(s===4){if(!st.lid&&st.p===0)return 'Lid on.';if(st.p<0.15)return st.on?'Stacking. Keep it at 80 V.':'Set 80 V and power on.';if(st.p<0.85)return +st.volt<110?'Dye is in the resolving gel. Turn it up to 120 V (type the new value).':'Running. Stop when the dye reaches the bottom.';return st.on?'Power off now.':'Next: read.'}
+ return st.click==null?'Click on the gel where '+t.tgt.kd+' kDa falls between the ladder bands.':'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage,t=st.task;let k='';
+ if(s===0)k='<div class="row"><span class="k">Safety</span>'+B('gloves','Put on gloves',st.gloves)+'</div><div class="row"><span class="k">Resolving</span>'+[8,10,15].map(x=>B('p'+x,x+'%',st.poured,'',st.pct===x)).join('')+'</div>'
+  +'<div class="row"><span class="k">Mix</span>'+B('base','Water, pH 8.8 Tris, acrylamide, SDS',st.base)+B('aps','APS and TEMED',st.apsR)+B('pour','Pour',st.poured)+'</div>'
+  +'<div class="row"><span class="k">Top</span>'+B('iso','Overlay isopropanol',st.iso||!st.poured||st.setR)+B('setR','Wait 20 min to set',st.setR||!st.poured)+'</div>'
+  +'<div class="row"><span class="k">Stacking</span>'+B('s68','pH 6.8 Tris',st.sPoured,'',st.sbuf==='6.8')+B('s88','pH 8.8 Tris',st.sPoured,'',st.sbuf==='8.8')+B('spour','Add APS, TEMED, pour',st.sPoured)+B('comb','Insert comb',st.comb||!st.sPoured)+B('setS','Let it set',st.setS||!st.comb)+'</div>';
+ if(s===1)k=t.names.map((n,i)=>'<div class="row"><span class="k">'+n+'</span><span class="note">'+t.vol[i]+' µL lysate +</span><input class="n" id="lv'+i+'" type="number" step="0.1" value="'+(st.lae[i]??'')+'" aria-label="4x Laemmli for '+n+' in microliters"'+(st.lae[i]!=null||ov?' disabled':'')+'><span class="note">µL 4× Laemmli</span>'+B('la'+i,'Add',st.lae[i]!=null)+'</div>').join('')
+  +'<div class="row"><span class="k">Denature</span>'+B('red','Add β-mercaptoethanol',st.red||st.heat)+B('heat','95 °C, 5 min',st.heat)+B('spin','Quick spin',st.spin||!st.heat)+'</div>';
+ if(s===2)k='<div class="row"><span class="k">Tank</span>'+B('clamp','Clamp the gel in',st.clamp)+B('leak','Fill inner chamber, watch for leaks',st.leak||!st.clamp)+B('outer','Fill outer chamber',st.outer||!st.clamp)+B('pull','Pull the comb',st.pulled||!st.outer)+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Samples</span><div class="chips">'+plan().map(id=>{const d=st.lanes.some(l=>l&&l.id===id);return '<button class="chip" data-s="'+id+'" aria-pressed="'+(st.sel===id)+'"'+(d||ov?' disabled':'')+'>'+(id==='L'?'Prestained ladder':nm(id))+(d?' ✓':'')+'</button>'}).join('')+'</div></div><div class="row"><span class="k">Tip</span>'+B('tip','Fresh tip')+'<span class="note">Then click a lane number on the gel.</span></div>';
+ if(s===4)k='<div class="row"><span class="k">Voltage</span><input class="n" id="vin" type="number" min="20" max="300" step="10" value="'+st.volt+'" aria-label="Voltage"'+(ov?' disabled':'')+'><span class="note">V (you can change it while running)</span></div><div class="row"><span class="k">Run</span>'+B('lid',st.lid?'Take the lid off':'Put the lid on')+B('pw',st.on?'Power off':'Power on',false,st.on?'':'pri')+'</div>';
+ if(s===5)k='<div class="row"><span class="k">Find it</span><span class="note">Click on the gel where '+t.tgt.n+' ('+t.tgt.kd+' kDa) should be.</span></div><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+ else k+='<div class="row"><span class="k"></span>'+B('next','Next: '+STAGES[s+1].toLowerCase(),false,'pri')+'</div>';
+ $('pctl').innerHTML=k;
+ const map={gloves:A.gloves,base:A.base,aps:A.aps,pour:A.pour,iso:A.iso,setR:A.setR,s68:()=>A.sbuf('6.8'),s88:()=>A.sbuf('8.8'),spour:A.spour,comb:A.comb,setS:A.setS,red:A.red,heat:A.heat,spin:A.spin,clamp:A.clamp,leak:A.leak,outer:A.outer,pull:A.pull,tip:A.tip,lid:A.lid,pw:A.power,next:A.next,fin:A.finish};
+ [8,10,15].forEach(x=>map['p'+x]=()=>A.pct(x));t.names.forEach((n,i)=>map['la'+i]=()=>A.lae(i));
+ $('pctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('pctl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>A.sel(b.dataset.s));
+ if($('vin'))$('vin').addEventListener('input',()=>{st.volt=$('vin').value;render(true)});
+}
+BB.module({id:'sdspage',num:15,title:'SDS-PAGE gel',blurb:'Cast a polyacrylamide gel, denature your samples, load next to a prestained ladder and run it, ready for a western blot.',
+ learnTitle:'How to run an SDS-PAGE gel',intro:'Eight steps, from casting the gel to finding where your protein runs.',
+ controls:'work through the stages shown above the gel. While it runs, you can type a new voltage at any time. Start low, then turn it up once the dye front reaches the resolving gel.',
+ startMsg:'Start by putting on gloves.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge DNA extraction (miniprep)</title>
+<meta name="claude:search" content="Bench Bridge DNA extraction module: a plasmid miniprep with a spin column. Pellet bacteria with a balanced spin, resuspend fully, lyse gently without vortexing and for no more than 5 minutes, neutralize, spin to clear the lysate, bind to the column, wash, dry spin, elute into a clean tube and measure yield and purity on a spectrophotometer. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+#tubeg{transition:transform .35s ease;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){#tubeg{transition:none}}
+@keyframes m1{0%,100%{transform:rotate(0)}40%,60%{transform:rotate(180deg)}}
+@keyframes m2{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes m3{0%,30%{transform:translateY(-30px);opacity:0}50%{opacity:1}80%,100%{transform:translateY(20px);opacity:0}}
+@keyframes m4{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes m5{0%,20%{opacity:1}60%,100%{opacity:.15}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const mtube=(fill,extra)=>'<path d="M62 20h36v66l-12 30h-12l-12-30z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="60" y="12" width="40" height="9" rx="3" fill="#c9ced6"/>'+(fill||'')+(extra||'');
+const col='<path d="M58 30h44l-6 50h-32z" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/><rect x="64" y="70" width="32" height="6" fill="#f3e9c6" stroke="#c4ab6c"/><path d="M54 78h52v32l-10 14h-32l-10-14z" fill="none" stroke="#8e99aa" stroke-width="2"/>';
+const STEPS=[
+ {h:'Pellet the cells, balanced',p:'Spin the overnight culture down so the bacteria form a pellet, then pour off the broth. Like every spin, the rotor needs a balance tube opposite yours.',x:['Don\'t spin without a balance tube'],
+  art:'<g class="a" style="animation-name:m4;transform-origin:80px 70px"><circle cx="80" cy="70" r="46" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><circle cx="80" cy="34" r="9" fill="#e8c87a"/><circle cx="80" cy="106" r="9" fill="#9dc0ff"/></g><circle cx="80" cy="70" r="6" fill="#8a93a0"/>'},
+ {h:'Resuspend completely in buffer 1',p:'Add the resuspension buffer and pipette or vortex until no clumps are left. Clumps that stay clumped never lyse.',x:['Don\'t move on with clumps still in the tube'],
+  art:mtube('<path d="M65 60h30v26l-11 27h-8l-11-27z" fill="#f3e3b5"/>','<g class="a" style="animation-name:m5"><circle cx="76" cy="96" r="4" fill="#c9a24a"/><circle cx="84" cy="88" r="3" fill="#c9a24a"/><circle cx="72" cy="82" r="3" fill="#c9a24a"/></g>')},
+ {h:'Lyse gently, 5 minutes at most',p:'Buffer 2 breaks the cells open and turns the lysate clear and thick. Mix it by inverting the tube 4 to 6 times. Never vortex. Move on within 5 minutes.',x:['Don\'t vortex after adding buffer 2 or buffer 3','Don\'t move on without inverting to mix','Don\'t leave the cells in buffer 2 longer than 5 minutes'],
+  art:'<g class="a" style="animation-name:m1;transform-origin:80px 64px">'+mtube('<path d="M65 54h30v32l-11 27h-8l-11-27z" fill="#c8d8ff"/>')+'</g>'},
+ {h:'Neutralize with buffer 3',p:'Buffer 3 stops the lysis. Invert right away until a white, fluffy precipitate forms all through the tube. That is the cell debris and the cells\' own DNA.',x:['Don\'t move on without inverting to mix'],
+  art:mtube('<path d="M65 44h30v42l-11 27h-8l-11-27z" fill="#e9eef7"/>','<g class="a" style="animation-name:m2">'+[[70,58],[86,66],[76,76],[88,86],[72,94],[82,50]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff" stroke="#c9ced6"/>').join('')+'</g>')},
+ {h:'Spin hard, keep only the clear part',p:'A 10 minute spin packs the precipitate into a firm white pellet. Move only the clear liquid on top to the column. That is where your plasmid is.',x:['Don\'t spin the lysate for too short a time','Don\'t transfer the white precipitate to the column'],
+  art:mtube('<path d="M65 44h30v42l-11 27h-8l-11-27z" fill="#eaf3ff"/><path d="M70 98h20l-6 15h-8z" fill="#fff" stroke="#c9ced6"/>')},
+ {h:'Bind, wash, then dry spin',p:'Spin the clear lysate through the column so the DNA sticks to the membrane. Add the wash buffer and spin. Then spin once more with nothing added to dry off the ethanol.',x:['Don\'t skip the wash','Don\'t skip the dry spin'],
+  art:col+'<g class="a" style="animation-name:m3"><circle cx="80" cy="50" r="4" fill="#6fa8ff"/></g>'},
+ {h:'Elute into a clean tube',p:'Move the column to a clean, labeled 1.5 mL tube. Drop the elution buffer straight onto the center of the membrane, wait 1 minute, then spin.',x:['Don\'t elute into the collection tube','Don\'t put the buffer on the side of the column','Don\'t spin before waiting 1 minute'],
+  art:col+'<g class="a" style="animation-name:m3"><circle cx="80" cy="44" r="4" fill="#9dc0ff"/></g>'},
+ {h:'Blank, measure, read the ratios',p:'Blank the spectrophotometer with elution buffer, then measure. Pure DNA has a 260/280 ratio of about 1.8 to 2.0 and a 260/230 of 2.0 or higher. Yield in µg is concentration (ng/µL) × volume (µL) ÷ 1000.',x:['Don\'t measure without blanking first','Don\'t misjudge the ratios or the yield'],
+  art:'<rect x="30" y="40" width="100" height="70" rx="8" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="42" y="50" width="76" height="30" rx="4" fill="#0d1b2a"/><text x="80" y="70" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#e8f0ff">1.88</text><circle cx="80" cy="96" r="6" fill="#8a93a0"/>'},
+];
+const WHY=[["Balanced pellet","An unbalanced rotor shakes hard enough to damage the centrifuge. A good pellet means you keep every cell."],
+["Full resuspension","Buffer 2 only reaches cells it can touch. Clumps stay intact, and their plasmid never comes out, so your yield drops."],
+["Gentle, short lysis","The cells' own chromosome is huge and shears into pieces when vortexed. Those pieces then stay with your plasmid. Too long in buffer 2 and the plasmid itself gets damaged."],
+["Neutralize evenly","Buffer 3 has to reach the whole tube to precipitate the debris. Pockets that never mix leave junk in your lysate."],
+["Only the clear part","The white pellet is protein, membrane and chromosomal DNA. If it goes on the column, it shows up as a low 260/280 ratio."],
+["Wash and dry","The wash removes salts and protein. The dry spin removes leftover ethanol, which ruins later steps like PCR, digests and sequencing."],
+["Clean elution","The collection tube holds the waste that came through the column. Buffer on the side wall never soaks the membrane, and a 1 minute wait lets DNA come off."],
+["Read the numbers","260/280 below about 1.8 means protein. 260/230 below about 2.0 means salt or ethanol. Labs check these before they trust a prep."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const f1=v=>(Math.round(v*10)/10).toFixed(1),f2=v=>(Math.round(v*100)/100).toFixed(2);
+const STAGES=['Pellet','Lyse','Clear','Column','Elute','Measure'];
+let api,st,tk;
+function mkTask(p){if(p)return {cult:2,eb:50,base:160,plas:'pUC19'};return {cult:R([1.5,2,3]),eb:R([30,40,50]),base:R([110,140,170,200,230]),plas:R(['pUC19','pGFP','pET-28a','pBR322'])}}
+function mount(root,A){
+ api=A;st=A.st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,bal:false,spun:false,poured:false,p1:false,res:0,p2:false,p2At:0,p2T:0,inv2:0,n3:false,inv3:0,spin:0,moved:false,bound:false,pe:false,peSpun:false,dry:false,clean:false,eb:false,ebWhere:null,wait:false,eluted:false,blank:false,meas:false,flags:{},ans:{},rot:0});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="msv" viewBox="0 0 880 320" role="img" aria-label="Bench with a sample tube, a spin column and a spectrophotometer"></svg><div class="ctl" id="mctl"></div>';
+ clearInterval(tk);tk=setInterval(tick,250);
+ render();
+}
+const p2Min=()=>st.p2&&!st.n3?(Date.now()-st.p2At)/1000*0.5:st.p2T;
+function tick(){if(!st||api.over)return;if(st.p2&&!st.n3){const m=p2Min();if(m>5&&!st.flags.long){st.flags.long=1;api.mistake('Left the cells in buffer 2 longer than 5 minutes.','Long exposure to buffer 2 damages the plasmid. Add buffer 3 within 5 minutes.')}render(true)}}
+const vortexMist=()=>{st.flags.shear=1;api.mistake('Vortexed after adding buffer 2 or 3.','Vortexing shears the cells\' chromosome into pieces that end up in your prep. Invert gently instead.','vortex')};
+const A={
+ bal(){if(st.spun)return;st.bal=true;api.log('ok','Balance tube with the same volume of water placed opposite.');render()},
+ spin1(){if(st.spun)return;if(!st.bal)api.mistake('Spun without a balance tube.','An unbalanced rotor shakes and can be damaged. Put a matching tube opposite yours.','bal');st.spun=true;api.log('ok','Cells pelleted.');render()},
+ pour(){if(!st.spun){api.log('info','Spin the culture first.');return render()}st.poured=true;api.log('ok','Broth poured off. Tan pellet at the bottom.');render()},
+ p1(){if(!st.poured){api.log('info','Pellet the cells and pour off the broth first.');return render()}if(st.p1)return;st.p1=true;api.log('ok','Added 250 µL of buffer 1.');render()},
+ res(){if(!st.p1){api.log('info','Add buffer 1 first.');return render()}if(st.res>=3)return api.log('info','Already fully resuspended.'),render();st.res++;api.log(st.res>=3?'ok':'info',st.res>=3?'No clumps left.':'Still some clumps. Keep going.');render()},
+ p2(){if(st.p2)return;if(!st.p1){api.log('info','Add buffer 1 and resuspend first.');return render()}if(st.res<3){st.flags.clumps=1;api.mistake('Didn\'t fully resuspend the pellet.','Clumped cells never lyse, so their plasmid is lost. Resuspend until no clumps are left.')}
+  st.p2=true;st.p2At=Date.now();api.log('ok','Added 250 µL of buffer 2. The timer is running.');render()},
+ inv(){if(st.n3){if(st.inv3>=5)return api.log('info','Already well mixed.'),render();st.inv3++;st.rot+=180;api.log(st.inv3>=4?'ok':'info','Inverted ('+st.inv3+').'+(st.inv3===4?' White precipitate all through the tube.':''));return render()}
+  if(!st.p2){api.log('info','Nothing to invert yet.');return render()}if(st.inv2>=6)return api.log('info','Already mixed. Don\'t overdo it.'),render();st.inv2++;st.rot+=180;api.log(st.inv2>=4?'ok':'info','Inverted ('+st.inv2+').'+(st.inv2===4?' The lysate is clear and thick.':''));render()},
+ vort(){if(!st.p1){api.log('info','Nothing to vortex yet.');return render()}if(!st.p2){if(st.res<3){st.res=3;api.log('ok','Vortexed until no clumps are left.')}return render()}vortexMist();render()},
+ n3(){if(st.n3)return;if(!st.p2){api.log('info','Add buffer 2 first.');return render()}if(st.inv2<4){st.flags.unmix2=1;api.mistake('Didn\'t mix after adding buffer 2.','Unmixed cells don\'t lyse. Invert 4 to 6 times before you add buffer 3.')}
+  st.p2T=p2Min();st.n3=true;api.log('ok','Added 350 µL of buffer 3 after '+f1(st.p2T)+' min.');render()},
+ spin2(m){if(st.moved)return;if(!st.n3){api.log('info','Neutralize with buffer 3 first.');return render()}st.spin=m;api.log(m>=10?'ok':'warn',m>=10?'Spun 10 min. Firm white pellet, clear liquid on top.':'Spun 1 min. The liquid is still cloudy with floating bits.');render()},
+ move(w){if(st.moved)return;if(!st.spin){api.log('info','Spin the lysate first.');return render()}
+  if(st.spin<10){st.flags.cloudy=1;api.mistake('Spun the lysate for too short a time.','After 1 minute the debris is still floating and goes onto the column. Spin 10 minutes.')}
+  if(w==='all'){st.flags.ppt=1;api.mistake('Transferred the white precipitate to the column.','The precipitate is protein and chromosomal DNA. It clogs the column and lowers purity.')}
+  st.moved=true;api.log('ok','Lysate on the column.');render()},
+ bind(){if(st.bound)return;st.bound=true;api.log('ok','Spun 1 min. DNA bound to the membrane, flow-through discarded.');render()},
+ pe(){if(!st.bound){api.log('info','Bind the lysate first.');return render()}if(st.pe)return;st.pe=true;st.peSpun=true;api.log('ok','Added 750 µL wash buffer, spun 1 min, flow-through discarded.');render()},
+ dry(){if(!st.bound){api.log('info','Bind the lysate first.');return render()}if(st.dry)return;if(!st.pe)return api.log('info','Wash the column before the dry spin.'),render();st.dry=true;api.log('ok','Dry spin, 1 min. The membrane is dry.');render()},
+ clean(w){if(st.ebWhere)return;st.clean=w;api.log(w==='new'?'ok':'info',w==='new'?'Column moved to a clean, labeled 1.5 mL tube.':'Column left in the collection tube.');render()},
+ eb(w){if(st.ebWhere)return;if(!st.clean){api.log('info','Put the column in a tube first.');return render()}st.ebWhere=w;if(w==='side'){st.flags.side=1;api.mistake('Put the elution buffer on the side of the column.','It ran down the wall instead of soaking the membrane, so most DNA stayed bound. Drop it onto the center.')}api.log('ok','Added '+st.task.eb+' µL elution buffer.');render()},
+ wait(){if(!st.ebWhere){api.log('info','Add the elution buffer first.');return render()}st.wait=true;api.log('ok','Waited 1 min.');render()},
+ spin3(){if(st.eluted)return;if(!st.ebWhere){api.log('info','Add the elution buffer first.');return render()}if(!st.wait){st.flags.nowait=1;api.mistake('Spun before waiting 1 minute.','The buffer needs a minute on the membrane to release the DNA. Yield drops without it.')}
+  if(st.clean==='coll'){st.flags.coll=1;api.mistake('Eluted into the collection tube.','That tube holds waste from the wash, so your DNA is mixed with salt and ethanol. Use a clean tube.')}
+  st.eluted=true;api.log('ok','Eluted. '+st.task.eb+' µL of plasmid DNA.');render()},
+ blank(){st.blank=true;api.log('ok','Blanked with elution buffer.');render()},
+ meas(){if(!st.blank){api.mistake('Measured without blanking first.','Without a blank the reading includes the buffer itself, so the numbers are wrong. Blank, then measure again.','blank');return render()}st.meas=true;api.log('ok','Measured.');render()},
+ next(){
+  if(st.stage===0&&!st.p1){api.log('info','Pellet, pour off and add buffer 1 first.');return render()}
+  if(st.stage===0&&st.res<3){api.log('info','Resuspend the pellet first, then move on.');}
+  if(st.stage===1){if(!st.n3){api.log('info','Add buffer 3 to stop the lysis.');return render()}if(st.inv3<4){st.flags.unmix3=1;api.mistake('Didn\'t mix after adding buffer 3.','Pockets that never meet buffer 3 keep their junk in solution. Invert until white precipitate fills the tube.')}}
+  if(st.stage===2&&!st.moved){api.log('info','Spin and transfer the lysate first.');return render()}
+  if(st.stage===3){if(!st.bound){api.log('info','Bind the lysate first.');return render()}if(!st.pe){st.flags.nowash=1;api.mistake('Skipped the wash.','Salt and protein stay on the membrane and come out with your DNA.')}if(!st.dry){st.flags.nodry=1;api.mistake('Skipped the dry spin.','Leftover ethanol elutes with your DNA and ruins later reactions.')}}
+  if(st.stage===4&&!st.eluted){api.log('info','Elute your DNA first.');return render()}
+  st.stage++;render()},
+ ans(q,v){if(st.ans[q]!=null)return;const r=reading();if(q==='y'){const x=+$('yin').value;if(!(x>0)){api.log('info','Enter the yield in µg.');return render()}st.ans.y=x;const tr=+f1(r.c)*st.task.eb/1000;if(Math.abs(x-tr)<=0.051)api.log('ok','Yield '+f2(tr)+' µg. Correct.');else api.mistake('Calculated the yield wrong.',f1(r.c)+' ng/µL × '+st.task.eb+' µL ÷ 1000 = '+f2(tr)+' µg.');return render()}
+  st.ans[q]=v;const ok=q==='a'?(+f2(r.a)>=1.8):(+f2(r.b)>=2.0);
+  if((v==='ok')===ok)api.log('ok','Correct.');else api.mistake(q==='a'?'Misjudged the 260/280 ratio.':'Misjudged the 260/230 ratio.',q==='a'?(ok?f2(r.a)+' is in the clean range (1.8 or higher).':f2(r.a)+' is below 1.8, which points to protein.'):(ok?f2(r.b)+' is in the clean range (2.0 or higher).':f2(r.b)+' is below 2.0, which points to salt or ethanol.'));render()},
+ finish(){if(st.ans.a==null||st.ans.b==null||st.ans.y==null){api.log('info','Answer all three questions first.');return render()}clearInterval(tk);api.finish('<p class="note" style="margin:10px 0 0">Final prep: '+f1(reading().c)+' ng/µL in '+st.task.eb+' µL.</p>');render()},
+};
+function reading(){const f=st.flags,t=st.task;let c=t.base*(t.cult/2);
+ if(f.clumps)c*=.55;if(f.unmix2)c*=.6;if(f.long)c*=.8;if(f.side)c*=.45;if(f.nowait)c*=.8;if(f.cloudy)c*=1.15;if(f.ppt)c*=1.25;if(f.shear)c*=1.1;
+ let a=1.88,b=2.15;if(f.ppt||f.cloudy||f.unmix3)a=1.62;if(f.nowash)a=Math.min(a,1.7),b=1.45;if(f.nodry||f.coll)b=Math.min(b,1.32);
+ const j=(t.base%7)/100;return {c:c+((t.base*37+t.eb*11)%97)/10,a:a+j*.5-.01,b:b+j-.02}}
+function render(light){
+ if(!st)return;const t=st.task,s=st.stage;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='<rect x="0" y="262" width="880" height="58" fill="var(--bench)"/><rect x="0" y="258" width="880" height="6" fill="var(--benchtop)"/>';
+ // main tube
+ const tx=200;let fill='',lab='';
+ if(s===0&&!st.poured){h+='<path d="M'+(tx-26)+' 40h52v190l-26 28l-26-28z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="'+(tx-28)+'" y="28" width="56" height="14" rx="4" fill="#ff8a5c"/>';
+  h+='<path d="M'+(tx-24)+' 90h48v138l-24 26l-24-26z" fill="'+(st.spun?'#f7edcf':'#e8c87a')+'" opacity=".9"/>'+(st.spun?'<path d="M'+(tx-8)+' 244l8 10l8-10z" fill="#b98a2e"/>':'');lab=t.cult+' mL culture';
+  if(st.bal)h+='<path d="M'+(tx+60)+' 40h52v190l-26 28l-26-28z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><path d="M'+(tx+62)+' 90h48v138l-24 26l-24-26z" fill="#cfe0f7"/><text x="'+(tx+86)+'" y="282" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" fill="#4d5768">balance</text>'}
+ else{
+  let liq=null,ppt=false,clump=false,pel=null;
+  if(s===0){if(st.p1){liq='#f3e3b5';clump=st.res<3;}else pel='#b98a2e';lab=st.p1?'Resuspended in buffer 1':'Pellet';}
+  if(s===1){liq=st.n3?'#eef2f8':st.p2?'#c8d8ff':'#f3e3b5';ppt=st.n3&&st.inv3>0;clump=!st.p2&&st.res<3;lab=st.n3?'Neutralized':st.p2?'Lysing in buffer 2':'Resuspended'}
+  if(s===2){liq=st.spin>=10?'#eaf3ff':'#eef2f8';ppt=!st.spin||st.spin<10;pel=st.spin>=10?'#fff':null;lab=st.moved?'Lysate moved to the column':st.spin?'Spun '+st.spin+' min':'Neutralized lysate'}
+  if(s<3){const lv=s===0?150:110;
+   h+='<g id="tubeg" style="transform:rotate('+st.rot+'deg)"><path d="M'+(tx-30)+' 60h60v150l-20 48h-20l-20-48z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><rect x="'+(tx-33)+'" y="46" width="66" height="15" rx="4" fill="#c9ced6"/>';
+   if(liq&&!(s===2&&st.moved))h+='<path d="M'+(tx-28)+' '+lv+'h56v'+(208-lv)+'l-19 46h-18l-19-46z" fill="'+liq+'"/>';
+   if(s===2&&st.moved)h+='<path d="M'+(tx-28)+' 205h56v3l-19 46h-18l-19-46z" fill="#eaf3ff"/>';
+   if(ppt)for(let k=0;k<14;k++)h+='<circle cx="'+(tx-20+(k*13)%42)+'" cy="'+(lv+12+(k*29)%90)+'" r="5" fill="#fff" stroke="#c9ced6"/>';
+   if(clump)for(let k=0;k<(3-st.res)*3;k++)h+='<circle cx="'+(tx-16+(k*11)%34)+'" cy="'+(lv+40+(k*23)%60)+'" r="4" fill="#b98a2e"/>';
+   if(pel)h+='<path d="M'+(tx-12)+' 240h24l-6 14h-12z" fill="'+pel+'" stroke="#c9ced6"/>';
+   h+='</g>';
+   if(s===1&&st.p2){const m=p2Min();h+='<rect x="320" y="70" width="150" height="70" rx="10" fill="#0d1b2a"/><text x="395" y="102" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="26" font-weight="700" fill="'+(m>5?'#ff7a7a':m>4?'#ffcf5a':'#e8f0ff')+'">'+Math.floor(m)+':'+String(Math.floor(m%1*60)).padStart(2,'0')+'</text><text x="395" y="126" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" fill="#a3adbf">in buffer 2 (max 5:00)</text>'}}
+ }
+ if(s>=2){// column assembly
+  const cx=s===2?560:300,colY=60;const dna=st.bound&&!st.eluted;
+  h+='<path d="M'+(cx-36)+' '+colY+'h72l-10 90h-52z" fill="#eef3ff" stroke="#8e99aa" stroke-width="2"/><rect x="'+(cx-26)+'" y="'+(colY+76)+'" width="52" height="10" fill="'+(dna?'#cfe0ff':'#f3e9c6')+'" stroke="#c4ab6c"/>';
+  if(st.ebWhere&&!st.eluted)h+=st.ebWhere==='center'?'<ellipse cx="'+cx+'" cy="'+(colY+74)+'" rx="14" ry="4" fill="#9dc0ff"/>':'<path d="M'+(cx+28)+' '+(colY+30)+'q-4 30 -8 44" stroke="#9dc0ff" stroke-width="4" fill="none"/>';
+  const ct=st.clean==='new'?'clean':'coll';
+  h+='<path d="M'+(cx-42)+' '+(colY+96)+'h84v70l-16 30h-52l-16-30z" fill="none" stroke="'+(ct==='clean'?'#2fa36b':'#8e99aa')+'" stroke-width="2"/>';
+  if(st.eluted)h+='<path d="M'+(cx-26)+' '+(colY+176)+'h52l-8 18h-36z" fill="#cfe0ff"/>';
+  h+='<text x="'+cx+'" y="290" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">'+(st.clean==='new'?'Column in a clean 1.5 mL tube':'Column in collection tube')+'</text>';
+  if(s===2&&st.moved)h+='<path d="M'+(cx-30)+' '+(colY+20)+'h60v50h-60z" fill="'+(st.flags.ppt?'#f4f4f4':'#eaf3ff')+'"/>'+(st.flags.ppt?'<circle cx="'+(cx-8)+'" cy="'+(colY+50)+'" r="6" fill="#fff" stroke="#c9ced6"/><circle cx="'+(cx+10)+'" cy="'+(colY+40)+'" r="5" fill="#fff" stroke="#c9ced6"/>':'');
+ }
+ if(s===5){h+='<rect x="520" y="60" width="300" height="180" rx="14" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><rect x="540" y="78" width="260" height="110" rx="6" fill="#0d1b2a"/>';
+  if(st.meas){const r=reading();h+='<text x="560" y="110" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="18" font-weight="700" fill="#e8f0ff">'+f1(r.c)+' ng/µL</text><text x="560" y="140" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="16" fill="#e8f0ff">260/280  '+f2(r.a)+'</text><text x="560" y="168" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="16" fill="#e8f0ff">260/230  '+f2(r.b)+'</text>'}
+  else h+='<text x="670" y="140" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="16" fill="#a3adbf">'+(st.blank?'blank set':'no blank')+'</text>';
+  h+='<circle cx="670" cy="214" r="12" fill="#8a93a0"/>'}
+ if(lab&&s<3)h+='<text x="'+tx+'" y="290" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">'+lab+'</text>';
+ $('msv').innerHTML=h;
+ api.stat('<dl><dt>Plasmid</dt><dd>'+t.plas+' from '+t.cult+' mL culture</dd><dt>Lysis</dt><dd>'+(st.n3?'stopped at '+f1(st.p2T)+' min':st.p2?f1(p2Min())+' min in buffer 2':'not started')+'</dd><dt>Column</dt><dd>'+(st.bound?'bound'+(st.pe?', washed':'')+(st.dry?', dried':''):'empty')+'</dd><dt>Elution</dt><dd>'+(st.eluted?t.eb+' µL':'not yet')+'</dd></dl>');
+ api.task('Miniprep '+t.plas+' from '+t.cult+' mL of overnight culture. Elute in '+t.eb+' µL, then check the yield and purity.',hint(),[s,STAGES.length]);
+ if(!light)ctl();
+}
+function hint(){const s=st.stage;
+ if(s===0){if(!st.spun)return st.bal?'Spin the culture.':'Put a balance tube opposite yours.';if(!st.poured)return 'Pour off the broth.';if(!st.p1)return 'Add buffer 1.';if(st.res<3)return 'Pipette up and down until no clumps are left.';return 'Next: lyse.'}
+ if(s===1){if(!st.p2)return 'Add buffer 2.';if(!st.n3){if(st.inv2<4)return 'Invert gently, 4 to 6 times.';return 'Add buffer 3 before the timer hits 5:00.'}if(st.inv3<4)return 'Invert until the white precipitate fills the tube.';return 'Next: clear the lysate.'}
+ if(s===2){if(!st.spin||st.spin<10)return st.moved?'':'Spin 10 minutes.';if(!st.moved)return 'Move only the clear liquid to the column.';return 'Next: column.'}
+ if(s===3){if(!st.bound)return 'Spin to bind the DNA.';if(!st.pe)return 'Wash with wash buffer.';if(!st.dry)return 'Do the dry spin.';return 'Next: elute.'}
+ if(s===4){if(!st.clean)return 'Move the column to a clean 1.5 mL tube.';if(!st.ebWhere)return 'Drop the buffer onto the center of the membrane.';if(!st.wait&&!st.eluted)return 'Wait 1 minute.';if(!st.eluted)return 'Spin to elute.';return 'Next: measure.'}
+ if(!st.blank)return 'Blank with elution buffer first.';if(!st.meas)return 'Measure your sample.';if(st.ans.a==null)return '260/280: 1.8 or higher is clean.';if(st.ans.b==null)return '260/230: 2.0 or higher is clean.';if(st.ans.y==null)return 'Yield = '+f1(reading().c)+' × '+st.task.eb+' ÷ 1000.';return 'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage;let k='';
+ if(s===0)k='<div class="row"><span class="k">Pellet</span>'+B('bal','Add a balance tube',st.bal||st.spun)+B('spin1','Spin 2 min',st.spun)+B('pour','Pour off the broth',st.poured||!st.spun)+'</div>'
+  +'<div class="row"><span class="k">Resuspend</span>'+B('p1','Add 250 µL buffer 1',st.p1)+B('res','Pipette up and down',!st.p1||st.res>=3)+B('vort','Vortex',!st.p1||st.res>=3)+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: lyse',false,'pri')+'</div>';
+ if(s===1)k='<div class="row"><span class="k">Lyse</span>'+B('p2','Add 250 µL buffer 2',st.p2)+B('n3','Add 350 µL buffer 3',st.n3||!st.p2)+'</div>'
+  +'<div class="row"><span class="k">Mix</span>'+B('inv','Invert gently')+B('vort','Vortex')+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: clear the lysate',false,'pri')+'</div>';
+ if(s===2)k='<div class="row"><span class="k">Spin</span>'+B('s1','Spin 1 min',st.moved,'',st.spin===1)+B('s10','Spin 10 min',st.moved,'',st.spin===10)+'</div>'
+  +'<div class="row"><span class="k">Transfer</span>'+B('mc','Pipette off only the clear liquid',st.moved)+B('ma','Pour everything onto the column',st.moved)+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: column',false,'pri')+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Column</span>'+B('bind','Spin to bind, discard flow-through',st.bound)+B('pe','Add 750 µL wash buffer, spin',st.pe||!st.bound)+B('dry','Dry spin 1 min',st.dry||!st.bound)+'</div>'
+  +'<div class="row"><span class="k"></span>'+B('next','Next: elute',false,'pri')+'</div>';
+ if(s===4)k='<div class="row"><span class="k">Tube</span>'+B('cn','Move to a clean 1.5 mL tube',!!st.ebWhere,'',st.clean==='new')+B('cc','Keep it in the collection tube',!!st.ebWhere,'',st.clean==='coll')+'</div>'
+  +'<div class="row"><span class="k">Buffer</span>'+B('ec','Drop it onto the membrane center',!!st.ebWhere,'',st.ebWhere==='center')+B('es','Run it down the side wall',!!st.ebWhere,'',st.ebWhere==='side')+'</div>'
+  +'<div class="row"><span class="k">Elute</span>'+B('wait','Wait 1 min',st.wait||st.eluted)+B('s3','Spin 1 min',st.eluted)+B('next','Next: measure',false,'pri')+'</div>';
+ if(s===5){const q=(id,label)=>'<p class="lbl" style="margin:4px 0 -4px">'+label+'</p><div class="row">'+[['ok','Clean'],['bad','Contaminated']].map(([v,x])=>'<button class="b" data-q="'+id+'" data-v="'+v+'" aria-pressed="'+(st.ans[id]===v)+'"'+(st.ans[id]!=null||ov||!st.meas?' disabled':'')+'>'+x+'</button>').join('')+'</div>';
+  k='<div class="row"><span class="k">Spectro</span>'+B('blank','Blank with elution buffer',st.blank)+B('meas','Measure the sample',st.meas)+'</div>'
+  +(st.meas?'<div class="qa">'+q('a','Is the 260/280 ratio clean?')+q('b','Is the 260/230 ratio clean?')+'<p class="lbl" style="margin:4px 0 -4px">What is your total yield?</p><div class="row"><input class="n" id="yin" type="number" step="0.01" min="0" aria-label="Yield in micrograms"'+(st.ans.y!=null||ov?' disabled value="'+st.ans.y+'"':'')+'><span class="note">µg</span>'+B('y','Check',st.ans.y!=null)+'</div></div>':'')
+  +'<div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>'}
+ $('mctl').innerHTML=k;
+ const map={bal:A.bal,spin1:A.spin1,pour:A.pour,p1:A.p1,res:A.res,vort:A.vort,next:A.next,p2:A.p2,n3:A.n3,inv:A.inv,s1:()=>A.spin2(1),s10:()=>A.spin2(10),mc:()=>A.move('clear'),ma:()=>A.move('all'),bind:A.bind,pe:A.pe,dry:A.dry,cn:()=>A.clean('new'),cc:()=>A.clean('coll'),ec:()=>A.eb('center'),es:()=>A.eb('side'),wait:A.wait,s3:A.spin3,blank:A.blank,meas:A.meas,y:()=>A.ans('y'),fin:A.finish};
+ $('mctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ $('mctl').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>A.ans(b.dataset.q,b.dataset.v));
+}
+BB.module({id:'miniprep',num:8,title:'DNA extraction (miniprep)',blurb:'Pull plasmid DNA out of bacteria with a spin column kit, then check how much you got and how clean it is.',
+ learnTitle:'How to do a plasmid miniprep',intro:'Eight steps, from pelleting the culture to reading the spectrophotometer.',
+ controls:'work through the stages shown above the bench. Buffer 2 starts a timer, so mix and add buffer 3 before it reaches 5:00. In the last stage, read the spectrophotometer and answer three questions.',
+ startMsg:'Start by pelleting the culture.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>

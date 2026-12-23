@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge pipetting</title>
+<meta name="claude:search" content="Bench Bridge micropipetting module: an interactive lab technique simulator with a draggable P200 pipette. You drag the pipette onto tips and into tubes, push the plunger through the first and second stops, and transfer exact volumes while the sim checks tip depth, release speed, contamination and accuracy. Practice and assessment modes with a score, like a virtual lab skills course.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#121826,#e9edf5);--mute:light-dark(#4d5768,#a3adbf);--band:light-dark(#1240e0,#1a3db0);--wall:light-dark(#eef2f8,#182033);--bench:light-dark(#c9d0da,#2b3548);--benchtop:light-dark(#b6bfcc,#36425a);--panel:light-dark(#f3f5f9,#161d2c);--line:light-dark(#d7dce5,#2c3549);--acc:#ff5a36;--ok:light-dark(#137a4f,#4cc58b);--err:light-dark(#c42f1a,#ff7a63);--warn:light-dark(#9a6200,#f0b43c);--glass:light-dark(rgba(255,255,255,.7),rgba(200,215,240,.14));--glassl:light-dark(#8e99aa,#7d8aa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lato,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px Lato,system-ui,sans-serif}
+.brand .tag{margin-left:6px}
+header h1{font-size:clamp(32px,5vw,50px);margin-top:18px}
+header p{margin:10px 0 0;max-width:60ch;color:#dfe6ff}
+.tag{border:1.5px solid #fff;border-radius:99px;padding:3px 11px;font:600 13px Lato,sans-serif}
+.mode{display:flex;gap:6px;background:rgba(255,255,255,.14);padding:4px;border-radius:12px}
+.mode button{background:none;color:#fff;border:0;font:600 15px Lato,sans-serif;padding:0 14px;min-height:40px;border-radius:9px;cursor:pointer}
+.mode button[aria-pressed=true]{background:#fff;color:var(--band)}
+main.band{padding-top:clamp(16px,3vw,32px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--wall);border-radius:18px;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.st{cursor:pointer}
+.st:focus-visible{outline:none}.st:focus-visible .hit{stroke:var(--acc);stroke-width:3}
+.lbl{font:500 15px Lato,sans-serif;fill:var(--mute)}
+.lbl.on{fill:var(--ink);font-weight:700}
+#pip{transition:transform .38s cubic-bezier(.3,.8,.3,1);cursor:grab;touch-action:none}
+#pip.drag{transition:none;cursor:grabbing}
+.liq{transition:height .35s,y .35s}
+@media(prefers-reduced-motion:reduce){#pip,.liq{transition:none}}
+.ctl{padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;border-top:1px solid var(--line);background:var(--bg)}
+.plw{display:flex;gap:10px;grid-row:span 2}
+.track{position:relative;width:58px;height:210px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line);touch-action:none;cursor:ns-resize}
+.track:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.track i{position:absolute;left:6px;right:6px;height:2px;background:var(--mute);opacity:.5}
+.track b{position:absolute;left:5px;right:5px;top:0;height:34px;border-radius:10px;background:var(--acc);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.plab{position:relative;height:210px;width:64px;font-size:13px;color:var(--mute);font-weight:600}
+.plab span{position:absolute;left:0;transform:translateY(-50%);line-height:1.1}
+.side{display:grid;gap:12px;align-content:start}
+.howto{margin:0;font-size:15px;color:var(--mute)}
+.howto b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>span{font-weight:600;font-size:14px;width:72px;color:var(--mute)}
+button.b{font:500 15px Lato,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.b:hover:not(:disabled){border-color:var(--ink)}
+button.b:disabled{opacity:.4;cursor:default}
+button.b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.b.pri{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#vol{width:76px;font:600 16px Lato,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+details.btns{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+details.btns summary{cursor:pointer;font-weight:600;min-height:32px;color:var(--mute)}
+details.btns .row{margin-top:10px}
+@media(max-width:560px){.ctl{grid-template-columns:minmax(0,1fr)}.plw{grid-row:auto}}
+aside{display:grid;gap:16px}
+.card{background:var(--panel);border-radius:16px;padding:18px}
+.card h2{font-size:22px}
+.kicker{font-size:14px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.task{font-size:20px;font-weight:600;line-height:1.3;margin:4px 0 12px}
+.hint{border-left:4px solid var(--acc);padding:8px 12px;background:var(--bg);border-radius:0 10px 10px 0;font-weight:500}
+.steps{display:flex;gap:6px;margin-top:14px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.d{background:var(--band)}.steps i.c{background:var(--acc)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;font-weight:600}
+ol.log{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.log li{padding-left:14px;position:relative}
+.log li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--mute)}
+.log li.ok::before{background:var(--ok)}.log li.warn::before{background:var(--warn)}.log li.err::before{background:var(--err)}
+.log li.err b{color:var(--err)}
+.score{font:700 clamp(52px,8vw,72px)/1 Lato,system-ui,sans-serif}
+.pass{font-weight:700;font-size:18px}
+.bar{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.bar div{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar div i{display:block;height:100%;background:var(--band)}
+.small{font-size:14px;color:var(--mute)}
+section.why{background:var(--panel)}
+.why h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 32px}
+.cols h3{font-size:19px;margin-bottom:6px}
+.cols p{margin:0;color:var(--mute)}
+#learn h2{font-size:clamp(28px,4vw,40px)}
+#learn>p{max-width:62ch;margin:10px 0 24px;color:var(--mute)}
+.lsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.lsteps>li{background:var(--panel);border-radius:16px;padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.lsteps svg{width:100%;max-width:200px;height:auto;align-self:center}
+.lsteps h3{font-size:18px}.lsteps p{margin:0;font-size:15px;color:var(--mute)}
+.lsteps .n{font:700 14px Lato,sans-serif;color:var(--acc)}
+.ctlbox{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:var(--band);color:#fff;border-radius:16px;padding:20px 24px}
+.ctlbox p{margin:0;max-width:64ch;color:#dfe6ff}.ctlbox b{color:#fff}
+.ctlbox button:disabled{opacity:.75;cursor:default;background:rgba(255,255,255,.85)}
+.mode button:disabled{opacity:.5;cursor:not-allowed}
+.pbar{height:8px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.lsteps>li{border:2px solid transparent;transition:opacity .2s,border-color .2s}
+.lsteps>li.done{border-color:var(--band)}
+.lsteps>li.locked{opacity:.5}
+.minus{font-size:14px;margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:var(--bg)}.minus b{color:var(--band);font-weight:700}.minus ul{margin:4px 0 0;padding-left:18px;color:var(--ink)}.minus li+li{margin-top:2px}
+.lsteps .chk{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:6px}
+.lsteps li.done .chk{background:var(--band);color:#fff;border-color:var(--band)}
+.lsteps .a{animation-duration:3.4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.lsteps .tl{transform-box:fill-box;transform-origin:50% 100%}
+.lsteps li.locked .a{animation-play-state:paused}
+@keyframes k0{0%,20%{transform:translateY(0)}70%,100%{transform:translateY(-90px)}}
+@keyframes k1s{0%{transform:translateY(-26px)}35%,50%{transform:translateY(0)}85%,100%{transform:translateY(-26px)}}
+@keyframes k1t{0%,50%{transform:translateY(0)}85%,100%{transform:translateY(-26px)}}
+@keyframes k2p{0%,15%{transform:translateY(0)}45%,85%{transform:translateY(64px)}100%{transform:translateY(0)}}
+@keyframes k3g{0%,15%{transform:translateY(0)}55%,85%{transform:translateY(53px)}100%{transform:translateY(0)}}
+@keyframes k4p{0%,15%{transform:translateY(64px)}75%,90%{transform:translateY(0)}100%{transform:translateY(64px)}}
+@keyframes k4l{0%,15%{transform:scaleY(0)}75%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes k4s{0%,15%{transform:translateY(0)}75%,90%{transform:translateY(3px)}100%{transform:translateY(0)}}
+@keyframes k5g{0%,10%{transform:translate(-36px,-64px)}45%{transform:translate(0,-64px)}75%,100%{transform:translate(0,0)}}
+@keyframes k6p{0%,10%{transform:translateY(0)}35%,50%{transform:translateY(64px)}70%,90%{transform:translateY(90px)}100%{transform:translateY(0)}}
+@keyframes k6l{0%,10%{transform:scaleY(1)}35%,50%{transform:scaleY(.12)}70%,90%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes k6d{0%,10%{transform:scaleY(0)}35%,50%{transform:scaleY(.9)}70%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes k7p{0%,50%{transform:translateY(90px)}75%,90%{transform:translateY(0)}100%{transform:translateY(90px)}}
+@keyframes k7g{0%,10%{transform:translateY(0)}45%,100%{transform:translateY(-62px)}}
+@keyframes k8t{0%,30%{transform:translateY(0);opacity:1}70%{transform:translateY(44px);opacity:1}85%,100%{transform:translateY(50px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.lsteps .a{animation:none!important}}
+.ctlbox button{font:600 16px Lato,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:#fff;color:var(--band);cursor:pointer}
+[hidden]{display:none!important}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.framed header .brand{display:none}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <div class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true" style="width:34px"><path d="M2 20h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M5 20V14q12-14 24 0v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M11 9v11M17 7v13M23 9v11" stroke="#fff" stroke-width="2"/></svg>Bench Bridge<span class="tag">Prototype</span></div>
+   <h1>Micropipetting, module 1</h1>
+   <p>Move exact volumes with a P200 the way a real lab expects. Practice with step-by-step hints, then switch to assessment mode for a scored run with new volumes every time.</p>
+  </div>
+  <div class="mode" role="group" aria-label="Mode">
+   <button id="m-l" aria-pressed="true">Learn</button>
+   <button id="m-g" aria-pressed="false">Practice</button>
+   <button id="m-a" aria-pressed="false">Assessment</button>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap" id="learn">
+  <h2>How to use a micropipette</h2>
+  <p>Nine steps, in order. Every mistake the sim checks for breaks one of them, so read these once before you practice. Your score is 100 minus 8 for each mistake, so you can make at most 2 and still hit the 80 you need to pass. Repeating the same mistake within a task doesn't cost extra. Each card's important tips are exactly what the sim counts as mistakes. In each picture, the orange dot on the left shows the plunger: at rest (top), 1st stop or 2nd stop (bottom).</p>
+  <ol class="lsteps" id="lsteps"></ol>
+  <div class="ctlbox">
+   <p><b>In the sim:</b> drag the pipette to move it, down onto the tip box to grab a tip, and down into a tube to dip it. Drag the orange plunger slider down to press and ease it back up to release. Prefer clicking? Open "Use buttons instead".</p>
+   <div style="display:grid;gap:8px;min-width:min(100%,260px)"><button id="go-p">Start practice</button><div class="pbar"><i id="lbar"></i></div><span id="lprog" style="font-size:14px;color:#dfe6ff"></span></div>
+  </div>
+ </div>
+ <div class="wrap grid" id="simv">
+  <div class="stage">
+   <svg id="sv" viewBox="0 0 880 450" role="img" aria-label="Lab bench with a tip box, blue and yellow stock tubes, tubes A and B, a tip waste bin and a draggable P200 pipette">
+    <defs>
+     <clipPath id="c-blue"><path d="M225 270h40v110l-20 25-20-25z"/></clipPath>
+     <clipPath id="c-yellow"><path d="M335 270h40v110l-20 25-20-25z"/></clipPath>
+     <clipPath id="c-A"><path d="M495 315h30v55l-11 32h-8l-11-32z"/></clipPath>
+     <clipPath id="c-B"><path d="M605 315h30v55l-11 32h-8l-11-32z"/></clipPath>
+     <clipPath id="c-tip"><path d="M-2.5 0h5l5.5-46h-16z"/></clipPath>
+    </defs>
+    <rect x="0" y="405" width="880" height="45" fill="var(--bench)"/>
+    <rect x="0" y="401" width="880" height="6" fill="var(--benchtop)"/>
+    <g id="scene"></g>
+    <g id="pip" style="transform:translate(90px,255px)">
+     <g transform="scale(.85)">
+      <rect x="-34" y="-285" width="82" height="292" fill="transparent"/>
+      <g id="plg">
+       <rect x="-4" y="-262" width="8" height="28" fill="#8a93a0"/>
+       <rect x="-12" y="-277" width="24" height="15" rx="6" fill="var(--acc)"/>
+      </g>
+      <rect x="-28" y="-252" width="12" height="18" rx="3" fill="#7b8491"/>
+      <path d="M21 -205q22 4 22 22h-8q0-12-14-14z" fill="#7b8491"/>
+      <rect x="-21" y="-240" width="42" height="120" rx="12" fill="#eef0f4" stroke="#7b8491" stroke-width="1.5"/>
+      <rect x="-21" y="-240" width="12" height="120" rx="6" fill="#fff" opacity=".6"/>
+      <rect x="-12" y="-220" width="24" height="54" rx="4" fill="#0d1b2a"/>
+      <text id="dig" x="0" y="-202" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="15" font-weight="700" fill="#e8f0ff"></text>
+      <text x="0" y="-136" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="#1240e0">P200</text>
+      <rect x="-13" y="-122" width="26" height="14" rx="3" fill="#a7afba"/>
+      <path d="M-7 -46h14l4 -62h-22z" fill="#c4cad3" stroke="#8a93a0"/>
+      <g id="tip">
+       <path d="M-2.5 0h5l5.5-46h-16z" fill="var(--glass)" stroke="var(--glassl)"/>
+       <rect id="tipliq" class="liq" x="-9" y="0" width="18" height="0" clip-path="url(#c-tip)"/>
+      </g>
+     </g>
+    </g>
+   </svg>
+   <div class="ctl">
+    <div class="plw">
+     <div class="track" id="ptrack" role="slider" tabindex="0" aria-label="Plunger. Drag down to press, up to release. Arrow keys work too." aria-valuemin="0" aria-valuemax="2" aria-valuenow="0">
+      <i style="top:calc(17px + .7 * (100% - 34px))"></i><i style="top:calc(100% - 17px)"></i><b id="pthumb"></b>
+     </div>
+     <div class="plab"><span style="top:17px">Rest</span><span style="top:calc(17px + .7 * (100% - 34px))">1st stop</span><span style="top:calc(100% - 17px)">2nd stop</span></div>
+    </div>
+    <div class="side">
+     <p class="howto"><b>Drag the pipette</b> to move it. Drag it down onto the tip box to grab a tip, or down into a tube to dip the tip. <b>Drag the plunger</b> down to press it. You'll feel it stick at the 1st stop. Ease it back up to release.</p>
+     <div class="row"><span>Volume</span>
+      <button class="b" data-d="-10" aria-label="Decrease volume by 10">−10</button>
+      <button class="b" data-d="-1" aria-label="Decrease volume by 1">−1</button>
+      <input id="vol" type="number" min="20" max="200" aria-label="Volume in microlitres">
+      <button class="b" data-d="1" aria-label="Increase volume by 1">+1</button>
+      <button class="b" data-d="10" aria-label="Increase volume by 10">+10</button>
+     </div>
+     <div class="row"><span>Tip</span><button class="b" id="ej">Eject tip</button></div>
+    </div>
+    <details class="btns" id="btns">
+     <summary>Use buttons instead</summary>
+     <div class="row" id="where" role="group" aria-label="Move pipette to"><span>Move to</span></div>
+     <div class="row"><span>Tip</span>
+      <button class="b" id="lo">Lower into tube</button>
+      <button class="b" id="up">Raise</button>
+      <button class="b" id="at">Attach tip</button>
+     </div>
+     <div class="row"><span>Plunger</span>
+      <button class="b" id="p1">Press to 1st stop</button>
+      <button class="b" id="p2">Press to 2nd stop</button>
+      <button class="b" id="p0">Release slowly</button>
+     </div>
+    </details>
+   </div>
+  </div>
+
+  <aside>
+   <div class="card" id="taskc"></div>
+   <div class="card">
+    <h2 style="font-size:19px;margin-bottom:10px">Pipette</h2>
+    <dl id="stat"></dl>
+   </div>
+   <div class="card">
+    <h2 style="font-size:19px;margin-bottom:10px">Bench log</h2>
+    <ol class="log" id="log"></ol>
+   </div>
+  </aside>
+ </div>
+</main>
+
+<section class="band why">
+ <div class="wrap">
+  <h2>Why each step matters</h2>
+  <div class="cols">
+   <div><h3>Set volume first</h3><p>Turning the dial moves the piston. Changing it with liquid in the tip changes what you're holding.</p></div>
+   <div><h3>Fresh tip, every reagent</h3><p>One reused tip can carry enough material to ruin a whole stock tube, and a lab's week of reagents with it.</p></div>
+   <div><h3>1st stop before the liquid</h3><p>Pressing once the tip is submerged blows bubbles into the sample and gives a short draw.</p></div>
+   <div><h3>Just under the surface</h3><p>Too shallow and the tip sucks air as the level drops. Too deep and liquid clings to the outside and gets carried over.</p></div>
+   <div><h3>Ease the plunger up</h3><p>Letting it snap back splashes liquid into the shaft and pulls in bubbles. Draw over about a second.</p></div>
+   <div><h3>Never draw from the 2nd stop</h3><p>The extra travel is for blowout only. Drawing from it over-fills the tip by about 15%.</p></div>
+   <div><h3>Dispense, then blow out</h3><p>The 1st stop pushes out most of the liquid. The 2nd stop clears the last few percent off the tip wall.</p></div>
+   <div><h3>Raise before you release</h3><p>Letting the plunger up while the tip is still in the liquid sucks your sample straight back in.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>Bench Bridge prototype. Scores are practice scores, not an accredited certificate. Volumes and error rates are simplified for teaching.</footer>
+
+<script>
+{
+const ST={tips:{x:90,t:'tips',l:'Tip box'},blue:{x:245,t:'stock',l:'Blue buffer'},yellow:{x:355,t:'stock',l:'Yellow dye'},A:{x:510,t:'micro',l:'Tube A'},B:{x:620,t:'micro',l:'Tube B'},waste:{x:790,t:'waste',l:'Tip waste'}};
+const RIM={stock:270,micro:315},BOT={stock:400,micro:398},DEEP={stock:30,micro:20},RAISED=255,STOP=[0,.7,1];
+const COL={blue:[47,111,228],yellow:[240,190,40]};
+const NAME={blue:'blue buffer',yellow:'yellow dye'};
+const $=i=>document.getElementById(i);
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const r1=n=>Math.round(n*10)/10;
+function mkTasks(g){if(g)return [{t:'A',r:'blue',v:150},{t:'B',r:'yellow',v:45},{t:'B',r:'blue',v:80}];
+ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const f=Math.random()<.5?'blue':'yellow',o=f==='blue'?'yellow':'blue';
+ return [{t:'A',r:f,v:R(100,190)},{t:'B',r:o,v:R(20,60)},{t:'B',r:f,v:R(50,120)}]}
+const fresh=g=>({tasks:mkTasks(g!==false),task:0,base:0,vol:100,tip:null,at:'tips',down:false,y:RAISED,pl:0,disp:false,pin:false,wet:false,tubes:{blue:{blue:1500},yellow:{yellow:1500},A:{},B:{}},log:[{k:'info',m:'Drag the pipette onto the tip box to start.'}],mist:[],res:[],guided:g!==false,over:false,tips:12,lastAsp:0});
+let s,pp=0,pd=null,dg=null;
+
+const log=(k,m)=>{s.log.unshift({k,m});s.log.length=Math.min(s.log.length,40)};
+// each mistake counts once per task; repeats are logged but cost nothing
+const bad=(m,why)=>{s.charged=s.charged||{};const k=s.task+'|'+m;if(s.charged[k]){log('warn','<b>'+m+'</b> Already counted for this task, so no extra points off.');return}s.charged[k]=1;s.mist.push(m);(s.why=s.why||{})[m]=why;log('err','<b>'+m+'</b> '+why)};
+const isTube=a=>ST[a].t==='stock'||ST[a].t==='micro';
+const surf=k=>ST[k].t==='stock'?405-Math.min(135,sum(s.tubes[k])/1600*135):402-Math.min(87,sum(s.tubes[k])/400*87);
+const ppu=k=>ST[k].t==='stock'?135/1600:87/400;
+const inLiq=()=>s.down&&sum(s.tubes[s.at])>0&&s.y>surf(s.at)+.5;
+function moveLiq(from,to,amt){const t=sum(from);if(t<=0||amt<=0)return 0;amt=Math.min(amt,t);for(const k of Object.keys(from)){const p=from[k]*amt/t;from[k]-=p;if(from[k]<1e-6)delete from[k];to[k]=(to[k]||0)+p}return amt}
+function mix(o){const t=sum(o);if(t<=0)return 'none';let c=[0,0,0];for(const k in o)COL[k].forEach((v,i)=>c[i]+=v*o[k]/t);
+ const y=(o.yellow||0)/t,b=(o.blue||0)/t;if(y>.05&&b>.05)c=[60+120*y,150+30*y,90+20*b];return 'rgb('+c.map(Math.round)+')'}
+
+function go(a){if(s.over||s.at===a)return;s.down=false;s.at=a;log('info','Moved to '+ST[a].l.toLowerCase()+'.')}
+function enter(y){
+ const k=s.at,T=ST[k].t;if(!isTube(k))return;
+ if(!s.tip){log('warn','No tip on. Never put the bare pipette into a tube: it contaminates the pipette and the stock. Grab a tip first.');return}
+ y=Math.min(BOT[T],Math.max(RIM[T]+1,y));
+ const nw=!s.down;s.down=true;s.y=y;if(nw){s.disp=false;s.pin=false;s.wet=false}
+ const tube=s.tubes[k];
+ if(sum(tube)>0&&y>surf(k)+.5){
+  if(!s.wet){s.wet=true;
+   if(T==='stock'){const o=s.tip.touched.filter(r=>r!==k);if(o.length)bad('Contaminated the '+NAME[k]+' stock.','This tip already touched '+o.map(r=>NAME[r]).join(' and ')+'. Use a fresh tip for each reagent.')}
+   for(const r in tube)if(!s.tip.touched.includes(r))s.tip.touched.push(r)}
+  const d=y-surf(k);log('info','Tip is '+(d>DEEP[T]?'deep':'about '+Math.max(1,Math.round(d/6))+' mm')+' under the surface in '+ST[k].l.toLowerCase()+'.')}
+ else if(nw)log('info',sum(tube)>0?'Tip is inside '+ST[k].l.toLowerCase()+', above the liquid.':'Tip is against the wall of empty '+ST[k].l+'.')
+}
+function lower(){if(!isTube(s.at)){log('info','There is no tube to lower into here.');return upd()}
+ const T=ST[s.at].t,full=s.tip&&sum(s.tip.liq)>0;enter(sum(s.tubes[s.at])>0?surf(s.at)+(full?2:T==='stock'?12:7):BOT[T]);upd()}
+function raise(){if(!s.down)return;s.down=false;log('info','Tip raised out of the tube.');upd()}
+function attach(){if(s.at!=='tips')return;if(s.tip){log('info','There is already a tip on. Eject it first.');return upd()}
+ s.tip={liq:{},touched:[],used:false,vw:false};s.tips=s.tips>1?s.tips-1:12;log('ok','Fresh tip attached.');upd()}
+function press(n){
+ if(n<=s.pl)return upd();
+ const from=s.pl;s.pl=n;
+ if(!s.tip){log('info','Plunger pressed. Attach a tip before working with liquid.');return upd()}
+ const tl=sum(s.tip.liq);
+ if(tl>0){
+  if(!s.down){s.tip.liq={};bad('Dispensed into the air.','The liquid dripped onto the bench. Put the tip against the inside of the tube before pressing.');return upd()}
+  if(from===0&&inLiq()&&s.y-surf(s.at)>5&&!s.tip.dw){s.tip.dw=true;bad('Tip too deep in the destination.','Liquid already in the tube coats the outside of the tip. Touch the wall just above the liquid, or barely dip in.')}
+  const amt=(from===0&&n===1)?tl*.97:tl;moveLiq(s.tip.liq,s.tubes[s.at],amt);s.disp=true;s.tip.used=true;
+  log('ok',from===0&&n===1?'Dispensed at the 1st stop.':from===0?'Dispensed and blew out in one stroke.':'Blew out the last drop at the 2nd stop.');return upd()}
+ if(inLiq()&&!s.disp){s.pin=true;bad('Pressed the plunger in liquid.','That blows air bubbles into the sample and gives a short draw. Press to the 1st stop before the tip goes in.');return upd()}
+ log('info','Plunger at the '+(n===1?'1st':'2nd')+' stop.'+(n===2&&!s.down&&!s.tip.used?' Careful: the 2nd stop is for blowing out, not for drawing up.':''));upd()}
+function release(fast){
+ if(s.pl===0)return;const from=s.pl;s.pl=0;
+ if(!s.tip){log('info','Plunger released.');return upd()}
+ if(!s.down){log('info',sum(s.tip.liq)===0&&!s.tip.used?'Released in the air, so the tip drew up air only. Press to the 1st stop again before going into the liquid.':'Plunger released.');return upd()}
+ const k=s.at,T=ST[k].t,tube=s.tubes[k];
+ if(!inLiq()){log(s.tip.used?'info':'warn',sum(tube)>0&&!s.tip.used?'The tip is above the liquid, so it drew up air. Press to the 1st stop and go a few mm under the surface.':'Plunger released.');return upd()}
+ if(s.disp){const a=moveLiq(tube,s.tip.liq,s.vol*(from===2?1.15:1)*.9);s.disp=false;bad('Released before raising the tip.','It sucked '+Math.round(a)+' µL back up. Keep the plunger down until the tip is out of the liquid.');return upd()}
+ const want=s.vol*(from===2?1.15:1)*(s.pin?.88:1)*(fast?.92:1);
+ const d=s.y-surf(k),deep=d>DEEP[T],can=Math.max(0,(d-.5)/(ppu(k)*.3)),short=want>can;
+ let a=moveLiq(tube,s.tip.liq,Math.min(want,can));
+ if(deep)a+=moveLiq(tube,s.tip.liq,a*.03);
+ s.lastAsp=sum(s.tip.liq);s.aspVol=s.vol;let clean=true;
+ if(from===2){clean=false;bad('Drew up from the 2nd stop.','That over-draws by about 15%. Only press to the 1st stop when drawing up.')}
+ if(short){clean=false;bad('Tip came out of the liquid.','The level dropped below the tip mid-draw and it sucked air. Hold the tip a few mm under the surface.')}
+ if(deep){clean=false;bad('Tip too deep.','Liquid clings to the outside of the tip and gets carried over, so you will over-deliver. Just under the surface is enough.')}
+ if(fast){clean=false;bad('Let the plunger snap up.','Releasing fast splashes liquid and pulls in bubbles. Ease it up over about a second.')}
+ log(clean&&!s.pin?'ok':'warn','Drew up '+r1(sum(s.tip.liq))+' µL.');upd()}
+function eject(){
+ if(!s.tip){log('info','There is no tip to eject.');return upd()}
+ s.down=false;const tl=sum(s.tip.liq);
+ if(s.at!=='waste')bad('Ejected the tip onto the bench.','Used tips go in the tip waste.');
+ if(tl>0){if(s.tip.used&&tl<=.05*s.lastAsp+.01)bad('Skipped the blowout.','About '+r1(tl)+' µL stayed in the tip. Push on to the 2nd stop to clear the last drop.');else bad('Threw away a loaded tip.',r1(tl)+' µL of reagent went in the bin.')}
+ s.tip=null;log('ok','Tip ejected.');check();upd()}
+function setVol(v){v=Math.max(20,Math.min(200,Math.round(+v||0)));if(v===s.vol)return upd();
+ if(s.tip&&sum(s.tip.liq)>0&&!s.tip.vw){s.tip.vw=true;bad('Changed the volume with liquid in the tip.','Turning the dial moves the piston. Set the volume before drawing up.')}
+ s.vol=v;upd()}
+function check(){
+ if(s.over)return;const T=s.tasks[s.task];const got=(s.tubes[T.t][T.r]||0)-s.base;
+ if(got<1){log('info','Tube '+T.t+' has no '+NAME[T.r]+' yet. Task still open.');return}
+ if(s.aspVol&&s.aspVol!==T.v)bad('Wrong volume on the dial.','You drew up with the dial at '+s.aspVol+' µL, but this task needed '+T.v+' µL.');s.aspVol=0;
+ const err=Math.abs(got-T.v)/T.v;s.res.push({got,err});
+ log(err<=.02?'ok':'warn','Task '+(s.task+1)+' done: '+r1(got)+' of '+T.v+' µL ('+r1(err*100)+'% off).');
+ s.task++;if(s.task>=s.tasks.length){s.over=true;log('ok','Module complete.');try{const k='bb-best-pipetting-'+(s.guided?'practice':'assessment'),sc=score();if(sc>(+(localStorage.getItem(k)??-1)))localStorage.setItem(k,sc)}catch(e){}}else{const N=s.tasks[s.task];s.base=s.tubes[N.t][N.r]||0}}
+const score=()=>Math.max(0,100-8*s.mist.length);
+
+function hint(){
+ const T=s.tasks[s.task];const tl=s.tip?sum(s.tip.liq):0;
+ if(!s.tip)return 'Drag the pipette down onto the tip box to grab a fresh tip.';
+ if(s.tip.used){
+  if(s.down&&s.pl===1&&tl>0)return 'Push the plunger on through the resistance to the 2nd stop to blow out.';
+  if(s.down)return 'Keep the plunger down and drag the tip up out of the tube.';
+  if(s.pl>0)return 'Now let the plunger back up.';
+  return s.at==='waste'?'Hit Eject tip.':'Drag the pipette to the tip waste and hit Eject tip.'}
+ if(tl===0){
+  if(s.tip.touched.some(r=>r!==T.r))return 'This tip has touched another reagent. Eject it in the waste and take a fresh one.';
+  if(s.vol!==T.v)return 'Set the volume to '+T.v+' µL.';
+  if(s.at!==T.r)return 'Drag the pipette over the '+NAME[T.r]+' stock.';
+  if(s.pl===0&&!s.down)return 'Push the plunger down to the 1st stop, in the air. It sticks there.';
+  if(s.pl===0&&s.down)return 'Lift the tip out, then press to the 1st stop before going in.';
+  if(s.pl===2)return 'That is the 2nd stop. Let it up, then press only to the 1st stop.';
+  if(!s.down||!inLiq())return 'Drag the tip down a few mm under the surface. Not to the bottom.';
+  if(s.y-surf(s.at)>DEEP[ST[s.at].t])return 'That is too deep. Lift the tip so it sits just under the surface.';
+  return 'Ease the plunger up slowly to draw.'}
+ if(s.down&&s.at!==T.t)return 'Drag the tip up out of the liquid.';
+ if(s.at!==T.t)return 'Drag the pipette over tube '+T.t+'.';
+ if(s.down&&inLiq()&&s.y-surf(s.at)>5)return 'Too deep. Lift the tip so it sits at the liquid, not deep in it.';
+ if(!s.down)return 'Drag the tip down to the inside wall of tube '+T.t+(sum(s.tubes[T.t])>0?', just at the liquid. Not deep into it.':'.');
+ return 'Push the plunger smoothly to the 1st stop to dispense.'}
+
+function scene(){
+ let h='';
+ h+='<ellipse cx="90" cy="406" rx="58" ry="5" fill="#000" opacity=".12"/><rect x="38" y="348" width="104" height="57" rx="6" fill="#2a59ff"/><rect x="38" y="342" width="104" height="10" rx="3" fill="#5c80ff"/><g id="tipsg"></g>';
+ h+='<rect x="205" y="333" width="190" height="9" rx="3" fill="#8a93a0"/><rect x="210" y="342" width="6" height="63" fill="#8a93a0"/><rect x="384" y="342" width="6" height="63" fill="#8a93a0"/>';
+ h+='<rect x="480" y="342" width="160" height="9" rx="3" fill="#8a93a0"/><rect x="485" y="351" width="6" height="54" fill="#8a93a0"/><rect x="629" y="351" width="6" height="54" fill="#8a93a0"/>';
+ for(const k of ['blue','yellow']){const x=ST[k].x;h+='<path d="M'+(x-20)+' 270h40v110l-20 25-20-25z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/><rect id="l-'+k+'" class="liq" x="'+(x-21)+'" y="405" width="42" height="0" clip-path="url(#c-'+k+')"/><rect x="'+(x-23)+'" y="262" width="46" height="10" rx="2" fill="var(--glassl)"/>'}
+ for(const k of ['A','B']){const x=ST[k].x;h+='<path d="M'+(x-15)+' 315h30v55l-11 32h-8l-11-32z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/><rect id="l-'+k+'" class="liq" x="'+(x-16)+'" y="402" width="32" height="0" clip-path="url(#c-'+k+')" opacity=".9"/><rect x="'+(x-18)+'" y="310" width="36" height="7" rx="2" fill="var(--glassl)"/><path d="M'+(x-18)+' 312q-14-2-16-22h8q2 14 8 15z" fill="var(--glassl)" opacity=".8"/><text x="'+x+'" y="348" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="700" fill="var(--ink)">'+k+'</text>'}
+ h+='<ellipse cx="790" cy="406" rx="52" ry="5" fill="#000" opacity=".12"/><path d="M748 330h84l-8 75h-68z" fill="#d6dbe3" stroke="#8a93a0" stroke-width="1.5"/><rect x="742" y="322" width="96" height="10" rx="3" fill="#8a93a0"/><text x="790" y="372" text-anchor="middle" font-family="Lato,sans-serif" font-size="13" font-weight="600" fill="#4d5768">used tips</text>';
+ for(const k in ST){const x=ST[k].x;h+='<g class="st" data-st="'+k+'" tabindex="0" role="button" aria-label="Move to '+ST[k].l+'"><rect class="hit" x="'+(x-55)+'" y="410" width="110" height="38" rx="10" fill="transparent"/><text class="lbl" id="t-'+k+'" x="'+x+'" y="434" text-anchor="middle">'+ST[k].l+'</text></g>'}
+ $('scene').innerHTML=h;
+ $('where').insertAdjacentHTML('beforeend',Object.keys(ST).map(k=>'<button class="b" data-go="'+k+'">'+ST[k].l+'</button>').join(''));
+}
+function placePip(x,y){$('pip').style.transform='translate('+x+'px,'+y+'px)'}
+function drawPl(){if(!s)return;const t=$('ptrack');const H=t.clientHeight-37;$('pthumb').style.transform='translateY('+(pp*H)+'px)';$('plg').style.transform='translateY('+(pp*13)+'px)';
+ t.setAttribute('aria-valuenow',s.pl);t.setAttribute('aria-valuetext',['At rest','1st stop','2nd stop'][s.pl])}
+
+function upd(){
+ const st=ST[s.at];const tl=s.tip?sum(s.tip.liq):0;
+ if(!dg)placePip(st.x,s.down?s.y:RAISED);
+ if(!pd)pp=STOP[s.pl];drawPl();
+ $('dig').innerHTML=String(s.vol).padStart(3,'0').split('').map((d,i)=>'<tspan x="0" dy="'+(i?16:0)+'">'+d+'</tspan>').join('');
+ $('tip').style.display=s.tip?'':'none';
+ const th=Math.min(44,tl/230*44);const tr=$('tipliq');tr.setAttribute('y',-th);tr.setAttribute('height',th);tr.setAttribute('fill',s.tip?mix(s.tip.liq):'none');
+ for(const k of ['blue','yellow','A','B']){const m=ST[k].t==='stock',b=m?405:402,y=surf(k);const e=$('l-'+k);e.setAttribute('y',y);e.setAttribute('height',b-y);e.setAttribute('fill',mix(s.tubes[k]))}
+ let tg='';for(let i=0;i<s.tips;i++){const col=i%6,row=Math.floor(i/6);const x=50+col*16+row*8,yy=342-row*3;tg+='<path d="M'+(x-1.5)+' '+(yy-2)+'h3l3-20h-9z" fill="#ffe28a" stroke="#c9a640" stroke-width=".8"/>'}
+ $('tipsg').innerHTML=tg;
+ for(const k in ST)$('t-'+k).classList.toggle('on',k===s.at);
+ document.querySelectorAll('[data-go]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.go===s.at);b.disabled=s.over});
+ $('lo').disabled=s.over||s.down||!isTube(s.at);$('up').disabled=s.over||!s.down;$('at').disabled=s.over||s.at!=='tips'||!!s.tip;$('ej').disabled=s.over||!s.tip;
+ $('p1').disabled=s.over||s.pl>=1;$('p2').disabled=s.over||s.pl>=2;$('p0').disabled=s.over||s.pl===0;
+ document.querySelectorAll('[data-d]').forEach(b=>b.disabled=s.over);$('vol').disabled=s.over;
+ if(document.activeElement!==$('vol'))$('vol').value=s.vol;
+ const L=s.view==='learn'||learned<LS.length&&s.view!=='sim';const lk=learned<LS.length;$('m-g').disabled=lk;$('m-a').disabled=lk;$('m-g').title=$('m-a').title=lk?'Check off the Learn steps first':'';$('learn').hidden=!L;$('simv').hidden=L;$('m-l').setAttribute('aria-pressed',L);$('m-g').setAttribute('aria-pressed',!L&&s.guided);$('m-a').setAttribute('aria-pressed',!L&&!s.guided);
+ const pr=s.tasks.map((_,i)=>'<i class="'+(i<s.task?'d':i===s.task&&!s.over?'c':'')+'"></i>').join('');
+ if(!s.over){const T=s.tasks[s.task];
+  $('taskc').innerHTML='<div class="kicker">Task '+(s.task+1)+' of '+s.tasks.length+(s.guided?' · practice':' · assessment')+'</div><div class="task">'+(s.task===2?'Add ':'Transfer ')+T.v+' µL of '+NAME[T.r]+' into tube '+T.t+'.</div>'+(s.guided?'<div class="hint">'+hint()+'</div>':'<p class="small" style="margin:0">No hints in assessment mode. A task counts once you eject the tip.</p>')+'<div class="steps">'+pr+'</div>'}
+ else{const sc=score(),ok=sc>=80;const uniq={};s.mist.forEach(m=>uniq[m]=(uniq[m]||0)+1);
+  $('taskc').innerHTML='<div class="kicker">Module complete · '+(s.guided?'practice':'assessment')+'</div><div class="score">'+sc+'</div><div class="pass" style="color:var('+(ok?'--ok':'--err')+')">'+(ok?'Passed':'Not yet, 80 to pass')+'</div>'
+  +'<p class="small" style="margin:14px 0 4px">Volumes delivered (for your info, not graded):</p>'+s.res.map((r,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span>Task '+(i+1)+'</span><span>'+r1(r.got)+' of '+s.tasks[i].v+' µL</span></div>').join('')
+  +'<p class="small" style="margin:14px 0 6px">'+(s.mist.length?'100 − 8 × '+s.mist.length+' mistake'+(s.mist.length>1?'s':'')+':':'No mistakes. Clean run.')+'</p>'+(s.mist.length?'<ul style="margin:0 0 12px;padding-left:20px;font-size:15px">'+Object.entries(uniq).map(([m,c])=>'<li style="margin-bottom:6px"><b>'+m+(c>1?' ×'+c:'')+'</b>'+(s.why&&s.why[m]?'<br><span class="small">'+s.why[m]+'</span>':'')+'</li>').join('')+'</ul>':'')
+  +'<div class="row"><button class="b pri" id="again">Try again</button>'+(s.guided?'<button class="b" id="toA">Take the assessment</button>':'')+'</div><p class="small" style="margin:12px 0 0">Practice score, not an accredited certificate.</p>';
+  $('again').onclick=()=>{s=fresh(s.guided);upd()};if($('toA'))$('toA').onclick=()=>{s=fresh(false);upd()}}
+ const tc=s.tip?(tl>0?r1(tl)+' µL '+(Object.keys(s.tip.liq).map(k=>NAME[k]).join(' + ')):'empty'+(s.tip.touched.length?', touched '+s.tip.touched.map(k=>NAME[k]).join(' and '):', clean')):'none';
+ const dep=s.down?(inLiq()?', tip '+(s.y-surf(s.at)>DEEP[st.t]?'too deep':'under surface'):', in tube'):'';
+ $('stat').innerHTML='<dt>Volume</dt><dd>'+s.vol+' µL</dd><dt>Tip</dt><dd>'+tc+'</dd><dt>Plunger</dt><dd>'+['at rest','1st stop','2nd stop'][s.pl]+'</dd><dt>Position</dt><dd>'+st.l+dep+'</dd><dt>Mistakes</dt><dd style="color:var('+(s.mist.length?'--err':'--ink')+')">'+s.mist.length+'</dd>';
+ $('log').innerHTML=s.log.slice(0,7).map(e=>'<li class="'+e.k+'">'+e.m+'</li>').join('');
+}
+
+/* dragging the pipette */
+const sv=$('sv'),pip=$('pip');
+function svgPt(e){const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(sv.getScreenCTM().inverse())}
+function nearest(x){let best='tips',bd=1e9;for(const k in ST){const d=Math.abs(ST[k].x-x);if(d<bd){bd=d;best=k}}return [best,bd]}
+pip.addEventListener('pointerdown',e=>{if(s.over)return;e.preventDefault();pip.setPointerCapture(e.pointerId);const P=svgPt(e),cx=ST[s.at].x,cy=s.down?s.y:RAISED;
+ dg={ox:P.x-cx,oy:P.y-cy,x:cx,y:cy,inK:s.down?s.at:null,bare:false};pip.classList.add('drag')});
+pip.addEventListener('pointermove',e=>{if(!dg)return;const P=svgPt(e);let x=Math.max(40,Math.min(840,P.x-dg.ox)),y=Math.max(RAISED-30,Math.min(400,P.y-dg.oy));
+ if(dg.inK){const T=ST[dg.inK].t;x=ST[dg.inK].x;if(y<=RIM[T])dg.inK=null;else y=Math.min(y,BOT[T])}
+ else{const [k,dx]=nearest(x),T=ST[k].t;
+  if(isTube(k)&&dx<16&&y>RIM[T]){if(!s.tip){dg.bare=true;y=RIM[T]-4}else{dg.inK=k;x=ST[k].x;y=Math.min(y,BOT[T])}}
+  else if(isTube(k))y=Math.min(y,RIM[T]-6);
+  else if(k==='tips')y=Math.min(y,dx<45?324:300);
+  else y=Math.min(y,316)}
+ dg.x=x;dg.y=y;placePip(x,y)});
+function endDrag(){if(!dg)return;const d=dg;dg=null;pip.classList.remove('drag');
+ const [k,dx]=nearest(d.x);const tgt=d.inK||(dx<70?k:s.at);
+ if(tgt!==s.at)go(tgt);
+ if(d.inK)enter(d.y);
+ else{if(s.down){s.down=false;log('info','Tip raised out of the tube.')}
+  if(d.bare&&!s.tip&&isTube(k)&&dx<16)log('warn','No tip on. Never put the bare pipette into a tube. Grab a tip first.');
+  if(tgt==='tips'&&d.y>=318&&!s.tip)attach()}
+ upd()}
+pip.addEventListener('pointerup',endDrag);pip.addEventListener('pointercancel',endDrag);
+
+/* dragging the plunger */
+const tr=$('ptrack');
+function plMove(e){const r=tr.getBoundingClientRect();const raw=Math.max(0,Math.min(1,(e.clientY-r.top-17)/(r.height-37)));
+ let t=raw<.7?raw:raw<.84?.7:.7+(raw-.84)/.16*.3;
+ if(s.pl>0){if(t<STOP[s.pl]-.04&&pd.t0==null)pd.t0=performance.now();if(t>=STOP[s.pl]-.04)pd.t0=null;
+  if(t<.06){const dt=performance.now()-(pd.t0??performance.now());pd.t0=null;pp=t;release(dt<350)}}
+ if(t>=.7&&s.pl<1)press(1);if(t>=.995&&s.pl<2)press(2);
+ pp=t;drawPl()}
+tr.addEventListener('pointerdown',e=>{if(s.over)return;e.preventDefault();tr.setPointerCapture(e.pointerId);pd={t0:null};plMove(e)});
+tr.addEventListener('pointermove',e=>{if(pd)plMove(e)});
+function plUp(){if(!pd)return;pd=null;if(s.pl>0&&pp<STOP[s.pl]-.15)release(true);upd()}
+tr.addEventListener('pointerup',plUp);tr.addEventListener('pointercancel',plUp);
+tr.addEventListener('keydown',e=>{if(s.over)return;if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();press(Math.min(2,s.pl+1))}else if(e.key==='ArrowUp'||e.key==='PageUp'||e.key==='Home'){e.preventDefault();release(false)}});
+new ResizeObserver(()=>drawPl()).observe(tr);
+
+const LS=[
+ {h:'Set the volume',p:'A P200 covers 20 to 200 µL. Read the dial top to bottom: 1-5-0 means 150 µL. Set it before you draw anything up.',x:['Don\'t draw up with the wrong volume set for the task','Don\'t change the volume while liquid is in the tip']},
+ {h:'Attach a fresh tip',p:'Press the shaft firmly into a tip in the box. Use a new tip for every reagent. Never put the bare pipette into a tube.',x:['Don\'t reuse a tip in a different reagent. It contaminates the stock.']},
+ {h:'Press to the 1st stop, in the air',p:'Push until you feel resistance. That is the 1st stop. Do this before the tip touches liquid, and stop there.',x:['Don\'t press the plunger once the tip is already in the liquid','Don\'t go to the 2nd stop before drawing up. It over-draws by about 15%.']},
+ {h:'Dip just under the surface',p:'Hold the pipette upright and put the tip 2 to 3 mm into the liquid. Not to the bottom.',x:['Don\'t hold the tip too shallow. It sucks air as the level drops.','Don\'t go too deep. Liquid clings to the outside and you over-deliver.']},
+ {h:'Ease the plunger up',p:'Let it rise smoothly over about a second while the tip stays under the surface.',x:['Don\'t let the plunger snap back up']},
+ {h:'Move to the destination',p:'Lift straight out, move over the new tube and touch the tip to its inside wall. If the tube already has liquid in it, touch the wall just above it or barely dip in. Never push deep.',x:['Don\'t press the plunger before the tip is inside the tube. It spills onto the bench.','Don\'t push the tip deep into liquid already in the tube']},
+ {h:'Dispense, then blow out',p:'Press smoothly to the 1st stop to dispense, then push on through to the 2nd stop to clear the last drop.',x:['Don\'t stop at the 1st stop. Always blow out at the 2nd.']},
+ {h:'Lift out, then release',p:'Keep the plunger held down while you pull the tip out. Only let it up once the tip is clear of the liquid.',x:['Don\'t release the plunger while the tip is still in the liquid']},
+ {h:'Eject into the waste',p:'Press the ejector button over the tip waste. Never reuse the tip.',x:['Don\'t eject anywhere but the tip waste','Don\'t throw away a tip that still has liquid in it']}];
+function art(i){
+ const dot=(a,st)=>'<circle class="a" cx="18" cy="16" r="7" fill="var(--acc)" style="'+(a?'animation-name:'+a:'transform:translateY('+st+'px)')+'"/>';
+ const gauge='<path d="M18 16V106" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>'+[16,80,106].map(y=>'<path d="M12 '+y+'h12" stroke="var(--mute)" stroke-width="1.5"/>').join('');
+ const arrow=d=>'<path d="M34 '+(d==='down'?'50l6 10 6-10':'60l6-10 6 10')+'" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+ const tube=(src,lv,drop)=>'<path d="M60 62h36v42l-18 20-18-20z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="1.5"/>'+(src?'<g class="a" style="'+(lv?'animation-name:'+lv:'')+'"><path d="M61 88h34v16l-17 19-17-19z" fill="#2f6fe4" opacity=".85"/></g>':'')+(drop?'<path class="a tl" d="M70 112l8 10 8-10z" fill="#2f6fe4" opacity=".85" style="'+(drop===1?'':'animation-name:'+drop)+'"/>':'');
+ const shaft='<path d="M-7 -30h14l4-44h-22z" fill="#c4cad3" stroke="#8a93a0"/>';
+ const tipP='<path d="M-2 0h4l5-30h-14z" fill="var(--glass)" stroke="var(--glassl)"/>';
+ const liq=a=>'<path class="a tl" d="M-2 0h4l2.5-16h-9z" fill="#2f6fe4" style="'+(a===1?'':a?'animation-name:'+a:'display:none')+'"/>';
+ const pip=(ty,a,l)=>'<g transform="translate(78 '+ty+')"><g class="a" style="'+(a?'animation-name:'+a:'')+'">'+shaft+tipP+liq(l)+'</g></g>';
+ let h=gauge;
+ switch(i){
+ case 0:h+=dot(0,0)+'<defs><clipPath id="dw"><rect x="68" y="56" width="20" height="19"/></clipPath></defs><rect x="60" y="20" width="36" height="92" rx="10" fill="#eef0f4" stroke="#7b8491" stroke-width="1.5"/><rect x="68" y="32" width="20" height="62" rx="4" fill="#0d1b2a"/><g font-family="IBM Plex Mono,ui-monospace,monospace" font-size="16" font-weight="700" fill="#e8f0ff" text-anchor="middle"><text x="78" y="52">1</text><g clip-path="url(#dw)"><g class="a" style="animation-name:k0"><text x="78" y="70">0</text>'+[1,2,3,4,5].map(n=>'<text x="78" y="'+(70+n*18)+'">'+n+'</text>').join('')+'</g></g><text x="78" y="88">0</text></g><rect x="68" y="61" width="20" height="13" fill="none"/>';break;
+ case 1:h+=dot(0,0)+'<g transform="translate(78 104)"><g class="a" style="animation-name:k1t">'+tipP+'</g></g><rect x="52" y="92" width="56" height="30" rx="4" fill="#2a59ff"/>'+[-20,20].map(d=>'<path d="M'+(76+d)+' 92h4l3-16h-10z" fill="#ffe28a" stroke="#c9a640" stroke-width=".8"/>').join('')+'<rect x="52" y="92" width="56" height="30" rx="4" fill="#2a59ff"/><g transform="translate(78 104)"><g class="a" style="animation-name:k1s">'+shaft+'</g></g>';break;
+ case 2:h+=dot('k2p')+arrow('down')+tube(1)+pip(40);break;
+ case 3:h+=dot(0,64)+tube(1)+pip(40,'k3g');break;
+ case 4:h+=dot('k4p')+arrow('up')+tube(1,'k4s')+pip(93,0,'k4l');break;
+ case 5:h+=dot(0,0)+tube(0)+pip(104,'k5g',1);break;
+ case 6:h+=dot('k6p')+arrow('down')+tube(0,0,'k6d')+pip(104,0,'k6l');break;
+ case 7:h+=dot('k7p')+arrow('up')+tube(0,0,1)+pip(104,'k7g');break;
+ case 8:h+=dot(0,0)+'<path d="M56 92h44l-5 32h-34z" fill="#d6dbe3" stroke="#8a93a0" stroke-width="1.5"/><g transform="translate(78 62)">'+shaft+'<g class="a" style="animation-name:k8t">'+tipP+'</g></g>';break;
+ }
+ return '<svg viewBox="0 0 160 130" aria-hidden="true">'+h+'</svg>'}
+const DONE_ICON='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" style="width:18px"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let learned=0;try{learned=+localStorage.getItem('bb-learned')||0}catch(e){}
+function setLearned(n){learned=Math.max(0,Math.min(LS.length,n));try{localStorage.setItem('bb-learned',learned)}catch(e){}renderLearn();upd()}
+function renderLearn(){
+ document.querySelectorAll('#lsteps>li').forEach((li,i)=>{const d=i<learned,lock=i>learned;li.classList.toggle('done',d);li.classList.toggle('locked',lock);
+  const b=li.querySelector('button');b.disabled=lock;b.setAttribute('aria-pressed',d);b.innerHTML=d?DONE_ICON+' Checked off':lock?'Finish step '+i+' first':'Got it';});
+ $('lprog').textContent=learned+' of '+LS.length+' steps checked off';$('lbar').style.width=(learned/LS.length*100)+'%';
+ const all=learned>=LS.length;$('go-p').disabled=!all;$('go-p').textContent=all?'Start practice':'Check off all '+LS.length+' steps to start'}
+let booted=false;
+function start(d){
+ if(booted)return;booted=true;
+ s=d&&d.s&&d.s.tasks&&d.s.tubes?d.s:Object.assign(fresh(true),{view:'learn'});
+ if(d&&d.learned!=null)learned=Math.max(learned,d.learned);
+ $('lsteps').innerHTML=LS.map((x,i)=>'<li>'+art(i)+'<span class="n">Step '+(i+1)+'</span><h3>'+x.h+'</h3><p>'+x.p+'</p><div class="minus"><b>Important tips</b><ul>'+x.x.map(m=>'<li>'+m+'</li>').join('')+'</ul></div><button class="b chk" data-li="'+i+'">Got it</button></li>').join('');
+ $('lsteps').addEventListener('click',e=>{const b=e.target.closest('[data-li]');if(!b||b.disabled)return;const i=+b.dataset.li;setLearned(i<learned?i:i+1);
+  const nb=document.querySelector('[data-li="'+(i+1)+'"]');if(i>=learned-1&&nb&&!nb.disabled)nb.focus({preventScroll:true})});
+ renderLearn();
+ scene();
+ document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-st]');if(g){go(g.dataset.go||g.dataset.st);upd()}const dd=e.target.closest('[data-d]');if(dd&&!dd.disabled)setVol(s.vol+ +dd.dataset.d)});
+ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-st]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.st);upd()}});
+ $('lo').onclick=lower;$('up').onclick=raise;$('at').onclick=attach;$('ej').onclick=eject;
+ $('p1').onclick=()=>press(1);$('p2').onclick=()=>press(2);$('p0').onclick=()=>release(false);
+ $('vol').onchange=e=>setVol(e.target.value);
+ const toSim=()=>{s.view='sim';upd();$('simv').scrollIntoView({block:'start'})};
+ $('m-l').onclick=()=>{s.view='learn';upd()};
+ $('go-p').onclick=()=>{if(!s.guided)s=fresh(true);toSim()};
+ $('m-g').onclick=()=>{if(!s.guided){s=fresh(true);log('info','Practice mode: hints on, set volumes. Progress reset.')}toSim()};
+ $('m-a').onclick=()=>{if(s.guided){s=fresh(false);log('info','Assessment mode: no hints, new random volumes. Progress reset.')}toSim()};
+ window.claude?.hot?.snapshot(()=>({s,learned}));
+ upd();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+// the host's ready callback can fail to arrive when the module is reopened inside the hub, so start on our own after a moment
+setTimeout(()=>start({}),700);
+}
+</script>
+</body>
+</html>

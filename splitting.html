@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Bridge splitting cells</title>
+<meta name="claude:search" content="Bench Bridge cell culture module on splitting (passaging) adherent cells: judge confluence, wash with PBS, add trypsin and watch the cells detach, neutralize with media, break up clumps, work out the split ratio volumes, seed a new flask and label it with the next passage number. Animated lesson steps, practice with hints and a scored assessment.">
+<script>try{if(window.top!==window)document.documentElement.classList.add('framed')}catch(e){document.documentElement.classList.add('framed')}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bb.css">
+<style>
+@keyframes s1{0%,30%{rx:12px;ry:4px}60%,100%{rx:6px;ry:6px}}
+@keyframes s2{0%,30%{opacity:0}50%,100%{opacity:1}}
+@keyframes s3{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes s4{0%,20%{transform:translateX(0)}50%{transform:translateX(-6px)}80%,100%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<script src="bb.js"></script>
+<script>
+{
+const rnd=(i,j)=>{const v=Math.sin(i*12.9898+j*78.233)*43758.5453;return v-Math.floor(v)};
+const scopeArt=(n,round)=>'<circle cx="80" cy="66" r="52" fill="#eef1f5" stroke="#30343c" stroke-width="5"/><clipPath id="sc"><circle cx="80" cy="66" r="50"/></clipPath><g clip-path="url(#sc)">'+Array.from({length:n},(_,i)=>{const x=30+rnd(i,1)*100,y=16+rnd(i,2)*100;return '<ellipse '+(round?'class="a" style="animation-name:s1" ':'')+'cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="12" ry="4" transform="rotate('+(rnd(i,3)*180).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="#c7cbd4" stroke="#9aa1ad"/>'}).join('')+'</g>';
+const STEPS=[
+ {h:'Split at about 80 to 90% confluence',p:'Confluence is how much of the flask floor the cells cover. Split when they cover about 80 to 90%, before they run out of room and start dying or changing.',x:['Don\'t misjudge how confluent the flask is'],
+  art:scopeArt(34)},
+ {h:'Cabinet ready, reagents warm',p:'Blower on, surface wiped with 70% ethanol. Warm the media, PBS and trypsin to 37 °C, and spray them before they go in.',x:['Don\'t work in the cabinet before the blower is on','Don\'t use cold media, PBS or trypsin'],
+  art:'<rect x="20" y="40" width="120" height="70" rx="8" fill="#dff1ff" stroke="#9cc6ea" stroke-width="2"/><text x="80" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#4d5768">37 °C bath</text>'+['#f29a8c','#cfe0f7','#f6e7a8'].map((c,i)=>'<path d="M'+(36+i*34)+' 56h22v46h-22z" fill="'+c+'" stroke="#8e99aa"/>').join('')},
+ {h:'Remove media, rinse with PBS',p:'Aspirate the old media from the corner, rinse the cells once with PBS, and aspirate that too. Serum in media blocks trypsin, so the rinse lets trypsin work.',x:['Don\'t skip the PBS wash'],
+  art:'<path d="M20 60l90-30 22 12v50l-90 30-22-10z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><path class="a" d="M22 92l90-30 20 10v20l-90 30-20-10z" fill="#cfe0f7" style="animation-name:s2"/>'},
+ {h:'Trypsin to cover, 37 °C, watch closely',p:'Add just enough trypsin to cover the floor, then put the flask at 37 °C for a few minutes. Check under the microscope and tap the flask. Cells round up and float when they let go. Move on once almost all have detached, but don\'t leave them in trypsin past about 7 minutes.',x:['Don\'t add the wrong volume of trypsin','Don\'t leave the cells in trypsin too long','Don\'t neutralize before the cells have detached'],
+  art:scopeArt(16,true)},
+ {h:'Neutralize and break up clumps',p:'Add at least twice the trypsin volume of media. Serum in the media stops the trypsin. Pipette up and down a few times, rinsing the floor, to break clumps into single cells.',x:['Don\'t add less than 2× the trypsin volume of media','Don\'t leave the cells in clumps'],
+  art:'<path d="M60 20h40v80l-10 16h-20l-10-16z" fill="#f4b3b8" stroke="#8e99aa" stroke-width="2"/><path class="a" d="M80 0v70" stroke="#8a93a0" stroke-width="5" style="animation-name:s3"/>'},
+ {h:'Do the split math, label the new flask',p:'For a 1:4 split, move a quarter of the cell suspension into the new flask, then add fresh media up to the flask\'s working volume. Label it with the cell line, the date, your initials and the passage number plus one.',x:['Don\'t transfer the wrong volume of cells','Don\'t add the wrong volume of fresh media','Don\'t label the wrong passage number'],
+  art:'<text x="80" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#1240e0">10 mL ÷ 4</text><text class="a" x="80" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#ff5a36" style="animation-name:s2">= 2.5 mL</text><rect x="40" y="88" width="80" height="22" rx="4" fill="#fff" stroke="#8a93a0"/><text x="80" y="103" text-anchor="middle" font-size="10" font-weight="700" fill="#4d5768">HeLa · P13 · 12/23</text>'},
+ {h:'Put it all back and clean up',p:'New flask into the incubator. Media, PBS and trypsin back in the fridge. Wipe down the cabinet.',x:['Don\'t leave the reagents out of the fridge','Don\'t leave the cabinet without wiping it down'],
+  art:'<rect x="40" y="20" width="80" height="90" rx="6" fill="#d6dbe3" stroke="#8a93a0" stroke-width="2"/><text x="80" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="#4d5768">4 °C</text>'+['#f29a8c','#cfe0f7','#f6e7a8'].map((c,i)=>'<rect class="a" style="animation-name:s2;animation-delay:'+(i*.2)+'s" x="'+(50+i*22)+'" y="56" width="16" height="40" fill="'+c+'" stroke="#8e99aa"/>').join('')},
+];
+const WHY=[["Timing the split","Overcrowded cells stop dividing, start dying and can change their behavior. Splitting too early wastes time and stresses them."],
+["Warm and clean","Cold reagents shock the cells and slow trypsin. The cabinet keeps the culture sterile."],
+["PBS rinse","Media contains serum, which has proteins that block trypsin. Without the rinse, trypsin barely works."],
+["Watch the trypsin","Trypsin cuts the proteins that hold cells to the plastic, but too long also damages the cells' surfaces. Neutralizing early leaves most cells stuck behind."],
+["Neutralize and separate","Serum stops trypsin. Single cells spread evenly in the new flask. Clumps grow into crowded patches."],
+["Math and labels","The split ratio controls how long until the next split. The passage number tracks how many times these cells have been split, which labs use to retire cells that have drifted."],
+["Put away","Trypsin loses activity at room temperature, media breaks down, and the next person needs a clean cabinet."]];
+
+const $=i=>document.getElementById(i);
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const f2=v=>(Math.round(v*100)/100).toFixed(2);
+const STAGES=['Check','Prepare','Wash','Trypsin','Neutralize','Split','Finish'];
+const FLK={T25:{tr:1,neu:4,wv:5},T75:{tr:3,neu:7,wv:15}};
+let api,st;
+const today=()=>{const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()};
+function mkTask(p){if(p)return {fl:'T75',line:'HeLa',P:12,conf:85,ratio:4};return {fl:R(['T25','T75']),line:R(['HeLa','HEK293','A549','MCF-7','Vero']),P:R([5,8,11,14,17,20]),conf:R([85,100]),ratio:R([3,4,5,6,8,10])}}
+function mount(root,A){
+ api=A;st=A.st;window.__st=()=>st;
+ if(!st.task)Object.assign(st,{task:mkTask(A.practice),stage:0,scope:false,confAns:null,blower:false,wiped:false,warm:false,asp1:false,pbs:false,asp2:false,tr:null,trv:'',min:0,taps:0,long:false,neu:null,neuv:'',mix:0,xv:'',mv:'',xok:null,mok:null,lab:null,incub:false,fridge:false,wipe2:false});
+ root.innerHTML='<div class="stagebar" id="sbar"></div><svg id="ssv" viewBox="0 0 880 300" role="img" aria-label="Cell culture flask, a microscope view of the cells and a new flask"></svg><div class="ctl" id="sctl"></div>';
+ render();
+}
+const F=()=>FLK[st.task.fl];
+const det=()=>Math.min(100,Math.round((st.min*22+st.taps*8)*(st.asp2?1:.45)));
+const S=()=>(st.tr||0)+(st.neu||0);
+const xT=()=>S()/st.task.ratio;
+const A={
+ scope(){st.scope=true;api.log('info','Looked at the cells under the microscope.');render()},
+ conf(v){if(st.confAns)return;if(!st.scope)return api.log('info','Look under the microscope first.'),render();st.confAns=v;const ok=st.task.conf===100?v==='100':v==='85';
+  if(ok)api.log('ok',st.task.conf===100?'Right. It\'s overgrown, so split it today.':'Right, about 80 to 90%. Time to split.');else api.mistake('Misjudged the confluence.','The cells cover '+(st.task.conf===100?'the whole floor, packed tight. It\'s overgrown.':'about 85% of the floor. Small gaps are left between patches.'));render()},
+ blower(){if(st.blower)return;st.blower=true;api.log('ok','Blower on.');render()},
+ wipe(){if(st.wiped)return;if(!st.blower)api.mistake('Worked in the cabinet before the blower was on.','Without airflow there\'s no clean air curtain. Turn the blower on first.','blower');st.wiped=true;api.log('ok','Surface wiped with 70% ethanol.');render()},
+ warm(){if(st.warm)return;st.warm=true;api.log('ok','Media, PBS and trypsin warmed to 37 °C and sprayed.');render()},
+ asp1(){if(st.asp1)return;st.asp1=true;api.log('ok','Old media aspirated from the corner.');render()},
+ pbs(){if(!st.asp1)return api.log('info','Aspirate the media first.'),render();if(st.pbs)return;st.pbs=true;api.log('ok','Rinsed with warm PBS.');render()},
+ asp2(){if(!st.pbs)return api.log('info','Add PBS first.'),render();if(st.asp2)return;st.asp2=true;api.log('ok','PBS aspirated.');render()},
+ tryp(){if(st.tr!=null)return;if(!st.asp1)return api.log('info','Remove the old media first.'),render();const v=+$('trv').value;st.trv=$('trv').value;if(!(v>0&&v<=20))return api.log('info','Enter the trypsin volume in mL.'),render();
+  if(!st.warm)api.mistake('Used cold media, PBS or trypsin.','Cold reagents shock the cells and slow the trypsin. Warm them to 37 °C first.','cold');
+  if(!st.asp2)api.mistake('Skipped the PBS wash.','Leftover serum from the media blocks trypsin, so the cells barely let go.');
+  if(v!==F().tr)api.mistake('Added the wrong volume of trypsin.','A '+st.task.fl+' takes '+F().tr+' mL, just enough to cover the floor.');
+  st.tr=v;api.log('ok','Added '+v+' mL trypsin.');render()},
+ inc(){if(st.tr==null)return api.log('info','Add trypsin first.'),render();if(st.neu!=null)return;st.min++;api.log('info','37 °C for '+Math.ceil(st.min)+' min. '+Math.min(100,det())+'% detached.');
+  if(st.min>7&&!st.long){st.long=true;api.mistake('Left the cells in trypsin too long.','Past about 7 minutes trypsin starts damaging the cells. Check and tap every minute or two.')}render()},
+ tap(){if(st.tr==null||st.neu!=null)return;st.taps++;api.log('info','Tapped the side of the flask. '+det()+'% detached.');render()},
+ neu(){if(st.neu!=null)return;if(st.tr==null)return api.log('info','Add trypsin first.'),render();const v=+$('nv').value;st.neuv=$('nv').value;if(!(v>0&&v<=40))return api.log('info','Enter the media volume in mL.'),render();
+  if(det()<80)api.mistake('Neutralized before the cells detached.','Only '+det()+'% had let go. The rest stay stuck to the old flask and are lost.');
+  if(v<2*st.tr)api.mistake('Didn\'t add enough media to stop the trypsin.','You need at least 2× the trypsin volume ('+(2*st.tr)+' mL) so the serum can stop it.');
+  st.neu=v;api.log('ok','Added '+v+' mL media. Total cell suspension: '+S()+' mL.');render()},
+ mix(){if(st.neu==null)return api.log('info','Neutralize first.'),render();st.mix++;api.log(st.mix>=3?'ok':'info','Pipetted up and down ('+st.mix+').'+(st.mix===3?' Single cells now.':''));render()},
+ split(){if(st.xok!=null)return;const x=+$('xv').value,m=+$('mv').value;st.xv=$('xv').value;st.mv=$('mv').value;if(!(x>0)||!(m>0))return api.log('info','Enter both volumes.'),render();
+  const xt=xT(),mt=F().wv-xt;st.xok=Math.abs(x-xt)<=0.051;st.mok=Math.abs(m-mt)<=0.051;
+  if(!st.xok)api.mistake('Transferred the wrong volume of cells.',S()+' mL ÷ '+st.task.ratio+' = '+f2(xt)+' mL for a 1:'+st.task.ratio+' split.');
+  if(!st.mok)api.mistake('Added the wrong volume of fresh media.','The new '+st.task.fl+' holds '+F().wv+' mL, so add '+F().wv+' − '+f2(xt)+' = '+f2(mt)+' mL.');
+  if(st.xok&&st.mok)api.log('ok','Seeded '+f2(xt)+' mL of cells plus '+f2(mt)+' mL fresh media.');render()},
+ lab(p){if(st.lab!=null)return;st.lab=p;if(p!==st.task.P+1)api.mistake('Labeled the wrong passage number.','These cells were P'+st.task.P+'. After this split they\'re P'+(st.task.P+1)+'.');else api.log('ok','Labeled: '+st.task.line+' · P'+p+' · '+today()+'.');render()},
+ incub(){if(st.incub)return;st.incub=true;api.log('ok','New flask into the 37 °C incubator.');render()},
+ fridge(){if(st.fridge)return;st.fridge=true;api.log('ok','Media, PBS and trypsin back in the fridge.');render()},
+ wipe2(){if(st.wipe2)return;st.wipe2=true;api.log('ok','Cabinet wiped down.');render()},
+ next(){const s=st.stage;
+  if(s===0&&!st.confAns)return api.log('info','Judge the confluence first.'),render();
+  if(s===1&&(!st.blower||!st.wiped))return api.log('info',!st.blower?'Turn on the blower.':'Wipe the surface.'),render();
+  if(s===2&&!st.asp1)return api.log('info','Aspirate the old media first.'),render();
+  if(s===3&&st.tr==null)return api.log('info','Add trypsin first.'),render();
+  if(s===4){if(st.neu==null)return api.log('info','Neutralize with media first.'),render();if(st.mix<3)api.mistake('Left the cells in clumps.','Clumps grow into crowded patches in the new flask. Pipette up and down until it\'s single cells.')}
+  if(s===5&&(st.xok==null||st.lab==null))return api.log('info',st.xok==null?'Seed the new flask first.':'Label the new flask.'),render();
+  st.stage++;render()},
+ finish(){if(!st.incub)return api.log('info','Put the new flask in the incubator first.'),render();
+  if(!st.fridge)api.mistake('Left the reagents out of the fridge.','Trypsin and media break down at room temperature. Put them back at 4 °C.');
+  if(!st.wipe2)api.mistake('Left the cabinet without wiping it down.','Wipe with 70% ethanol when you finish.');
+  api.finish('');render()},
+};
+function render(){
+ if(!st)return;const s=st.stage,t=st.task;
+ $('sbar').innerHTML=STAGES.map((x,i)=>'<span class="'+(i===s?'on':i<s?'dn':'')+'">'+(i+1)+'. '+x+'</span>').join('');
+ let h='<rect x="0" y="244" width="880" height="56" fill="var(--bench)"/><rect x="0" y="240" width="880" height="6" fill="var(--benchtop)"/>';
+ // old flask
+ const liq=st.neu!=null?'#f4b3b8':st.tr!=null?'#f6e7a8':st.pbs&&!st.asp2?'#cfe0f7':!st.asp1?'#f29a8c':null;
+ h+='<g transform="translate(40 120)"><path d="M0 30l150-46 30 18v70L30 118 0 104z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><path d="M180 2l20-7 6 16-20 7z" fill="#c9ced6"/><path d="M200 -5l14-5 6 18-14 5z" fill="#2f6fe4"/>';
+ if(liq)h+='<path d="M3 84l150-46 24 14v18L30 116 3 104z" fill="'+liq+'"/>';
+ if(s<5)h+='<text x="90" y="140" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">'+t.fl+' · '+t.line+' · P'+t.P+'</text>';
+ h+='</g>';
+ // scope inset
+ if(st.scope&&s<=4){const n=t.conf===100?70:44,dd=s>=3?det():0;h+='<circle cx="420" cy="120" r="100" fill="#eef1f5" stroke="#30343c" stroke-width="6"/><clipPath id="vc"><circle cx="420" cy="120" r="97"/></clipPath><g clip-path="url(#vc)">';
+  for(let i=0;i<n;i++){const x=325+rnd(i,1)*190,y=25+rnd(i,2)*190,rd=rnd(i,7)*100<dd;
+   h+=rd?'<circle cx="'+(x+rnd(i,8)*8).toFixed(1)+'" cy="'+(y-rnd(i,9)*8).toFixed(1)+'" r="7" fill="#e9ecf2" stroke="#7e8796" stroke-width="1.5"/>':'<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="22" ry="7" transform="rotate('+(rnd(i,3)*180).toFixed(0)+' '+x.toFixed(1)+' '+y.toFixed(1)+')" fill="#c7cbd4" stroke="#9aa1ad"/>'}
+  h+='</g><text x="420" y="16" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">'+(s>=3&&st.tr!=null?'In trypsin, '+Math.ceil(st.min)+' min':'Under the microscope')+'</text>'}
+ // trypsin timer
+ if(s===3&&st.tr!=null)h+='<rect x="560" y="40" width="140" height="64" rx="10" fill="#0d1b2a"/><text x="630" y="72" text-anchor="middle" font-family="IBM Plex Mono,ui-monospace,monospace" font-size="24" font-weight="700" fill="'+(st.min>7?'#ff7a7a':st.min>5?'#ffcf5a':'#e8f0ff')+'">'+Math.ceil(st.min)+' min</text><text x="630" y="94" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" fill="#a3adbf">'+det()+'% detached</text>';
+ // new flask
+ if(s>=5){h+='<g transform="translate(560 120)"><path d="M0 30l150-46 30 18v70L30 118 0 104z" fill="var(--glass)" stroke="var(--glassl)" stroke-width="2"/><path d="M180 2l20-7 6 16-20 7z" fill="#c9ced6"/><path d="M200 -5l14-5 6 18-14 5z" fill="#2f6fe4"/>';
+  if(st.xok!=null)h+='<path d="M3 84l150-46 24 14v18L30 116 3 104z" fill="#ef8f9a"/>';
+  if(st.lab!=null)h+='<rect x="40" y="40" width="100" height="26" rx="4" fill="#fff" stroke="#8a93a0" transform="rotate(-17 90 53)"/><text x="90" y="58" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" font-weight="700" fill="#4d5768" transform="rotate(-17 90 53)">'+t.line+' · P'+st.lab+' · '+today()+'</text>';
+  h+='<text x="90" y="140" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" font-weight="600" fill="#4d5768">New '+t.fl+'</text></g>'}
+ $('ssv').innerHTML=h;
+ api.stat('<dl><dt>Flask</dt><dd>'+t.fl+', '+t.line+', P'+t.P+'</dd><dt>Trypsin</dt><dd>'+(st.tr!=null?st.tr+' mL, '+Math.ceil(st.min)+' min, '+det()+'% detached':'not added')+'</dd><dt>Suspension</dt><dd>'+(st.neu!=null?S()+' mL'+(st.mix>=3?', single cells':', clumpy'):'—')+'</dd><dt>New flask</dt><dd>'+(st.xok!=null?'seeded':'empty')+(st.lab!=null?', labeled P'+st.lab:'')+'</dd></dl>');
+ api.task('Split the '+t.line+' cells (P'+t.P+') in a '+t.fl+' at 1:'+t.ratio+' into a new '+t.fl+'. A '+t.fl+' takes '+F().tr+' mL trypsin, '+F().neu+' mL media to neutralize, and holds '+F().wv+' mL.',hint(),[s,STAGES.length]);
+ ctl();
+}
+function hint(){const s=st.stage,t=st.task;
+ if(s===0){if(!st.scope)return 'Look at the cells under the microscope.';if(!st.confAns)return t.conf===100?'The floor is completely covered and packed.':'Most of the floor is covered, with small gaps.';return 'Next: prepare.'}
+ if(s===1){if(!st.blower)return 'Turn on the blower.';if(!st.wiped)return 'Wipe the surface.';if(!st.warm)return 'Warm the reagents.';return 'Next: wash.'}
+ if(s===2){if(!st.asp1)return 'Aspirate the old media.';if(!st.pbs)return 'Rinse with PBS.';if(!st.asp2)return 'Aspirate the PBS.';return 'Next: trypsin.'}
+ if(s===3){if(st.tr==null)return 'Add '+F().tr+' mL trypsin.';if(det()<90)return 'Incubate and tap the flask until almost all cells detach.';return 'Most cells are floating. Next: neutralize.'}
+ if(s===4){if(st.neu==null)return 'Add '+F().neu+' mL media.';if(st.mix<3)return 'Pipette up and down to break clumps.';return 'Next: split.'}
+ if(s===5){if(st.xok==null)return 'Cells: '+S()+' ÷ '+t.ratio+' = '+f2(xT())+' mL. Media: '+F().wv+' − that.';if(st.lab==null)return 'Label it P'+(t.P+1)+'.';return 'Next: finish.'}
+ if(!st.incub)return 'New flask into the incubator.';if(!st.fridge)return 'Reagents into the fridge.';if(!st.wipe2)return 'Wipe the cabinet.';return 'Press Finish.'}
+function ctl(){
+ const ov=api.over,B=(id,txt,dis,cls,pr)=>'<button class="b'+(cls?' '+cls:'')+'" data-a="'+id+'"'+(pr!=null?' aria-pressed="'+pr+'"':'')+(dis||ov?' disabled':'')+'>'+txt+'</button>';
+ const s=st.stage,t=st.task;let k='';
+ const N=(id,v,dis,lbl)=>'<input class="n" id="'+id+'" type="number" step="0.01" min="0" value="'+v+'" aria-label="'+lbl+'"'+(dis||ov?' disabled':'')+'><span class="note">mL</span>';
+ if(s===0)k='<div class="row"><span class="k">Inspect</span>'+B('scope','Look under the microscope',st.scope)+'</div><p class="lbl" style="margin:4px 0 -4px">How confluent is it?</p><div class="row">'+[['40','About 40%'],['60','About 60%'],['85','About 80 to 90%'],['100','100%, overgrown']].map(([v,x])=>B('c'+v,x,!!st.confAns,'',st.confAns===v)).join('')+'</div>';
+ if(s===1)k='<div class="row"><span class="k">Cabinet</span>'+B('blower','Turn on the blower',st.blower)+B('wipe','Wipe with 70% ethanol',st.wiped)+B('warm','Warm and spray media, PBS, trypsin',st.warm)+'</div>';
+ if(s===2)k='<div class="row"><span class="k">Wash</span>'+B('asp1','Aspirate old media',st.asp1)+B('pbs','Rinse with PBS',st.pbs||!st.asp1)+B('asp2','Aspirate the PBS',st.asp2||!st.pbs)+'</div>';
+ if(s===3)k='<div class="row"><span class="k">Trypsin</span>'+N('trv',st.trv,st.tr!=null,'Trypsin volume in mL')+B('tr','Add trypsin',st.tr!=null)+'</div><div class="row"><span class="k">Detach</span>'+B('inc','37 °C for 1 min',st.tr==null)+B('tap','Tap the flask',st.tr==null)+'</div>';
+ if(s===4)k='<div class="row"><span class="k">Neutralize</span>'+N('nv',st.neuv,st.neu!=null,'Media volume in mL')+B('neu','Add media',st.neu!=null)+'</div><div class="row"><span class="k">Break clumps</span>'+B('mix','Pipette up and down',st.neu==null||st.mix>=6)+'</div>';
+ if(s===5)k='<div class="row"><span class="k">Cells</span>'+N('xv',st.xv,st.xok!=null,'Cell suspension to transfer in mL')+'<span class="note">of the '+S()+' mL suspension</span></div><div class="row"><span class="k">Fresh media</span>'+N('mv',st.mv,st.xok!=null,'Fresh media to add in mL')+B('split','Seed the new flask',st.xok!=null)+'</div>'
+  +'<p class="lbl" style="margin:4px 0 -4px">Passage number for the new flask</p><div class="row">'+[t.P,t.P+1,t.P+2].map(p=>B('l'+p,'P'+p,st.lab!=null,'',st.lab===p)).join('')+'</div>';
+ if(s===6)k='<div class="row"><span class="k">Put away</span>'+B('incub','New flask into the incubator',st.incub)+B('fridge','Reagents into the fridge',st.fridge)+B('wipe2','Wipe the cabinet',st.wipe2)+'</div><div class="row"><span class="k"></span>'+B('fin','Finish',false,'pri')+'</div>';
+ else k+='<div class="row"><span class="k"></span>'+B('next','Next: '+STAGES[s+1].toLowerCase(),false,'pri')+'</div>';
+ $('sctl').innerHTML=k;
+ const map={scope:A.scope,blower:A.blower,wipe:A.wipe,warm:A.warm,asp1:A.asp1,pbs:A.pbs,asp2:A.asp2,tr:A.tryp,inc:A.inc,tap:A.tap,neu:A.neu,mix:A.mix,split:A.split,incub:A.incub,fridge:A.fridge,wipe2:A.wipe2,next:A.next,fin:A.finish};
+ ['40','60','85','100'].forEach(v=>map['c'+v]=()=>A.conf(v));[t.P,t.P+1,t.P+2].forEach(p=>map['l'+p]=()=>A.lab(p));
+ $('sctl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!api.over)map[b.dataset.a]()});
+ ['trv','nv','xv','mv'].forEach(id=>{if($(id))$(id).oninput=e=>{st[id]=e.target.value}});
+}
+BB.module({id:'splitting',num:11,title:'Splitting cells',blurb:'Passage adherent cells: judge confluence, wash, trypsinize, neutralize, do the split math and label the new flask.',
+ learnTitle:'How to split adherent cells',intro:'Seven steps, from checking confluence to putting everything away.',
+ controls:'work through the stages shown above the bench. During trypsin, each "37 °C for 1 min" adds a minute, and the microscope view shows cells rounding up and letting go.',
+ startMsg:'Start by looking at the cells.',steps:STEPS,why:WHY,mount,redraw:()=>render()});
+}
+</script>
+</body>
+</html>
